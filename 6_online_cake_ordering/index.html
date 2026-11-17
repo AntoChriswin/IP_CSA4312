@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8f3" />
+  <title>Crumb & Bloom — Cakes for Every Moment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announcement">Freshly baked, beautifully delivered <span>✦</span> Free delivery on orders over ₹999</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Crumb and Bloom home"><span class="brand-mark">c<span>✿</span></span><span>crumb <em>& bloom</em></span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#shop">Shop cakes</a><a href="#story">Our story</a><a href="#custom">Custom cakes</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="accountBtn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-4 3.1-6 7.5-6s6.9 2 7.5 6"/></svg></button>
+      <button class="cart-button" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Bag</span><b id="cartCount">0</b></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <h1>The most <em>delicious</em> cakes, baked fresh for you</h1>
+        <p class="hero-text">Small-batch cakes, thoughtful flavours and a little something special for every moment worth celebrating.</p>
+        <div class="hero-buttons"><a class="button button-dark" href="#shop">See the menu</a><a class="text-link" href="#custom">Order a custom cake</a></div>
+        <div class="hero-note"><div class="avatar-stack"><span>☺</span><span>✿</span><span>♡</span></div><div><strong>Loved by 2,000+ cake people</strong><small>★★★★★ 4.9/5 customer rating</small></div></div>
+      </div>
+      <div class="hero-art" id="heroArt">
+        <div class="hero-image"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=85" alt="Fresh berry celebration cake"></div>
+        <span class="berry b1" data-depth="26"></span><span class="berry b2" data-depth="-18"></span><span class="berry b3" data-depth="38"></span><span class="leaf l1" data-depth="-30"></span><span class="leaf l2" data-depth="22"></span>
+        <div class="floating-tag tag-top"><span>✧</span><div><strong>Made fresh</strong><small>Every single day</small></div></div>
+        <div class="floating-tag tag-bottom"><span class="tag-heart">♡</span><div><strong>A slice of happiness</strong><small>Baked with love</small></div></div>
+      </div>
+      <svg class="drip" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf7a"/><stop offset=".5" stop-color="#d8a23c"/><stop offset="1" stop-color="#a8741f"/></linearGradient></defs><path id="dripPath" fill="url(#gold)" d=""/></svg>
+    </section>
+    <div class="features"><div class="feature reveal"><span>🌾</span>Balanced recipes, lighter on sugar</div><div class="feature reveal"><span>🍓</span>Real fruit, never essence</div><div class="feature reveal"><span>🥚</span>Farm eggs, no preservatives</div></div>
+
+    <section class="category-strip" aria-label="Shop by occasion">
+      <div class="category-intro"><h2>Just take a look at <i>these cakes</i></h2></div>
+      <button class="category-card active" data-occasion=""><span><strong>All cakes</strong></span></button>
+      <button class="category-card" data-occasion="Birthday"><span><strong>🎂 Birthdays</strong></span></button>
+      <button class="category-card" data-occasion="Wedding"><span><strong>♡ Weddings</strong></span></button>
+      <button class="category-card" data-occasion="Everyday"><span><strong>☕ Just because</strong></span></button>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h2>Our cake shop</h2></div><a href="#shop" class="text-link" id="clearFilters">View all cakes <span>→</span></a></div>
+      <div class="shop-layout">
+        <aside class="filters">
+          <div class="filter-title"><h3>Find your cake</h3><button id="resetFilters">Reset</button></div>
+          <label class="search-field"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Search cakes..." /></label>
+          <div class="filter-group"><h4>Category</h4><label><input type="checkbox" name="category" value="Celebration"> Celebration <span>8</span></label><label><input type="checkbox" name="category" value="Chocolate"> Chocolate <span>5</span></label><label><input type="checkbox" name="category" value="Classic"> Classics <span>6</span></label><label><input type="checkbox" name="category" value="Vegan"> Vegan friendly <span>3</span></label></div>
+          <div class="filter-group"><h4>Flavour</h4><label><input type="checkbox" name="flavour" value="Chocolate"> Chocolate</label><label><input type="checkbox" name="flavour" value="Vanilla"> Vanilla</label><label><input type="checkbox" name="flavour" value="Strawberry"> Strawberry</label><label><input type="checkbox" name="flavour" value="Red Velvet"> Red velvet</label></div>
+          <div class="filter-group"><h4>Price range</h4><div class="price-label"><span>₹<b id="priceValue">2,000</b></span><span>Max price</span></div><input type="range" id="priceRange" min="400" max="2000" step="100" value="2000"></div>
+          <div class="filter-foot"><span>✿</span><p>Every cake is baked fresh to order, just for you.</p></div>
+        </aside>
+        <div class="products-area"><div class="results-bar"><span id="resultsCount">Showing 6 lovely cakes</span><label>Sort by <select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></label></div><div class="product-grid" id="productGrid"></div></div>
+      </div>
+    </section>
+
+    <section class="secret" id="secret"><h2>The secret is in <i>natural ingredients</i></h2><p>We source simple, honest ingredients and bake in small batches, so every slice tastes like it should.</p>
+      <div class="secret-grid"><div class="ing-col"><div class="ing"><span>🍓</span>Fresh seasonal berries</div><div class="ing"><span>🥛</span>Farm cream</div><div class="ing"><span>🍫</span>Dark cocoa</div></div>
+      <div class="secret-cake"><img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=900&q=85" alt="Layered red velvet cake" loading="lazy"></div>
+      <div class="ing-col"><div class="ing"><span>🌾</span>Stone-ground flour</div><div class="ing"><span>🍯</span>Wild honey</div><div class="ing"><span>🌰</span>Roasted hazelnuts</div></div></div>
+      <a class="button button-dark" href="#custom">Taste the difference</a></section>
+    <section class="custom-banner" id="custom">
+      <div class="custom-art"><img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=85" alt="Custom decorated cake with flowers"></div>
+      <div class="custom-copy"><p class="eyebrow">DREAM IT. WE'LL BAKE IT.</p><h2>Something made<br><i>just for you.</i></h2><p>Big ideas, tiny details, favourite flavours. Tell us what you’re imagining and our bakers will make it real.</p><a class="button button-dark" href="#account">Let's make a cake <span>↗</span></a></div>
+      <div class="custom-stamp">BAKED<br>WITH ♡<br>IN EVERY<br>DETAIL</div>
+    </section>
+
+    <section class="story-section" id="story"><div class="story-heading"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good cakes.<br><i>Good people.</i></h2></div><div class="story-content"><p>We believe the best celebrations don’t need to be grand. Sometimes, all you need is a cake made with care, shared with your favourite people.</p><div class="story-stats"><div><strong>100%</strong><span>Freshly baked</span></div><div><strong>0</strong><span>Shortcuts taken</span></div><div><strong>∞</strong><span>Reasons to celebrate</span></div></div></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">c<span>✿</span></span><span>crumb <em>& bloom</em></span></a><p>A little sweetness, delivered.</p><div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#custom">Custom cakes</a><button id="adminOpen">Admin demo ↗</button></div><small>© 2026 Crumb & Bloom. Made with care, and a little flour.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer drawer" id="cartDrawer" aria-label="Shopping bag"><div class="drawer-header"><div><p class="eyebrow">YOUR LITTLE BAG</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-btn" data-close>×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><small>Delivery calculated at checkout.</small><button class="button button-dark full-width" id="checkoutBtn">Continue to checkout <span>→</span></button></div></aside>
+
+  <section class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Account"><button class="close-btn modal-close" data-close>×</button><div class="modal-brand">c<span>✿</span></div><p class="eyebrow">WELCOME TO THE SWEET SIDE</p><h2 id="accountTitle">Hello, lovely.</h2><p class="modal-sub" id="accountSubtitle">Sign in to see your orders and save your favourites.</p><form id="accountForm"><label id="nameField" class="hidden">Your name<input id="accountName" placeholder="Full name"></label><label>Email address<input id="accountEmail" type="email" placeholder="you@example.com" required></label><label>Password<input id="accountPassword" type="password" placeholder="At least 6 characters" minlength="6" required></label><button class="button button-dark full-width" type="submit" id="accountSubmit">Sign in <span>→</span></button></form><p class="switch-auth"><span id="switchText">New around here?</span> <button id="switchAuth">Create an account</button></p><p class="demo-note">Demo mode: account details are stored only in this browser.</p></section>
+
+  <section class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout"><button class="close-btn modal-close" data-close>×</button><p class="eyebrow">ALMOST THE BEST PART</p><h2>Let's get this<br><i>cake to you.</i></h2><form id="checkoutForm" class="checkout-form"><label>Full name<input id="shipName" required placeholder="Name for delivery"></label><label>Phone number<input id="shipPhone" required type="tel" placeholder="+91 98765 43210"></label><label>Delivery address<textarea id="shipAddress" required rows="3" placeholder="House / street / area"></textarea></label><div class="form-row"><label>City<input id="shipCity" required placeholder="Your city"></label><label>PIN code<input id="shipPin" required inputmode="numeric" placeholder="600001"></label></div><label>Message on cake <span class="optional">(optional)</span><input id="cakeMessage" maxlength="40" placeholder="Happy Birthday, Sam!"></label><label>Payment method<select id="paymentMethod"><option>Pay on delivery (demo)</option><option>UPI (demo)</option><option>Card (demo)</option></select></label><div class="checkout-total"><span>Total to pay</span><strong id="checkoutTotal">₹0</strong></div><button class="button button-dark full-width" type="submit">Place demo order <span>→</span></button><p class="demo-note">Demo checkout only. No real payment will be processed.</p></form></section>
+
+  <section class="modal success-modal" id="successModal" role="dialog" aria-modal="true" aria-label="Order confirmed"><div class="success-icon">✓</div><p class="eyebrow">A SWEET CHOICE</p><h2>Order placed!</h2><p id="successText">Your cake is on its way to becoming a lovely memory.</p><div class="order-number" id="successOrder"></div><button class="button button-dark full-width" data-close>Back to the cake shop</button></section>
+
+  <section class="admin-panel" id="adminPanel"><div class="admin-top"><a class="brand" href="#"><span class="brand-mark">c<span>✿</span></span><span>crumb <em>& bloom</em></span></a><button class="close-btn" data-close>×</button></div><div class="admin-content"><p class="eyebrow">STORE MANAGEMENT / DEMO</p><h2>Good morning, <i>admin.</i></h2><p class="admin-intro">A quick look at your cake shop today.</p><div class="admin-stats"><div><span>Total orders</span><strong id="adminOrderCount">0</strong><small>All demo orders</small></div><div><span>Products listed</span><strong id="adminProductCount">6</strong><small>In your storefront</small></div><div><span>Revenue</span><strong id="adminRevenue">₹0</strong><small>From demo orders</small></div></div><div class="admin-tabs"><button class="active" data-tab="orders">Orders</button><button data-tab="products">Products</button></div><div id="adminOrdersView"><div class="admin-table-heading"><h3>Recent orders</h3><span>Update order status below</span></div><div class="admin-table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Shipping status</th></tr></thead><tbody id="adminOrdersBody"></tbody></table></div></div><div id="adminProductsView" class="hidden"><div class="admin-table-heading"><h3>Product inventory</h3><button class="button button-dark" id="addProductBtn">+ Add cake</button></div><div class="admin-table-wrap"><table><thead><tr><th>Cake</th><th>Category</th><th>Price</th><th>Availability</th></tr></thead><tbody id="adminProductsBody"></tbody></table></div><form id="addProductForm" class="add-product-form hidden"><h3>Add a cake</h3><div class="form-row"><label>Cake name<input id="newCakeName" required placeholder="e.g. Lemon Cloud"></label><label>Price (₹)<input id="newCakePrice" type="number" min="100" required placeholder="850"></label></div><div class="form-row"><label>Flavour<select id="newCakeFlavour"><option>Vanilla</option><option>Chocolate</option><option>Strawberry</option><option>Red Velvet</option></select></label><label>Category<select id="newCakeCategory"><option>Classic</option><option>Celebration</option><option>Chocolate</option><option>Vegan</option></select></label></div><button class="button button-dark" type="submit">Add to storefront</button></form></div><p class="admin-disclaimer">This is a front-end demonstration. Orders and product edits are saved in local browser storage; there is no real payment, email, or shipping integration.</p></div></section>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
