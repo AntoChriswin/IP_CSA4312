@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — BlossomGifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+    <div class="shop-head">
+      <h1 id="title">All gifts</h1>
+      <p class="muted" id="subtitle"></p>
+      <div class="subnav" id="subnav"></div>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="filters" id="filters" aria-label="Filters"></aside>
+      <section>
+        <div class="toolbar">
+          <div class="active-filters" id="active">
+            <button class="btn btn-ghost btn-sm filter-toggle" onclick="toggleFilters(true)"><i data-i="filter"></i> Filters</button>
+          </div>
+          <div class="row-between" style="gap:10px">
+            <span class="muted small" id="count"></span>
+            <select class="select" id="sort" aria-label="Sort products">
+              <option value="popular">Most popular</option>
+              <option value="rating">Top rated</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="new">Newest</option>
+            </select>
+          </div>
+        </div>
+        <div class="pgrid shop" id="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    const list = k => (qs(k) || '').split(',').filter(Boolean);
+    const state = { cat: qs('cat') || '', sub: qs('sub') || '', occ: list('occ'), rec: list('rec'), price: list('price'), q: qs('q') || '', sort: qs('sort') || 'popular' };
+
+    function matches(p, skip) {
+      if (skip !== 'cat' && state.cat && p.cat !== state.cat) return false;
+      if (skip !== 'cat' && state.sub && p.sub !== state.sub) return false;
+      if (skip !== 'occ' && state.occ.length && !state.occ.some(o => p.occasions.includes(o))) return false;
+      if (skip !== 'rec' && state.rec.length && !state.rec.some(r => p.recipients.includes(r))) return false;
+      if (skip !== 'price' && state.price.length && !state.price.some(id => { const b = PRICE_BANDS.find(x => x.id === id); return b && p.price >= b.min && p.price <= b.max; })) return false;
+      if (state.q) { const hay = `${p.name} ${p.desc} ${getCat(p.cat)?.name} ${getSub(p.cat, p.sub)?.name}`.toLowerCase(); if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
+      return true;
+    }
+    const countFor = (skip, fn) => liveProducts().filter(p => matches(p, skip) && fn(p)).length;
+
+    function syncURL() {
+      const u = new URLSearchParams();
+      if (state.cat) u.set('cat', state.cat); if (state.sub) u.set('sub', state.sub);
+      ['occ', 'rec', 'price'].forEach(k => state[k].length && u.set(k, state[k].join(',')));
+      if (state.q) u.set('q', state.q); if (state.sort !== 'popular') u.set('sort', state.sort);
+      history.replaceState(null, '', 'shop.html' + (u.toString() ? '?' + u : ''));
+    }
+
+    function renderFilters() {
+      const cats = categoriesByPopularity();
+      const opt = (type, val, label, n, checked, cls = '') =>
+        `<label class="fopt ${cls}"><input type="${type === 'cat' || type === 'sub' ? 'radio' : 'checkbox'}" name="${type}" value="${val}" ${checked ? 'checked' : ''} ${n === 0 && !checked ? 'disabled' : ''}> ${label}<span class="n">${n}</span></label>`;
+      document.getElementById('filters').innerHTML = `
+        <div class="row-between" style="padding-top:12px"><b>Filters</b><button class="icon-btn sm filter-toggle" aria-label="Close filters" onclick="toggleFilters(false)">${icon('x')}</button></div>
+        <div class="fgroup"><h4>Category</h4>
+          ${opt('cat', '', 'All categories', countFor('cat', () => true), !state.cat)}
+          ${cats.map(c => opt('cat', c.id, esc(c.name), countFor('cat', p => p.cat === c.id), state.cat === c.id && !state.sub)
+            + (state.cat === c.id ? subsByPopularity(c).map(s => opt('sub', s.id, esc(s.name), countFor('cat', p => p.cat === c.id && p.sub === s.id), state.sub === s.id, 'sub')).join('') : '')).join('')}
+        </div>
+        <div class="fgroup"><h4>Occasion</h4>${OCCASIONS.map(o => opt('occ', o.id, o.name, countFor('occ', p => p.occasions.includes(o.id)), state.occ.includes(o.id))).join('')}</div>
+        <div class="fgroup"><h4>Recipient</h4>${RECIPIENTS.map(r => opt('rec', r.id, r.name, countFor('rec', p => p.recipients.includes(r.id)), state.rec.includes(r.id))).join('')}</div>
+        <div class="fgroup"><h4>Price</h4>${PRICE_BANDS.map(b => opt('price', b.id, b.name, countFor('price', p => p.price >= b.min && p.price <= b.max), state.price.includes(b.id))).join('')}</div>
+        <button class="btn btn-primary btn-block filter-toggle" onclick="toggleFilters(false)">Show results</button>`;
+      document.querySelectorAll('#filters input').forEach(inp => inp.onchange = () => {
+        const k = inp.name;
+        if (k === 'cat') { state.cat = inp.value; state.sub = ''; }
+        else if (k === 'sub') { state.sub = inp.value; }
+        else state[k] = inp.checked ? [...state[k], inp.value] : state[k].filter(v => v !== inp.value);
+        render();
+      });
+    }
+
+    function render() {
+      syncURL();
+      const cat = getCat(state.cat), sub = getSub(state.cat, state.sub);
+      const occ = state.occ.length === 1 ? OCCASIONS.find(o => o.id === state.occ[0]) : null;
+      const rec = state.rec.length === 1 ? RECIPIENTS.find(r => r.id === state.rec[0]) : null;
+      document.getElementById('title').textContent = state.q ? `Results for “${state.q}”` : sub ? sub.name : cat ? cat.name : occ ? occ.name + ' gifts' : rec ? 'Gifts ' + rec.name.toLowerCase() : 'All gifts';
+      document.title = document.getElementById('title').textContent + ' — BlossomGifts';
+      document.getElementById('subtitle').textContent = cat ? (cat.blurb || '') + (sub ? '' : ` · ${cat.subs.length} collections`) : 'Flowers, cakes, hampers & keepsakes — delivered same day.';
+      document.getElementById('crumbs').innerHTML = `<a href="index.html">Home</a>${icon('chevronRight')}<a href="shop.html">Shop</a>`
+        + (cat ? `${icon('chevronRight')}${sub ? `<a href="shop.html?cat=${cat.id}">${esc(cat.name)}</a>${icon('chevronRight')}<b>${esc(sub.name)}</b>` : `<b>${esc(cat.name)}</b>`}` : '');
+      // Subcategory chips for current category, or category chips otherwise
+      document.getElementById('subnav').innerHTML = cat
+        ? `<a class="chip ${!sub ? 'on' : ''}" href="shop.html?cat=${cat.id}">All ${esc(cat.name)}</a>` + subsByPopularity(cat).map(s => `<a class="chip ${sub?.id === s.id ? 'on' : ''}" href="shop.html?cat=${cat.id}&sub=${s.id}">${esc(s.name)} <span>${subCount(cat.id, s.id)}</span></a>`).join('')
+        : categoriesByPopularity().map(c => `<a class="chip" href="shop.html?cat=${c.id}">${icon(CAT_ICONS[c.id] || 'gift')} ${esc(c.name)}</a>`).join('');
+
+      const sorters = { popular: (a, b) => b.sold - a.sold, rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, new: (a, b) => b.created.localeCompare(a.created) };
+      const items = liveProducts().filter(p => matches(p)).sort(sorters[state.sort]);
+      document.getElementById('count').textContent = `${items.length} gift${items.length === 1 ? '' : 's'}`;
+      document.getElementById('sort').value = state.sort;
+      document.getElementById('grid').innerHTML = items.length ? items.map(productCard).join('')
+        : `<div class="no-results">${icon('flower', 'ico empty-ico')}<h3>No gifts match those filters</h3><p class="muted">Try removing a filter or two.</p><button class="btn btn-primary" onclick="clearAll()">Clear all filters</button></div>`;
+
+      const chips = [];
+      if (state.q) chips.push(['q', '', `“${state.q}”`]);
+      if (cat) chips.push(['cat', '', sub ? `${cat.name} › ${sub.name}` : cat.name]);
+      state.occ.forEach(v => chips.push(['occ', v, OCCASIONS.find(o => o.id === v)?.name]));
+      state.rec.forEach(v => chips.push(['rec', v, RECIPIENTS.find(r => r.id === v)?.name]));
+      state.price.forEach(v => chips.push(['price', v, PRICE_BANDS.find(b => b.id === v)?.name]));
+      document.getElementById('active').innerHTML = `<button class="btn btn-ghost btn-sm filter-toggle" onclick="toggleFilters(true)">${icon('filter')} Filters${chips.length ? ` (${chips.length})` : ''}</button>`
+        + chips.map(([k, v, label]) => `<button class="chip" onclick="removeFilter('${k}','${v}')">${esc(label)} ${icon('x')}</button>`).join('')
+        + (chips.length > 1 ? `<button class="link-arrow" style="border:0;background:none;font-size:13px" onclick="clearAll()">Clear all</button>` : '');
+      renderFilters();
+    }
+    function removeFilter(k, v) { if (k === 'q') state.q = ''; else if (k === 'cat') { state.cat = ''; state.sub = ''; } else state[k] = state[k].filter(x => x !== v); render(); }
+    function clearAll() { Object.assign(state, { cat: '', sub: '', occ: [], rec: [], price: [], q: '' }); render(); }
+    function toggleFilters(on) { document.getElementById('filters').classList.toggle('open', on); document.getElementById('scrim')?.classList.toggle('on', on); }
+    document.getElementById('sort').onchange = e => { state.sort = e.target.value; render(); };
+    document.addEventListener('DOMContentLoaded', () => { render(); document.getElementById('scrim').addEventListener('click', () => toggleFilters(false)); });
+  </script>
+</body>
+</html>

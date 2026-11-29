@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — BlossomGifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container">
+    <nav class="crumbs"><a href="index.html">Home</a><i data-i="chevronRight"></i><b>My account</b></nav>
+    <div class="acct-layout">
+      <aside class="side-nav" id="side"></aside>
+      <section id="view"></section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    if (!currentUser()) location.replace('login.html?next=account.html');
+    const SECTIONS = [['orders', 'truck', 'My orders'], ['upcoming', 'calendar', 'Scheduled deliveries'], ['notifications', 'bell', 'Email & SMS'], ['rewards', 'crown', 'Rewards'], ['profile', 'user', 'Profile & addresses']];
+    let sec = (location.hash || '#orders').slice(1); if (!SECTIONS.find(s => s[0] === sec)) sec = 'orders';
+    const myOrders = () => DB.orders.filter(o => o.userId === currentUser().id).sort((a, b) => b.placedAt.localeCompare(a.placedAt));
+    const isUpcoming = o => !['delivered', 'cancelled'].includes(o.status) && daysUntil(o.date) > 0;
+
+    function side() {
+      const u = currentUser(); const up = myOrders().filter(isUpcoming).length; const active = myOrders().filter(o => !['delivered', 'cancelled'].includes(o.status) && !isUpcoming(o)).length;
+      document.getElementById('side').innerHTML = `<div class="side-user"><span class="avatar">${initials(u.name)}</span><div><b>${esc(u.name)}</b><br><span class="badge badge-warn">${icon('crown')} ${tierFor(u.points).name} member</span></div></div>`
+        + SECTIONS.map(([id, ic, n]) => `<a href="#${id}" class="${sec === id ? 'on' : ''}">${icon(ic)} ${n}${id === 'orders' && active ? `<span class="badge badge-ok">${active} live</span>` : ''}${id === 'upcoming' && up ? `<span class="badge badge-info">${up}</span>` : ''}</a>`).join('')
+        + `<a href="#" onclick="logout();return false">${icon('logout')} Sign out</a>`;
+    }
+
+    function trackBlock(o) {
+      if (o.status === 'cancelled') return `<div class="track-info" style="background:var(--danger-50)">${icon('x')}<div><b>Order cancelled</b><br>A full refund has been issued to your original payment method.</div></div>`;
+      if (isUpcoming(o)) {
+        const d = new Date(o.date + 'T00:00:00'), slot = SLOTS.find(s => s.id === o.slot);
+        return `<div class="sched"><div class="cal-tile"><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small><b>${d.getDate()}</b></div><div><b>Scheduled · in ${daysUntil(o.date)} day${daysUntil(o.date) > 1 ? 's' : ''}</b><br>${slot.name}, ${slot.time}. Your florist will start arranging on the morning of delivery.</div></div>
+          <div class="row-between" style="margin-top:12px;justify-content:flex-start;gap:8px"><button class="btn btn-ghost btn-sm" onclick="reschedule('${o.id}')">${icon('calendar')} Reschedule</button><button class="btn btn-ghost btn-sm" onclick="cancelOrder('${o.id}')">${icon('x')} Cancel</button></div>`;
+      }
+      const idx = STATUSES.findIndex(s => s.id === o.status);
+      const at = id => o.timeline.find(t => t.status === id)?.at;
+      const live = o.status !== 'delivered';
+      const info = { placed: ['clock', 'We\'ve received your order and are confirming it with a local florist.'], confirmed: ['checkCircle', 'Confirmed! Your florist will begin arranging shortly.'], arranging: ['flower', 'Your gift is being hand-arranged and quality-checked.'], out: ['truck', `Out for delivery with <b>${esc(o.courier?.name || 'our partner')}</b>${o.courier ? ' · ' + esc(o.courier.phone) : ''}. Arriving ${SLOTS.find(s => s.id === o.slot).time}.`], delivered: ['gift', `Delivered to <b>${esc(o.recipient.name)}</b> on ${fmtDateTime(at('delivered') || o.updatedAt)}.`] }[o.status];
+      return `<div class="row-between"><b class="small">${live ? '<span class="live">Live tracking</span>' : 'Tracking'}</b><span class="muted small">Updated ${fmtDateTime(o.updatedAt)}</span></div>
+        <div class="track-bar"><span class="fill" style="width:${idx / (STATUSES.length - 1) * 80}%"></span>
+          ${STATUSES.map((s, i) => `<div class="tstep ${i <= idx ? 'done' : ''} ${i === idx && live ? 'now' : ''}"><i>${icon(s.icon)}</i>${s.name}${at(s.id) ? `<time>${new Date(at(s.id)).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</time>` : ''}</div>`).join('')}
+        </div>
+        <div class="track-info">${icon(info[0])}<div>${info[1]}</div></div>`;
+    }
+
+    function orderCard(o) {
+      const statusBadge = o.status === 'delivered' ? '<span class="badge badge-ok">Delivered</span>' : o.status === 'cancelled' ? '<span class="badge badge-danger">Cancelled</span>' : isUpcoming(o) ? '<span class="badge badge-info">Scheduled</span>' : `<span class="badge badge-rose">${STATUSES.find(s => s.id === o.status).name}</span>`;
+      return `<article class="order-card" id="o-${o.id}">
+        <div class="order-head">
+          <div class="kv"><span>Order</span><b>${o.id}</b></div>
+          <div class="kv"><span>Placed</span><b>${fmtDate(o.placedAt)}</b></div>
+          <div class="kv"><span>Delivery</span><b>${fmtDay(o.date)}</b></div>
+          <div class="kv"><span>Total</span><b>${money(o.total)}</b></div>
+          ${statusBadge}
+        </div>
+        <div class="order-body">
+          <div>
+            <div class="oitems">${o.items.map(i => `<div class="oitem"><a href="product.html?id=${i.pid}" class="img-ph">${imgTag(i.img, '', 120)}</a><div class="grow"><b>${esc(i.name)}</b><br><span class="muted small">Qty ${i.qty}${i.personal ? ' · “' + esc(i.personal) + '”' : ''}</span></div><b>${money(i.price * i.qty)}</b></div>`).join('')}</div>
+            <p class="small" style="margin:14px 0 0">${icon('mapPin', 'ico')} <b>${esc(o.recipient.name)}</b>, ${esc(o.recipient.line)}, ${esc(o.recipient.city)} – ${esc(o.recipient.pin)}</p>
+            ${o.message ? `<p class="small muted" style="margin:6px 0 0">${icon('message', 'ico')} “${esc(o.message)}”</p>` : ''}
+            ${o.status === 'delivered' ? `<button class="btn btn-soft btn-sm" style="margin-top:12px" onclick="reorder('${o.id}')">${icon('refresh')} Send again</button>` : ''}
+          </div>
+          <div class="track">${trackBlock(o)}</div>
+        </div>
+      </article>`;
+    }
+
+    const VIEWS = {
+      orders() {
+        const list = myOrders().filter(o => !isUpcoming(o));
+        return `<div class="row-between" style="margin-bottom:18px"><div><h1 style="font-size:30px;margin:0">My orders</h1><p class="muted" style="margin:4px 0 0">Orders due today update automatically — watch them move.</p></div></div>`
+          + (list.length ? list.map(orderCard).join('') : `<div class="card empty">${icon('box', 'ico empty-ico')}<h3>No orders yet</h3><a href="shop.html" class="btn btn-primary">Start shopping</a></div>`);
+      },
+      upcoming() {
+        const list = myOrders().filter(isUpcoming).sort((a, b) => a.date.localeCompare(b.date));
+        return `<h1 style="font-size:30px">Scheduled deliveries</h1><p class="muted">Future-dated orders we're holding for you. Reschedule or cancel any time before the day.</p>`
+          + (list.length ? list.map(orderCard).join('') : `<div class="card empty">${icon('calendar', 'ico empty-ico')}<h3>Nothing scheduled</h3><p class="muted">Pick a future date at checkout to plan ahead for birthdays & anniversaries.</p><a href="shop.html" class="btn btn-primary">Plan a delivery</a></div>`);
+      },
+      notifications() {
+        const u = currentUser(); const list = DB.notifications.filter(n => n.userId === u.id).sort((a, b) => b.at.localeCompare(a.at));
+        return `<h1 style="font-size:30px">Email & SMS</h1><p class="muted">Every confirmation and delivery alert we've sent you.</p>
+          <div class="card"><div class="row-between" style="padding-bottom:8px"><span class="check">${icon('mail')} Email updates to ${esc(u.email)}</span><label class="switch"><input type="checkbox" ${u.prefs?.email ? 'checked' : ''} onchange="setPref('email',this.checked)"><span></span></label></div>
+          <div class="row-between"><span class="check">${icon('phone')} SMS updates to +91 ${esc(u.phone)}</span><label class="switch"><input type="checkbox" ${u.prefs?.sms ? 'checked' : ''} onchange="setPref('sms',this.checked)"><span></span></label></div></div>
+          <div class="card" style="padding-top:8px">${list.length ? list.map(n => `<div class="notif"><span class="nic ${n.channel}">${icon(n.channel === 'email' ? 'mail' : 'message')}</span><div class="grow"><div class="row-between"><b>${n.channel === 'email' ? esc(n.subject) : 'SMS'}</b><span class="muted small">${fmtDateTime(n.at)}</span></div><p>${esc(n.body)}</p><span class="muted small">to ${esc(n.to)}</span></div></div>`).join('') : '<p class="muted">No messages yet.</p>'}</div>`;
+      },
+      rewards() {
+        const u = currentUser(), tier = tierFor(u.points), next = nextTier(u.points);
+        const pct = next ? (u.points - tier.min) / (next.min - tier.min) * 100 : 100;
+        return `<h1 style="font-size:30px">Rewards</h1><p class="muted">1 point for every ₹10 spent. Your tier discount is applied automatically at checkout.</p>
+          <div class="rewards-hero"><div><span class="muted" style="color:rgba(255,255,255,.7)">Your balance</span><div class="pts">${u.points.toLocaleString('en-IN')} <span style="font-size:18px">points</span></div>
+            <div class="bar"><span style="width:${pct}%"></span></div>
+            <span style="color:rgba(255,255,255,.8);font-size:14px">${next ? `${(next.min - u.points).toLocaleString('en-IN')} points to <b>${next.name}</b> — ${next.off}% off every order` : 'You\'ve reached our highest tier. Thank you!'}</span></div>
+            <div class="tier-badge"><div>${icon('crown')}<b>${tier.name}</b><span style="font-size:12px;opacity:.8">${tier.off ? tier.off + '% off' : 'Member'}</span></div></div></div>
+          <div class="section-head" style="margin:28px 0 14px"><h2 style="font-size:22px">Your offers</h2></div>
+          <div class="price-tiles" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${Object.entries(COUPONS).map(([k, c]) => `<div class="price-tile"><span class="badge badge-rose">${k}</span><b style="margin-top:8px">${esc(c.label)}</b><span>Apply at checkout</span></div>`).join('')}</div>
+          <div class="section-head" style="margin:28px 0 14px"><h2 style="font-size:22px">Tiers</h2></div>
+          <div class="price-tiles" style="grid-template-columns:repeat(3,1fr)">${TIERS.map(t => `<div class="price-tile" style="${t.id === tier.id ? 'border-color:var(--gold);background:var(--gold-50)' : ''}"><b>${t.name}</b><span>${t.min.toLocaleString('en-IN')}+ points · ${t.off ? t.off + '% off always' : 'earn points'}</span></div>`).join('')}</div>`;
+      },
+      profile() {
+        const u = currentUser();
+        return `<h1 style="font-size:30px">Profile & addresses</h1>
+          <div class="card"><h3>${icon('user')} Your details</h3><form id="pf"><div class="grid-2">
+            <label class="field"><span>Full name</span><input name="name" value="${esc(u.name)}" required></label>
+            <label class="field"><span>Mobile</span><input name="phone" value="${esc(u.phone)}" maxlength="10" required></label></div>
+            <label class="field"><span>Email</span><input value="${esc(u.email)}" disabled><span class="hint">Contact support to change your login email.</span></label>
+            <button class="btn btn-primary">Save changes</button></form></div>
+          <div class="card"><h3>${icon('mapPin')} Saved addresses</h3>${u.addresses.length ? u.addresses.map((a, i) => `<div class="notif"><span class="nic sms">${icon('mapPin')}</span><div class="grow"><b>${esc(a.name)}</b> <span class="badge">${esc(a.label)}</span><p>${esc(a.line)}, ${esc(a.city)} – ${esc(a.pin)} · ${esc(a.phone)}</p></div><button class="icon-btn sm" aria-label="Delete address" onclick="delAddr(${i})">${icon('trash')}</button></div>`).join('') : '<p class="muted">No saved addresses yet — they\'re added when you check out.</p>'}</div>`;
+      },
+    };
+
+    function render() {
+      side();
+      document.getElementById('view').innerHTML = VIEWS[sec]();
+      const pf = document.getElementById('pf');
+      if (pf) pf.onsubmit = e => { e.preventDefault(); const u = DB.users.find(x => x.id === currentUser().id); const f = new FormData(pf); if (!/^[6-9]\d{9}$/.test(f.get('phone'))) return toast('Enter a valid mobile number', 'err'); u.name = f.get('name').trim() || u.name; u.phone = f.get('phone'); commit(); renderHeader(); render(); toast('Profile updated'); };
+    }
+    function setPref(k, v) { const u = DB.users.find(x => x.id === currentUser().id); u.prefs = { ...u.prefs, [k]: v }; commit(); toast(`${k === 'email' ? 'Email' : 'SMS'} updates ${v ? 'on' : 'off'}`); }
+    function delAddr(i) { const u = DB.users.find(x => x.id === currentUser().id); u.addresses.splice(i, 1); commit(); render(); toast('Address removed'); }
+    function reorder(id) { const o = DB.orders.find(x => x.id === id); o.items.forEach(i => getProduct(i.pid) && addToCart(i.pid, { qty: i.qty, size: i.size, personal: i.personal })); openCart(); }
+    function cancelOrder(id) {
+      confirmBox('Cancel this scheduled order?', 'You\'ll receive a full refund to your original payment method within 3–5 days.', 'Cancel order', () => {
+        const o = DB.orders.find(x => x.id === id); o.status = 'cancelled'; o.updatedAt = new Date().toISOString();
+        notify(o.userId, 'email', { subject: `Order ${o.id} cancelled`, body: `Your order for ${o.recipient.name} has been cancelled. A refund of ${money(o.total)} is on its way.` });
+        commit(); render(); toast('Order cancelled — refund initiated');
+      });
+    }
+    function reschedule(id) {
+      const o = DB.orders.find(x => x.id === id);
+      openModal(`<h3>Reschedule ${o.id}</h3><p class="muted">Choose a new date and time slot.</p>
+        <label class="field"><span>Delivery date</span><input type="date" id="rd" min="${isoOffset(1)}" max="${isoOffset(90)}" value="${o.date}"></label>
+        <label class="field"><span>Time slot</span><select id="rs">${SLOTS.map(s => `<option value="${s.id}" ${s.id === o.slot ? 'selected' : ''}>${s.name} · ${s.time}</option>`).join('')}</select><span class="hint">Slot price differences are settled on delivery.</span></label>
+        <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="rsave">Save new date</button></div>`);
+      document.getElementById('rsave').onclick = () => {
+        const d = document.getElementById('rd').value; if (!d || daysUntil(d) < 1) return toast('Pick a date from tomorrow onwards', 'err');
+        o.date = d; o.slot = document.getElementById('rs').value; o.updatedAt = new Date().toISOString();
+        if (o.notify?.sms) notify(o.userId, 'sms', { body: `BlossomGifts: Order ${o.id} rescheduled to ${fmtDay(d)}, ${SLOTS.find(s => s.id === o.slot).time}.` });
+        commit(); closeModal(); render(); toast('Delivery rescheduled to ' + fmtDay(d));
+      };
+    }
+
+    window.addEventListener('hashchange', () => { sec = location.hash.slice(1) || 'orders'; if (!VIEWS[sec]) sec = 'orders'; render(); scrollTo({ top: 0 }); });
+    // Live tracking: advance today's orders and refresh the view
+    setInterval(() => { DB = loadDB(); if (tickOrders() && ['orders', 'notifications'].includes(sec)) { render(); toast('Your order status just updated'); } }, 5000);
+    if (currentUser()) { tickOrders(); render(); }
+  </script>
+</body>
+</html>

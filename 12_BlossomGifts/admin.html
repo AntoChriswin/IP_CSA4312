@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — BlossomGifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+  <div class="admin">
+    <aside class="admin-side" id="aside">
+      <a href="admin.html" class="logo"><span class="logo-mark"><i data-i="flower"></i></span><span>Blossom<em>Gifts</em></span></a>
+      <nav id="anav"></nav>
+      <div class="side-foot">
+        <a href="index.html" target="_blank"><i data-i="eye"></i> View storefront</a>
+        <a href="#" onclick="confirmBox('Reset demo data?','Restores the original products, orders and customers.','Reset',()=>{resetDB();setSession({role:'admin',id:'admin'});location.reload()});return false"><i data-i="refresh"></i> Reset demo data</a>
+        <a href="#" onclick="logout();return false"><i data-i="logout"></i> Sign out</a>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
+    <main class="admin-main" id="main"></main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script>
+    if (!isAdmin()) location.replace('login.html?next=admin.html');
+    const NAV = [['dashboard', 'grid', 'Dashboard'], ['products', 'box', 'Products'], ['categories', 'layers', 'Categories'], ['orders', 'truck', 'Orders'], ['customers', 'users', 'Customers']];
+    let sec = location.hash.slice(1) || 'dashboard';
+    const ui = { pq: '', pcat: '', pstatus: '', oq: '', ostatus: '', cq: '', cbuyers: true };
+    const $ = id => document.getElementById(id);
+    const catLabel = p => `${esc(getCat(p.cat)?.name || '—')} › ${esc(getSub(p.cat, p.sub)?.name || '—')}`;
+    const validOrders = () => DB.orders.filter(o => o.status !== 'cancelled');
+    const statusBadge = s => ({ placed: 'badge-warn', confirmed: 'badge-info', arranging: 'badge-rose', out: 'badge-sage', delivered: 'badge-ok', cancelled: 'badge-danger' }[s]);
+    const statusName = s => s === 'cancelled' ? 'Cancelled' : STATUSES.find(x => x.id === s)?.name;
+    function toggleSide(on) { $('aside').classList.toggle('open', on); $('scrim').classList.toggle('on', on); }
+
+    function head(title, sub, actions = '') {
+      return `<div class="admin-top"><div class="row-between" style="gap:10px"><button class="icon-btn admin-burger" aria-label="Menu" onclick="toggleSide(true)">${icon('menu')}</button><div><h1>${title}</h1><p>${sub}</p></div></div><div class="a-filters">${actions}</div></div>`;
+    }
+
+    /* ---------------- Dashboard ---------------- */
+    function vDashboard() {
+      const vo = validOrders(), rev = vo.reduce((s, o) => s + o.total, 0);
+      const buyers = new Set(vo.map(o => o.userId)).size;
+      const todayOrders = DB.orders.filter(o => o.date === isoOffset(0) && o.status !== 'cancelled');
+      const cats = categoriesByPopularity(); const max = Math.max(...cats.map(c => catPopularity(c.id)), 1);
+      return head('Dashboard', `Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'} — here's how BlossomGifts is doing.`, `<a class="btn btn-primary" href="#products" onclick="setTimeout(()=>productForm(),50)">${icon('plus')} Add product</a>`)
+        + `<div class="kpis">
+          <div class="kpi"><div class="row-between"><span>Revenue</span><span class="ic">${icon('rupee')}</span></div><b>${money(rev)}</b><small>${vo.length} paid orders</small></div>
+          <div class="kpi"><div class="row-between"><span>Deliveries today</span><span class="ic">${icon('truck')}</span></div><b>${todayOrders.length}</b><small>${todayOrders.filter(o => o.status === 'delivered').length} delivered so far</small></div>
+          <div class="kpi"><div class="row-between"><span>Customers who checked out</span><span class="ic">${icon('users')}</span></div><b>${buyers}</b><small>of ${DB.users.length} registered</small></div>
+          <div class="kpi"><div class="row-between"><span>Avg. order value</span><span class="ic">${icon('trend')}</span></div><b>${money(vo.length ? rev / vo.length : 0)}</b><small>${liveProducts().length} live products</small></div>
+        </div>
+        <div class="a-grid">
+          <div>
+            <div class="box"><div class="box-head"><h3>Recent orders</h3><a class="link-arrow" href="#orders">All orders ${icon('arrowRight')}</a></div>
+              <div class="table-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Delivery</th><th>Status</th><th class="num">Total</th></tr></thead><tbody>
+              ${[...DB.orders].sort((a, b) => b.placedAt.localeCompare(a.placedAt)).slice(0, 6).map(o => { const u = DB.users.find(x => x.id === o.userId);
+                return `<tr><td><a href="#" onclick="orderModal('${o.id}');return false"><b>${o.id}</b></a></td><td>${esc(u?.name || '—')}</td><td>${fmtDay(o.date)}</td><td><span class="badge ${statusBadge(o.status)}">${statusName(o.status)}</span></td><td class="num">${money(o.total)}</td></tr>`; }).join('')}
+              </tbody></table></div></div>
+            <div class="box"><div class="box-head"><h3>Category popularity</h3><span class="muted small">Determines the order categories appear on the storefront</span></div>
+              <div class="box-pad bars">${cats.map((c, i) => `<div class="barrow"><span><b>#${i + 1}</b> ${esc(c.name)}</span><div class="track"><span style="width:${catPopularity(c.id) / max * 100}%"></span></div><span class="num">${catPopularity(c.id).toLocaleString('en-IN')}</span></div>`).join('')}</div></div>
+          </div>
+          <div>
+            <div class="box"><div class="box-head"><h3>Top products</h3></div><ul class="feed">${[...DB.products].sort((a, b) => b.sold - a.sold).slice(0, 5).map(p => `<li><span class="img-ph pthumb" style="width:40px;height:40px;border-radius:8px;flex-shrink:0">${imgTag(p.img, '', 80)}</span><div class="grow"><b>${esc(p.name)}</b><time>${p.sold.toLocaleString('en-IN')} sold · ${money(p.price)}</time></div></li>`).join('')}</ul></div>
+            <div class="box"><div class="box-head"><h3>Recent admin activity</h3></div><ul class="feed">${DB.activity.slice(0, 7).map(a => `<li><span class="dot"></span><div>${esc(a.text)}<time>${fmtDateTime(a.at)}</time></div></li>`).join('') || '<li class="muted">No activity yet</li>'}</ul></div>
+          </div>
+        </div>`;
+    }
+
+    /* ---------------- Products ---------------- */
+    function vProducts() {
+      let list = DB.products.filter(p => (!ui.pcat || p.cat === ui.pcat) && (!ui.pstatus || (ui.pstatus === 'live' ? p.active !== false : p.active === false))
+        && (!ui.pq || (p.name + ' ' + p.id).toLowerCase().includes(ui.pq.toLowerCase())));
+      return head('Products', `${DB.products.length} items · edit a price inline and press Enter or ✓ to save`,
+        `<button class="btn btn-ghost" onclick="bulkPrice()">${icon('percent')} Adjust prices</button><button class="btn btn-primary" onclick="productForm()">${icon('plus')} Add product</button>`)
+        + `<div class="box"><div class="box-head"><div class="a-filters">
+            <input class="input" id="pq" placeholder="Search name or ID…" value="${esc(ui.pq)}">
+            <select class="select" id="pcat"><option value="">All categories</option>${categoriesByPopularity().map(c => `<option value="${c.id}" ${ui.pcat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+            <select class="select" id="pstatus"><option value="">Any status</option><option value="live" ${ui.pstatus === 'live' ? 'selected' : ''}>Live</option><option value="hidden" ${ui.pstatus === 'hidden' ? 'selected' : ''}>Hidden</option></select>
+          </div><span class="muted small">${list.length} shown</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th class="num">MRP</th><th class="num">Sold</th><th>Visible</th><th class="num">Actions</th></tr></thead><tbody>
+          ${list.map(p => `<tr>
+            <td><div class="pname"><span class="img-ph pthumb">${imgTag(p.img, '', 100)}</span><div><b>${esc(p.name)}</b><span>${p.id}${p.badge ? ' · ' + esc(p.badge) : ''}</span></div></div></td>
+            <td class="small">${catLabel(p)}</td>
+            <td><div class="price-edit" data-id="${p.id}"><span>₹</span><input type="number" min="1" value="${p.price}" aria-label="Price for ${esc(p.name)}"><button title="Save price" aria-label="Save price">${icon('check')}</button></div></td>
+            <td class="num muted">${money(p.mrp)}</td>
+            <td class="num">${p.sold.toLocaleString('en-IN')}</td>
+            <td><label class="switch" title="Show on storefront"><input type="checkbox" ${p.active !== false ? 'checked' : ''} onchange="toggleLive('${p.id}',this.checked)"><span></span></label></td>
+            <td><div class="actions"><a class="icon-btn sm" href="product.html?id=${p.id}" target="_blank" title="View">${icon('eye')}</a><button class="icon-btn sm" title="Edit" onclick="productForm('${p.id}')">${icon('edit')}</button><button class="icon-btn sm" title="Remove" style="color:var(--danger)" onclick="removeProduct('${p.id}')">${icon('trash')}</button></div></td>
+          </tr>`).join('') || `<tr><td colspan="7" class="muted" style="text-align:center;padding:40px">No products match.</td></tr>`}
+          </tbody></table></div></div>`;
+    }
+    function wireProducts() {
+      $('pq').oninput = e => { ui.pq = e.target.value; render(); const i = $('pq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
+      $('pcat').onchange = e => { ui.pcat = e.target.value; render(); };
+      $('pstatus').onchange = e => { ui.pstatus = e.target.value; render(); };
+      document.querySelectorAll('.price-edit').forEach(w => {
+        const inp = w.querySelector('input'), p = getProduct(w.dataset.id);
+        const save = () => setPrice(p, Math.round(+inp.value), inp);
+        inp.oninput = () => w.classList.toggle('dirty', +inp.value !== p.price);
+        inp.onkeydown = e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') { inp.value = p.price; w.classList.remove('dirty'); } };
+        w.querySelector('button').onclick = save;
+      });
+    }
+    function setPrice(p, v, inp) {
+      if (!(v > 0)) { toast('Enter a valid price', 'err'); if (inp) inp.value = p.price; return; }
+      if (v === p.price) return;
+      const old = p.price; p.price = v; if (p.mrp < v) p.mrp = v;
+      logActivity(`Price of "${p.name}" changed from ${money(old)} to ${money(v)}`); commit(); render(); toast(`Price updated: ${money(old)} → ${money(v)}`);
+    }
+    function toggleLive(id, on) { const p = getProduct(id); p.active = on; logActivity(`"${p.name}" ${on ? 'published' : 'hidden from storefront'}`); commit(); toast(on ? 'Product is live' : 'Product hidden from storefront'); }
+    function removeProduct(id) {
+      const p = getProduct(id);
+      confirmBox('Remove this product?', `<b>${esc(p.name)}</b> will be permanently removed from the catalogue. Past orders keep their records.`, 'Remove product', () => {
+        DB.products = DB.products.filter(x => x.id !== id); logActivity(`Removed product "${p.name}"`); commit(); render(); toast('Product removed');
+      });
+    }
+    function bulkPrice() {
+      openModal(`<h3>Adjust prices in bulk</h3><p class="muted">Raise or lower prices for a whole category — handy for festive or seasonal changes.</p>
+        <label class="field"><span>Apply to</span><select id="bc"><option value="">All products</option>${DB.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+        <label class="field"><span>Change by (%)</span><input type="number" id="bp" value="10" step="1"><span class="hint">Use a negative number to reduce, e.g. −15. Prices are rounded to the nearest ₹9.</span></label>
+        <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="bgo">Apply</button></div>`);
+      $('bgo').onclick = () => {
+        const c = $('bc').value, pct = +$('bp').value; if (!pct || pct <= -90) return toast('Enter a percentage between −90 and 500', 'err');
+        const items = DB.products.filter(p => !c || p.cat === c);
+        items.forEach(p => { p.price = Math.max(9, Math.round(p.price * (1 + pct / 100) / 10) * 10 - 1); if (p.mrp < p.price) p.mrp = p.price; });
+        logActivity(`Bulk ${pct > 0 ? 'increase' : 'decrease'} of ${Math.abs(pct)}% on ${items.length} products${c ? ' in ' + getCat(c).name : ''}`);
+        commit(); closeModal(); render(); toast(`${items.length} prices updated`);
+      };
+    }
+
+    function productForm(id) {
+      const p = id ? getProduct(id) : null;
+      const d = p || { name: '', cat: categoriesByPopularity()[0].id, sub: '', price: '', mrp: '', img: 'mixed', desc: '', includes: [], occasions: [], recipients: [], badge: 'New', personalisable: false };
+      openModal(`<h3>${p ? 'Edit product' : 'Add a new product'}</h3><p class="muted">${p ? p.id : 'It will appear on the storefront immediately.'}</p>
+        <form id="pform" novalidate>
+          <label class="field" id="f-name"><span>Product name</span><input name="name" value="${esc(d.name)}" placeholder="e.g. Lavender Dreams Bouquet"><span class="errmsg">Name is required</span></label>
+          <div class="grid-2">
+            <label class="field"><span>Category</span><select name="cat" id="fcat">${DB.categories.map(c => `<option value="${c.id}" ${d.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+            <label class="field" id="f-sub"><span>Subcategory</span><select name="sub" id="fsub"></select><span class="errmsg">Choose or create a subcategory</span></label>
+          </div>
+          <label class="field" id="newsub-wrap" hidden><span>New subcategory name</span><input name="newsub" placeholder="e.g. Orchids"></label>
+          <div class="grid-3">
+            <label class="field" id="f-price"><span>Selling price (₹)</span><input name="price" type="number" min="1" value="${d.price}"><span class="errmsg">Enter a price</span></label>
+            <label class="field" id="f-mrp"><span>MRP (₹)</span><input name="mrp" type="number" min="1" value="${d.mrp}"><span class="hint">Leave blank = no discount</span><span class="errmsg">MRP must be ≥ price</span></label>
+            <label class="field"><span>Badge</span><select name="badge">${['', 'New', 'Bestseller', 'Premium'].map(b => `<option ${d.badge === b ? 'selected' : ''} value="${b}">${b || 'None'}</option>`).join('')}</select></label>
+          </div>
+          <div class="field"><span>Photo</span><div class="img-picker" id="ipick">${Object.keys(PHOTOS).map(k => `<button type="button" data-k="${k}" class="${d.img === k ? 'on' : ''}" title="${k}"><div class="img-ph">${imgTag(k, k, 120)}</div></button>`).join('')}</div>
+            <input name="img" id="fimg" value="${PHOTOS[d.img] ? '' : esc(d.img)}" placeholder="…or paste an image URL (https://…)"></div>
+          <label class="field" id="f-desc"><span>Description</span><textarea name="desc" placeholder="What makes this gift special?">${esc(d.desc)}</textarea><span class="errmsg">Add a short description</span></label>
+          <label class="field"><span>What's included <span class="hint">(one per line)</span></span><textarea name="includes" rows="3">${esc(d.includes.join('\n'))}</textarea></label>
+          <div class="field"><span>Occasions</span><div class="checks">${OCCASIONS.map(o => `<label><input type="checkbox" name="occ" value="${o.id}" ${d.occasions.includes(o.id) ? 'checked' : ''}>${o.name}</label>`).join('')}</div></div>
+          <div class="field"><span>Recipients</span><div class="checks">${RECIPIENTS.map(r => `<label><input type="checkbox" name="rec" value="${r.id}" ${d.recipients.includes(r.id) ? 'checked' : ''}>${r.name.replace('For ', '')}</label>`).join('')}</div></div>
+          <label class="check" style="margin:6px 0 4px"><input type="checkbox" name="personal" ${d.personalisable ? 'checked' : ''}> Customers can personalise this item (name / message)</label>
+          <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary">${p ? 'Save changes' : 'Add product'}</button></div>
+        </form>`, { wide: true });
+      let img = PHOTOS[d.img] ? d.img : '';
+      const fillSubs = () => { const c = getCat($('fcat').value); $('fsub').innerHTML = c.subs.map(s => `<option value="${s.id}" ${d.sub === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('') + `<option value="__new">+ New subcategory…</option>`; $('newsub-wrap').hidden = $('fsub').value !== '__new'; };
+      fillSubs(); $('fcat').onchange = fillSubs; $('fsub').onchange = () => $('newsub-wrap').hidden = $('fsub').value !== '__new';
+      document.querySelectorAll('#ipick button').forEach(b => b.onclick = () => { document.querySelectorAll('#ipick button').forEach(x => x.classList.remove('on')); b.classList.add('on'); img = b.dataset.k; $('fimg').value = ''; });
+      $('fimg').oninput = () => document.querySelectorAll('#ipick button').forEach(x => x.classList.remove('on'));
+      $('pform').onsubmit = e => {
+        e.preventDefault(); const f = new FormData(e.target); let ok = true;
+        const bad = (k, c) => { $('f-' + k).classList.toggle('err', c); if (c) ok = false; };
+        const price = Math.round(+f.get('price')), mrp = Math.round(+f.get('mrp')) || price;
+        let sub = f.get('sub'); const newsub = (f.get('newsub') || '').trim();
+        bad('name', !f.get('name').trim()); bad('price', !(price > 0)); bad('mrp', mrp < price); bad('desc', f.get('desc').trim().length < 10); bad('sub', sub === '__new' && !newsub);
+        if (!ok) return toast('Please fix the highlighted fields', 'err');
+        const cat = getCat(f.get('cat'));
+        if (sub === '__new') { sub = slug(newsub); if (!cat.subs.find(s => s.id === sub)) { cat.subs.push({ id: sub, name: newsub }); logActivity(`Added subcategory "${newsub}" to ${cat.name}`); } }
+        const data = { name: f.get('name').trim(), cat: cat.id, sub, price, mrp, img: f.get('img').trim() || img || 'mixed', desc: f.get('desc').trim(),
+          includes: f.get('includes').split('\n').map(s => s.trim()).filter(Boolean), occasions: f.getAll('occ'), recipients: f.getAll('rec'), badge: f.get('badge'), personalisable: !!f.get('personal') };
+        if (p) {
+          if (p.price !== price) logActivity(`Price of "${p.name}" changed from ${money(p.price)} to ${money(price)}`);
+          Object.assign(p, data); logActivity(`Edited product "${p.name}"`); toast('Product updated');
+        } else {
+          const np = { id: 'BG' + (900 + DB.products.length + Math.floor(Math.random() * 99)), ...data, rating: 5, reviews: 0, sold: 0, active: true, created: isoOffset(0) };
+          DB.products.unshift(np); logActivity(`Added product "${np.name}" to ${cat.name} › ${getSub(cat.id, sub).name}`); toast('Product added — it\'s live on the storefront');
+        }
+        commit(); closeModal(); if (sec !== 'products') location.hash = 'products'; else render();
+      };
+    }
+
+    /* ---------------- Categories ---------------- */
+    function vCategories() {
+      return head('Categories', 'Ranked by units sold — this is the order shoppers see on the home page and in the menu.', `<button class="btn btn-primary" onclick="catForm()">${icon('plus')} Add category</button>`)
+        + `<div class="cat-admin">${categoriesByPopularity().map((c, i) => { const n = DB.products.filter(p => p.cat === c.id).length;
+          return `<div class="box"><div class="box-head"><div class="row-between" style="gap:12px;justify-content:flex-start"><span class="img-ph pthumb" style="width:44px;height:44px;border-radius:10px">${imgTag(c.img, '', 100)}</span><div><h3>#${i + 1} ${esc(c.name)}</h3><span class="muted small">${n} products · ${catPopularity(c.id).toLocaleString('en-IN')} sold</span></div></div>
+            <div class="actions" style="display:flex"><button class="icon-btn sm" title="Edit" onclick="catForm('${c.id}')">${icon('edit')}</button><button class="icon-btn sm" title="Delete" style="color:var(--danger)" onclick="delCat('${c.id}')">${icon('trash')}</button></div></div>
+            ${subsByPopularity(c).map(s => `<div class="sub-row"><span>${esc(s.name)} <span class="muted small">· ${DB.products.filter(p => p.cat === c.id && p.sub === s.id).length} items</span></span><button class="icon-btn sm" title="Delete subcategory" onclick="delSub('${c.id}','${s.id}')">${icon('x')}</button></div>`).join('')}
+            <form class="sub-row" onsubmit="addSub(event,'${c.id}')"><input class="input" name="s" placeholder="New subcategory…" style="height:34px"><button class="btn btn-soft btn-sm" style="margin-left:8px">${icon('plus')} Add</button></form></div>`; }).join('')}</div>`;
+    }
+    function addSub(e, cid) {
+      e.preventDefault(); const name = e.target.s.value.trim(); if (!name) return; const c = getCat(cid), id = slug(name);
+      if (c.subs.find(s => s.id === id)) return toast('That subcategory already exists', 'err');
+      c.subs.push({ id, name }); logActivity(`Added subcategory "${name}" to ${c.name}`); commit(); render(); toast('Subcategory added');
+    }
+    function delSub(cid, sid) {
+      const c = getCat(cid), s = getSub(cid, sid), n = DB.products.filter(p => p.cat === cid && p.sub === sid).length;
+      if (n) return toast(`Move or remove the ${n} product${n > 1 ? 's' : ''} in “${s.name}” first`, 'err');
+      c.subs = c.subs.filter(x => x.id !== sid); logActivity(`Removed subcategory "${s.name}" from ${c.name}`); commit(); render(); toast('Subcategory removed');
+    }
+    function delCat(cid) {
+      const c = getCat(cid), n = DB.products.filter(p => p.cat === cid).length;
+      if (n) return toast(`“${c.name}” still has ${n} products — remove them first`, 'err');
+      confirmBox('Delete category?', `“${esc(c.name)}” will be removed from the storefront.`, 'Delete', () => { DB.categories = DB.categories.filter(x => x.id !== cid); logActivity(`Deleted category "${c.name}"`); commit(); render(); });
+    }
+    function catForm(cid) {
+      const c = cid ? getCat(cid) : { name: '', blurb: '', img: 'giftPattern' };
+      openModal(`<h3>${cid ? 'Edit category' : 'Add a category'}</h3>
+        <form id="cform"><label class="field"><span>Name</span><input name="name" value="${esc(c.name)}" required placeholder="e.g. Dry Fruits"></label>
+        <label class="field"><span>Short tagline</span><input name="blurb" value="${esc(c.blurb || '')}" placeholder="e.g. Premium nuts & dates"></label>
+        ${cid ? '' : `<label class="field"><span>First subcategory</span><input name="sub" required placeholder="e.g. Gift Tins"></label>`}
+        <div class="field"><span>Cover photo</span><div class="img-picker" id="cpick">${Object.keys(PHOTOS).map(k => `<button type="button" data-k="${k}" class="${c.img === k ? 'on' : ''}"><div class="img-ph">${imgTag(k, k, 120)}</div></button>`).join('')}</div></div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary">${cid ? 'Save' : 'Add category'}</button></div></form>`, { wide: true });
+      let img = c.img;
+      document.querySelectorAll('#cpick button').forEach(b => b.onclick = () => { document.querySelectorAll('#cpick button').forEach(x => x.classList.remove('on')); b.classList.add('on'); img = b.dataset.k; });
+      $('cform').onsubmit = e => {
+        e.preventDefault(); const f = new FormData(e.target); const name = f.get('name').trim(); if (!name) return;
+        if (cid) { Object.assign(c, { name, blurb: f.get('blurb').trim(), img }); logActivity(`Edited category "${name}"`); }
+        else {
+          const id = slug(name); if (getCat(id)) return toast('A category with that name exists', 'err');
+          DB.categories.push({ id, name, blurb: f.get('blurb').trim(), img, subs: [{ id: slug(f.get('sub')), name: f.get('sub').trim() }] }); logActivity(`Added category "${name}"`);
+        }
+        commit(); closeModal(); render(); toast(cid ? 'Category saved' : 'Category added');
+      };
+    }
+
+    /* ---------------- Orders ---------------- */
+    function vOrders() {
+      const list = [...DB.orders].sort((a, b) => b.placedAt.localeCompare(a.placedAt)).filter(o => (!ui.ostatus || o.status === ui.ostatus) && (!ui.oq || (o.id + ' ' + o.recipient.name + ' ' + (DB.users.find(u => u.id === o.userId)?.name || '')).toLowerCase().includes(ui.oq.toLowerCase())));
+      return head('Orders', 'Update a status and the customer is notified by email/SMS automatically.')
+        + `<div class="box"><div class="box-head"><div class="a-filters"><input class="input" id="oq" placeholder="Search order, customer, recipient…" value="${esc(ui.oq)}">
+          <select class="select" id="ostatus"><option value="">All statuses</option>${[...STATUSES.map(s => [s.id, s.name]), ['cancelled', 'Cancelled']].map(([id, n]) => `<option value="${id}" ${ui.ostatus === id ? 'selected' : ''}>${n}</option>`).join('')}</select></div><span class="muted small">${list.length} orders</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Recipient</th><th>Delivery</th><th>Payment</th><th class="num">Total</th><th>Status</th><th></th></tr></thead><tbody>
+          ${list.map(o => { const u = DB.users.find(x => x.id === o.userId), sl = SLOTS.find(s => s.id === o.slot);
+            return `<tr><td><b>${o.id}</b><br><span class="muted small">${fmtDate(o.placedAt)}</span></td><td>${esc(u?.name || '—')}</td><td>${esc(o.recipient.name)}<br><span class="muted small">${esc(o.recipient.city)}</span></td>
+              <td>${fmtDay(o.date)}<br><span class="muted small">${sl.time}</span></td><td class="small">${esc(o.payment.method.toUpperCase())}</td><td class="num">${money(o.total)}</td>
+              <td><select class="select" style="height:34px;font-size:13px" onchange="setStatus('${o.id}',this.value)">${[...STATUSES.map(s => [s.id, s.name]), ['cancelled', 'Cancelled']].map(([id, n]) => `<option value="${id}" ${o.status === id ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
+              <td><button class="icon-btn sm" title="View" onclick="orderModal('${o.id}')">${icon('eye')}</button></td></tr>`; }).join('')}
+          </tbody></table></div></div>`;
+    }
+    function setStatus(id, s) {
+      const o = DB.orders.find(x => x.id === id);
+      if (s === 'cancelled') { o.status = 'cancelled'; o.updatedAt = new Date().toISOString(); notify(o.userId, 'email', { subject: `Order ${o.id} cancelled`, body: `Your order has been cancelled and ${money(o.total)} will be refunded.` }); }
+      else advanceOrder(o, s);
+      logActivity(`Order ${o.id} marked "${statusName(s)}"`); commit(); render(); toast(`${o.id} → ${statusName(s)} · customer notified`);
+    }
+    function orderModal(id) {
+      const o = DB.orders.find(x => x.id === id), u = DB.users.find(x => x.id === o.userId), sl = SLOTS.find(s => s.id === o.slot);
+      openModal(`<h3>Order ${o.id} <span class="badge ${statusBadge(o.status)}">${statusName(o.status)}</span></h3><p class="muted">Placed ${fmtDateTime(o.placedAt)} by ${esc(u?.name || '—')}</p>
+        <div class="kv-grid"><div><span>Deliver on</span><b>${fmtDay(o.date)}</b></div><div><span>Slot</span><b>${sl.time}</b></div><div><span>Payment</span><b>${esc(o.payment.method.toUpperCase())} · ${esc(o.payment.ref)}</b></div>
+        <div style="grid-column:span 2"><span>Recipient</span><b>${esc(o.recipient.name)} · +91 ${esc(o.recipient.phone)}</b><br><span style="font-size:13px;color:var(--ink-2)">${esc(o.recipient.line)}, ${esc(o.recipient.city)} – ${esc(o.recipient.pin)}</span></div><div><span>Notify via</span><b>${[o.notify?.email && 'Email', o.notify?.sms && 'SMS'].filter(Boolean).join(' + ') || 'None'}</b></div></div>
+        ${o.message ? `<p class="small">${icon('message', 'ico')} Card message: “${esc(o.message)}”</p>` : ''}
+        <table class="tbl"><tbody>${o.items.map(i => `<tr><td><div class="pname" style="min-width:0"><span class="img-ph pthumb">${imgTag(i.img, '', 100)}</span><div><b>${esc(i.name)}</b><span>${i.personal ? '“' + esc(i.personal) + '”' : ''}</span></div></div></td><td>× ${i.qty}</td><td class="num">${money(i.price * i.qty)}</td></tr>`).join('')}
+          <tr><td colspan="2">Delivery & slot</td><td class="num">${money(o.delivery)}</td></tr>${o.discount ? `<tr><td colspan="2">Discounts ${o.coupon ? '(' + o.coupon + ')' : ''}</td><td class="num" style="color:var(--ok)">−${money(o.discount)}</td></tr>` : ''}
+          <tr><td colspan="2"><b>Total</b></td><td class="num"><b>${money(o.total)}</b></td></tr></tbody></table>`, { wide: true });
+    }
+
+    /* ---------------- Customers ---------------- */
+    function custStats(u) {
+      const os = DB.orders.filter(o => o.userId === u.id), paid = os.filter(o => o.status !== 'cancelled');
+      return { os, count: paid.length, spent: paid.reduce((s, o) => s + o.total, 0), last: os.map(o => o.placedAt).sort().pop() };
+    }
+    function vCustomers() {
+      const rows = DB.users.map(u => ({ u, ...custStats(u) })).filter(r => (!ui.cbuyers || r.os.length) && (!ui.cq || (r.u.name + r.u.email + r.u.phone).toLowerCase().includes(ui.cq.toLowerCase())))
+        .sort((a, b) => b.spent - a.spent);
+      return head('Customers', 'Everyone who has checked out — click a row to see full details and order history.', `<button class="btn btn-ghost" onclick="exportCSV()">${icon('arrowRight')} Export CSV</button>`)
+        + `<div class="box"><div class="box-head"><div class="a-filters"><input class="input" id="cq" placeholder="Search name, email or phone…" value="${esc(ui.cq)}">
+            <label class="check small"><input type="checkbox" id="cbuyers" ${ui.cbuyers ? 'checked' : ''}> Only customers who checked out</label></div><span class="muted small">${rows.length} customers</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Customer</th><th>Phone</th><th>City</th><th class="num">Orders</th><th class="num">Total spent</th><th>Last order</th><th>Tier</th><th></th></tr></thead><tbody>
+          ${rows.map(({ u, count, spent, last }) => `<tr style="cursor:pointer" onclick="custModal('${u.id}')"><td><div class="pname" style="min-width:200px"><span class="avatar sm">${initials(u.name)}</span><div><b>${esc(u.name)}</b><span>${esc(u.email)}</span></div></div></td>
+            <td>+91 ${esc(u.phone)}</td><td>${esc(u.addresses[0]?.city || '—')}</td><td class="num">${count}</td><td class="num"><b>${money(spent)}</b></td><td>${last ? fmtDate(last) : '—'}</td>
+            <td><span class="badge badge-warn">${tierFor(u.points).name}</span></td><td><button class="icon-btn sm" aria-label="View ${esc(u.name)}">${icon('eye')}</button></td></tr>`).join('') || `<tr><td colspan="8" class="muted" style="text-align:center;padding:40px">No customers found.</td></tr>`}
+          </tbody></table></div></div>`;
+    }
+    function custModal(id) {
+      const u = DB.users.find(x => x.id === id), s = custStats(u);
+      const recips = [...new Set(s.os.map(o => o.recipient.name))];
+      const pays = [...new Set(s.os.map(o => o.payment.method.toUpperCase()))];
+      openModal(`<div class="cust-head"><span class="avatar">${initials(u.name)}</span><div><h3 style="margin:0">${esc(u.name)}</h3><span class="muted small">Customer ${u.id} · joined ${fmtDate(u.joined)}</span></div></div>
+        <div class="kv-grid">
+          <div><span>Email</span><b>${esc(u.email)}</b></div><div><span>Mobile</span><b>+91 ${esc(u.phone)}</b></div><div><span>Loyalty</span><b>${tierFor(u.points).name} · ${u.points.toLocaleString('en-IN')} pts</b></div>
+          <div><span>Orders</span><b>${s.count}</b></div><div><span>Total spent</span><b>${money(s.spent)}</b></div><div><span>Avg. order</span><b>${money(s.count ? s.spent / s.count : 0)}</b></div>
+          <div><span>Payment methods</span><b>${pays.join(', ') || '—'}</b></div><div><span>Notifications</span><b>${[u.prefs?.email && 'Email', u.prefs?.sms && 'SMS'].filter(Boolean).join(' + ') || 'Off'}</b></div><div><span>Gifted to</span><b>${recips.length} people</b></div>
+        </div>
+        <p class="label">Saved addresses</p>${u.addresses.length ? u.addresses.map(a => `<p class="small">${icon('mapPin', 'ico')} <b>${esc(a.label)}:</b> ${esc(a.line)}, ${esc(a.city)} – ${esc(a.pin)}</p>`).join('') : '<p class="muted small">None saved</p>'}
+        <p class="label" style="margin-top:16px">Order history</p>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Items</th><th>Recipient</th><th>Delivery</th><th>Status</th><th class="num">Total</th></tr></thead><tbody>
+        ${s.os.sort((a, b) => b.placedAt.localeCompare(a.placedAt)).map(o => `<tr><td><b>${o.id}</b></td><td class="small">${o.items.map(i => esc(i.name) + ' ×' + i.qty).join('<br>')}</td><td>${esc(o.recipient.name)}<br><span class="muted small">${esc(o.recipient.city)}</span></td><td>${fmtDate(o.date)}</td><td><span class="badge ${statusBadge(o.status)}">${statusName(o.status)}</span></td><td class="num">${money(o.total)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No orders yet</td></tr>'}
+        </tbody></table></div>`, { wide: true });
+    }
+    function exportCSV() {
+      const rows = [['ID', 'Name', 'Email', 'Phone', 'City', 'Orders', 'Total spent', 'Points', 'Tier']].concat(DB.users.map(u => { const s = custStats(u); return [u.id, u.name, u.email, u.phone, u.addresses[0]?.city || '', s.count, s.spent, u.points, tierFor(u.points).name]; }).filter(r => r[5] > 0));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'blossomgifts-customers.csv'; a.click();
+      toast('Customer list downloaded');
+    }
+
+    /* ---------------- Router ---------------- */
+    const VIEWS = { dashboard: vDashboard, products: vProducts, categories: vCategories, orders: vOrders, customers: vCustomers };
+    function render() {
+      if (!VIEWS[sec]) sec = 'dashboard';
+      const live = DB.orders.filter(o => !['delivered', 'cancelled'].includes(o.status)).length;
+      $('anav').innerHTML = NAV.map(([id, ic, n]) => `<a href="#${id}" class="${sec === id ? 'on' : ''}">${icon(ic)} ${n}${id === 'orders' && live ? `<span class="badge">${live}</span>` : ''}${id === 'products' ? `<span class="badge">${DB.products.length}</span>` : ''}</a>`).join('');
+      $('main').innerHTML = VIEWS[sec]();
+      if (sec === 'products') wireProducts();
+      if (sec === 'orders') { $('oq').oninput = e => { ui.oq = e.target.value; render(); const i = $('oq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }; $('ostatus').onchange = e => { ui.ostatus = e.target.value; render(); }; }
+      if (sec === 'customers') { $('cq').oninput = e => { ui.cq = e.target.value; render(); const i = $('cq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }; $('cbuyers').onchange = e => { ui.cbuyers = e.target.checked; render(); }; }
+    }
+    window.addEventListener('hashchange', () => { sec = location.hash.slice(1); toggleSide(false); render(); scrollTo({ top: 0 }); });
+    if (isAdmin()) { tickOrders(); render(); }
+  </script>
+</body>
+</html>

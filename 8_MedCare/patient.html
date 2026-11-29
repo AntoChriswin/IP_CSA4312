@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My appointments — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="hospitals.html">Find hospitals</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="patient.html" class="active">My appointments</a>
+    </nav>
+    <div class="header-actions">
+      <a href="hospitals.html" class="btn sm">+ New booking</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<div class="wrap" style="padding-bottom:64px">
+  <div class="spread" style="padding:32px 0 4px;align-items:flex-end">
+    <div class="row" style="gap:16px">
+      <span class="avatar lg" style="width:72px;height:72px;font-size:26px">KS</span>
+      <div>
+        <span class="label">Patient ID <span class="mono">MCP-0088213</span></span>
+        <h1 style="font-size:36px">Karthik Subramanian</h1>
+        <p class="small muted">32 · Male · B+ · Allergic to penicillin</p>
+      </div>
+    </div>
+    <div class="row small"><span class="muted">Family:</span><span class="tag">S. Subramanian (father)</span><a href="#" class="link">+ Add</a></div>
+  </div>
+
+  <div class="tabs" data-tabs="p">
+    <button class="on" data-tab="up">Upcoming (2)</button>
+    <button data-tab="past">Past visits (11)</button>
+    <button data-tab="profile">Profile &amp; settings</button>
+  </div>
+
+  <!-- UPCOMING -->
+  <div class="tab-panel on" data-group="p" data-panel="up">
+    <div class="dash-grid">
+      <div>
+        <div class="ticket">
+          <div class="t-main">
+            <div class="row" style="gap:8px;margin-bottom:10px"><span class="tag green"><span class="dot"></span>Confirmed</span><span class="tag blue">Checked in online</span></div>
+            <div class="when">Tomorrow, 11:20</div>
+            <p class="small muted">Wednesday, 12 November 2026</p>
+            <div class="t-grid">
+              <div><span class="label">Doctor</span><br><a href="doctor.html" class="link">Dr. Meera Iyer</a></div><div><span class="label">Where</span><br>MedCare Main · Room 214</div><div><span class="label">Token</span><br><span class="mono">B-07</span></div>
+            </div>
+          </div>
+          <div class="t-stub">
+            <div><span class="label">Ref</span><div class="mono">MC-26-48213</div></div>
+            <div class="stack" style="gap:6px">
+              <button class="btn ghost sm block" data-open="resched">Reschedule</button>
+              <button class="btn clay sm block" data-open="cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="t-main">
+            <div class="row" style="gap:8px;margin-bottom:10px"><span class="tag mustard"><span class="dot"></span>Awaiting check-in</span></div>
+            <div class="when">Sat 22 Nov, 08:45</div>
+            <p class="small muted">For S. Subramanian (father)</p>
+            <div class="t-grid">
+              <div><span class="label">Doctor</span><br><a href="doctor.html" class="link">Dr. V. Raghavan</a></div><div><span class="label">Where</span><br>MedCare Main · Room 210</div><div><span class="label">Token</span><br><span class="mono">—</span></div>
+            </div>
+          </div>
+          <div class="t-stub">
+            <div><span class="label">Ref</span><div class="mono">MC-26-49007</div></div>
+            <div class="stack" style="gap:6px">
+              <a href="checkin.html" class="btn sm block">Check in</a>
+              <button class="btn clay sm block" data-open="cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Status — tomorrow</h3><span class="mono small muted">MC-26-48213</span></div>
+        <div class="card-pad">
+          <ul class="timeline">
+            <li class="done"><b>Booked</b><div class="small muted">11 Nov, 18:42 · via web</div></li>
+            <li class="done"><b>Check-in form submitted</b><div class="small muted">11 Nov, 18:49</div></li>
+            <li class="done"><b>Reminder sent</b><div class="small muted">SMS + email, 24h before</div></li>
+            <li class="now"><b>Arrive by 11:05</b><div class="small muted">Go to OPD Block B, vitals desk</div></li>
+            <li><b>Consultation</b><div class="small muted">Est. 11:20 – 11:35</div></li>
+            <li style="padding-bottom:0"><b>Prescription &amp; bill</b><div class="small muted">Will appear in past visits</div></li>
+          </ul>
+          <hr class="rule dashed">
+          <a class="link small" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Anna+Nagar+2nd+Avenue+Chennai">Directions to MedCare Main ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAST -->
+  <div class="tab-panel" data-group="p" data-panel="past">
+    <div class="spread" style="margin-bottom:16px">
+      <div class="seg" data-pick><button type="button" class="on">All</button><button type="button">Completed</button><button type="button">Cancelled</button><button type="button">No-show</button></div>
+      <select class="select" style="width:auto"><option>Last 12 months</option><option>2025</option><option>All time</option></select>
+    </div>
+    <div class="card table-wrap">
+      <table class="data">
+        <thead><tr><th>Date</th><th>Doctor</th><th>Hospital</th><th>Status</th><th>Check-in details</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mono">02 Oct 2026</td>
+            <td><div class="who"><span class="avatar sm">MI</span><div><b>Dr. Meera Iyer</b><span class="small muted">Cardiology</span></div></div></td>
+            <td>MedCare Main</td>
+            <td><span class="tag green">Completed</span></td>
+            <td><a href="#" class="link small" data-open="visit">Symptoms, vitals, Rx</a></td>
+            <td class="right"><button class="btn ghost sm" data-open="review" type="button">Write review</button></td>
+          </tr>
+          <tr>
+            <td class="mono">14 Aug 2026</td>
+            <td><div class="who"><span class="avatar sm c2">SK</span><div><b>Dr. Suresh Kumar</b><span class="small muted">Orthopaedics</span></div></div></td>
+            <td>MedCare Main</td>
+            <td><span class="tag green">Completed</span></td>
+            <td><a href="#" class="link small" data-open="visit">Symptoms, X-ray, Rx</a></td>
+            <td class="right"><span class="stars small">★★★★★</span> <span class="small muted">Reviewed</span></td>
+          </tr>
+          <tr>
+            <td class="mono">30 Jul 2026</td>
+            <td><div class="who"><span class="avatar sm c3">RN</span><div><b>Dr. Rekha Nair</b><span class="small muted">Dermatology</span></div></div></td>
+            <td>St. Clare Multispeciality</td>
+            <td><span class="tag">Cancelled by you</span></td>
+            <td class="muted small">—</td>
+            <td class="right"><a href="doctor.html" class="btn ghost sm">Book again</a></td>
+          </tr>
+          <tr>
+            <td class="mono">11 Mar 2026</td>
+            <td><div class="who"><span class="avatar sm">MI</span><div><b>Dr. Meera Iyer</b><span class="small muted">Cardiology</span></div></div></td>
+            <td>MedCare Main</td>
+            <td><span class="tag green">Completed</span></td>
+            <td><a href="#" class="link small" data-open="visit">Symptoms, ECG, Rx</a></td>
+            <td class="right"><span class="stars small">★★★★★</span> <span class="small muted">Reviewed</span></td>
+          </tr>
+          <tr>
+            <td class="mono">06 Jan 2026</td>
+            <td><div class="who"><span class="avatar sm c4">GP</span><div><b>Dr. G. Prakash</b><span class="small muted">General medicine</span></div></div></td>
+            <td>Kaveri Clinic</td>
+            <td><span class="tag clay">Missed</span></td>
+            <td class="muted small">—</td>
+            <td class="right"><a href="doctor.html" class="btn ghost sm">Book again</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="tab-panel" data-group="p" data-panel="profile">
+    <div class="dash-grid">
+      <form class="card" data-demo="Profile updated">
+        <div class="card-head"><h3>Personal details</h3><span class="small muted">Last updated 11 Nov 2026</span></div>
+        <div class="card-pad stack">
+          <div class="grid-2">
+            <label class="field"><span>Full name</span><input class="input" value="Karthik Subramanian"></label>
+            <label class="field"><span>Date of birth</span><input class="input" type="date" value="1993-04-18"></label>
+            <label class="field"><span>Mobile</span><input class="input" value="+91 98400 12312"></label>
+            <label class="field"><span>Email</span><input class="input" value="karthik.s@example.com"></label>
+          </div>
+          <label class="field"><span>Address</span><textarea class="textarea" style="min-height:70px">14, 3rd Main Road, Anna Nagar West, Chennai 600040</textarea></label>
+          <div class="grid-2">
+            <label class="field"><span>Blood group</span><select class="select"><option>B+</option></select></label>
+            <label class="field"><span>Allergies</span><input class="input" value="Penicillin"></label>
+          </div>
+          <div class="row" style="justify-content:flex-end"><button class="btn" type="submit">Save changes</button></div>
+        </div>
+      </form>
+      <div class="stack" style="gap:20px">
+        <div class="card">
+          <div class="card-head"><h3>Reminders</h3></div>
+          <div class="card-pad stack">
+            <label class="check"><input type="checkbox" checked> SMS 24 hours before</label>
+            <label class="check"><input type="checkbox" checked> SMS 2 hours before</label>
+            <label class="check"><input type="checkbox" checked> Email with check-in link</label>
+            <label class="check"><input type="checkbox"> WhatsApp (beta)</label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Security</h3></div>
+          <div class="card-pad stack">
+            <div class="spread small"><span>Password</span><a href="#" class="link">Change</a></div>
+            <div class="spread small"><span>Two-step login (OTP)</span><span class="tag green">On</span></div>
+            <div class="spread small"><span>Download my data</span><a href="#" class="link">Request</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel modal -->
+<div class="modal-bg" id="cancel">
+  <div class="modal">
+    <div class="card-head"><h3>Cancel this appointment?</h3><button class="x" data-close>×</button></div>
+    <div class="card-pad stack">
+      <p>Dr. Meera Iyer · Wed 12 Nov, 11:20. The slot will be released to other patients.</p>
+      <label class="field"><span>Reason <small>(helps the hospital)</small></span>
+        <select class="select"><option>Feeling better</option><option>Can’t make it at this time</option><option>Booked elsewhere</option><option>Other</option></select></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-close>Keep it</button><button class="btn clay" data-toast="Appointment cancelled. SMS confirmation sent.">Yes, cancel</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Reschedule modal -->
+<div class="modal-bg" id="resched">
+  <div class="modal">
+    <div class="card-head"><h3>Pick a new time</h3><button class="x" data-close>×</button></div>
+    <div class="card-pad">
+      <div class="days" data-pick>
+        <div class="day on"><small>Wed</small><b>12</b><i>6 open</i></div>
+        <div class="day"><small>Thu</small><b>13</b><i>9 open</i></div>
+        <div class="day full"><small>Fri</small><b>14</b><i>Full</i></div>
+        <div class="day"><small>Sat</small><b>15</b><i>3 open</i></div>
+        <div class="day"><small>Mon</small><b>17</b><i>12 open</i></div>
+      </div>
+      <div class="slots" data-pick style="margin-top:14px">
+        <button class="slot" type="button">09:30</button><button class="slot" type="button">10:15</button><button class="slot on" type="button">11:20</button><button class="slot" type="button">11:35</button>
+        <button class="slot taken" type="button">12:00</button><button class="slot" type="button">12:15</button><button class="slot" type="button">12:30</button><button class="slot taken" type="button">12:45</button>
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn ghost" data-close>Back</button><button class="btn" data-toast="Rescheduled. New SMS sent.">Confirm new time</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Past visit details -->
+<div class="modal-bg" id="visit">
+  <div class="modal" style="max-width:600px">
+    <div class="card-head"><div><h3>Visit — 02 Oct 2026</h3><span class="small muted">Dr. Meera Iyer · Cardiology · MedCare Main</span></div><button class="x" data-close>×</button></div>
+    <div class="card-pad stack">
+      <span class="label">Check-in details</span>
+      <div class="grid-2 small">
+        <div><span class="muted">Symptoms</span><br>Palpitations, mild chest discomfort</div>
+        <div><span class="muted">Duration</span><br>1–4 weeks</div>
+        <div><span class="muted">BP</span><br><span class="mono">138 / 88</span></div>
+        <div><span class="muted">Pulse · SpO₂</span><br><span class="mono">84 bpm · 98%</span></div>
+      </div>
+      <hr class="rule dashed" style="margin:6px 0">
+      <span class="label">Prescription</span>
+      <table class="data">
+        <tr><td>Amlodipine 5 mg</td><td class="mono">1-0-0</td><td class="muted">90 days</td></tr>
+        <tr><td>Echo (2D) — before next visit</td><td class="mono">—</td><td class="muted">once</td></tr>
+      </table>
+      <div class="row"><a href="#" class="btn ghost sm">Download PDF</a><a href="#" class="btn ghost sm">ECG report.pdf</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Review modal -->
+<div class="modal-bg" id="review">
+  <div class="modal">
+    <div class="card-head"><h3>Review Dr. Meera Iyer</h3><button class="x" data-close>×</button></div>
+    <form class="card-pad stack">
+      <div class="star-input">
+        <input type="radio" id="r5" name="r"><label for="r5">★</label>
+        <input type="radio" id="r4" name="r"><label for="r4">★</label>
+        <input type="radio" id="r3" name="r"><label for="r3">★</label>
+        <input type="radio" id="r2" name="r"><label for="r2">★</label>
+        <input type="radio" id="r1" name="r"><label for="r1">★</label>
+      </div>
+      <textarea class="textarea" placeholder="What would you tell a friend about this visit?"></textarea>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn" data-toast="Thanks — review submitted.">Submit</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

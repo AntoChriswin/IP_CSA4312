@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online check-in — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="hospitals.html">Find hospitals</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="patient.html" class="active">My appointments</a>
+    </nav>
+    <div class="header-actions">
+      <a href="patient.html" class="row" style="text-decoration:none;gap:8px"><span class="avatar sm">KS</span><span class="small hide-sm">Karthik</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice green" style="margin:24px 0 8px">
+    <b>Appointment confirmed.</b> Dr. Meera Iyer · Wed 12 Nov, 11:20 · Ref <span class="mono">MC-26-48213</span>. A confirmation SMS has been sent to +91 98400 •• •12.
+  </div>
+
+  <div style="padding:28px 0 26px">
+    <span class="label">Step 2 of 2 · optional but recommended</span>
+    <h1 style="font-size:clamp(30px,4vw,44px);margin-top:6px">Check in before you arrive</h1>
+    <p class="muted" style="margin-top:8px;max-width:620px">Takes about 3 minutes. The nurse sees this before you walk in, and you go straight to the vitals desk instead of the registration counter.</p>
+  </div>
+
+  <div class="form-layout">
+    <ol class="form-steps">
+      <li class="done">Appointment</li>
+      <li class="now">Personal details</li>
+      <li>Symptoms</li>
+      <li>Medical history</li>
+      <li>Insurance &amp; consent</li>
+    </ol>
+
+    <form data-demo="Check-in submitted" data-go="patient.html">
+      <div class="fieldset">
+        <div class="fs-head"><span class="num">A</span><h3>Personal details</h3><span class="small muted" style="margin-left:auto">Pre-filled from your profile</span></div>
+        <div class="grid-2">
+          <label class="field"><span>Full name</span><input class="input" value="Karthik Subramanian"></label>
+          <label class="field"><span>Date of birth</span><input class="input" type="date" value="1993-04-18"></label>
+          <label class="field"><span>Gender</span><select class="select"><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></label>
+          <label class="field"><span>Blood group</span><select class="select"><option>B+</option><option>A+</option><option>O+</option><option>AB+</option><option>Don’t know</option></select></label>
+          <label class="field"><span>Mobile</span><input class="input" value="+91 98400 12312"></label>
+          <label class="field"><span>Emergency contact</span><input class="input" placeholder="Name and phone"></label>
+        </div>
+      </div>
+
+      <div class="fieldset">
+        <div class="fs-head"><span class="num">B</span><h3>What brings you in?</h3></div>
+        <div class="field" style="margin-bottom:18px">
+          <span>Symptoms <small>(select all that apply)</small></span>
+          <div class="chips">
+            <label><input type="checkbox" checked><span>Chest discomfort</span></label>
+            <label><input type="checkbox"><span>Breathlessness</span></label>
+            <label><input type="checkbox" checked><span>Palpitations</span></label>
+            <label><input type="checkbox"><span>Dizziness</span></label>
+            <label><input type="checkbox"><span>Swelling in legs</span></label>
+            <label><input type="checkbox"><span>Fatigue</span></label>
+            <label><input type="checkbox"><span>Routine follow-up</span></label>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:18px">
+          <label class="field"><span>Since when?</span><select class="select"><option>Less than a week</option><option selected>1–4 weeks</option><option>1–6 months</option><option>Longer</option></select></label>
+          <label class="field"><span>How bad, 1–10?</span><input class="input" type="number" min="1" max="10" value="4"></label>
+        </div>
+        <label class="field"><span>Anything else the doctor should know</span><textarea class="textarea" placeholder="Describe in your own words…">Mostly after climbing stairs in the evening. Goes away in a few minutes.</textarea></label>
+      </div>
+
+      <div class="fieldset">
+        <div class="fs-head"><span class="num">C</span><h3>Medical history</h3></div>
+        <div class="grid-2" style="margin-bottom:18px">
+          <div class="field">
+            <span>Existing conditions</span>
+            <label class="check"><input type="checkbox"> Diabetes</label>
+            <label class="check"><input type="checkbox" checked> High blood pressure</label>
+            <label class="check"><input type="checkbox"> Asthma</label>
+            <label class="check"><input type="checkbox"> Thyroid</label>
+          </div>
+          <div class="stack">
+            <label class="field"><span>Allergies</span><input class="input" value="Penicillin"></label>
+            <label class="field"><span>Current medicines</span><input class="input" value="Amlodipine 5 mg, once daily"></label>
+          </div>
+        </div>
+        <label class="field"><span>Upload previous reports <small>(PDF or photo, max 10 MB)</small></span>
+          <input class="input" type="file" multiple>
+        </label>
+      </div>
+
+      <div class="fieldset">
+        <div class="fs-head"><span class="num">D</span><h3>Insurance &amp; consent</h3></div>
+        <div class="grid-2" style="margin-bottom:18px">
+          <label class="field"><span>Insurance provider</span><select class="select"><option>None / self-pay</option><option selected>Star Health</option><option>HDFC Ergo</option><option>Niva Bupa</option><option>CGHS</option></select></label>
+          <label class="field"><span>Policy number</span><input class="input mono" value="STH-4410-882-19"></label>
+        </div>
+        <label class="check small" style="margin-bottom:8px"><input type="checkbox" checked> I confirm the information above is correct to the best of my knowledge.</label>
+        <label class="check small"><input type="checkbox" checked> I consent to MedCare storing this information in my health record, as described in the privacy policy.</label>
+      </div>
+
+      <div class="spread">
+        <a href="patient.html" class="link small">Skip — I’ll fill it at the hospital</a>
+        <div class="row"><button class="btn ghost" type="button" data-toast="Draft saved">Save draft</button><button class="btn lg" type="submit">Submit check-in</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

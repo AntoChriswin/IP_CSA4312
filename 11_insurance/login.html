@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in — InsureEasy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+      <div>
+        <h2>Welcome back.<br />Your cover, all in one place.</h2>
+        <p>Admins approve agents, agents manage customers and policies, and policyholders track everything in one secure portal.</p>
+      </div>
+      <div class="quote">“I used to keep every client's due date in a notebook. Now SMS reminders go out with one click and my commission is calculated automatically.”<br /><br /><b>— Ravi K., Agent, Chennai</b></div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <h1>Log in</h1>
+        <p class="sub">Choose your portal to continue</p>
+
+        <div class="role-tabs" role="tablist" id="roleTabs">
+          <button type="button" data-role="user" class="active"><i data-i="user"></i> Customer</button>
+          <button type="button" data-role="agent"><i data-i="briefcase"></i> Agent</button>
+          <button type="button" data-role="admin"><i data-i="shieldCheck"></i> Admin</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="ident" id="identLabel">Email address</label>
+            <div class="input-icon"><i data-i="mail"></i><input class="input" id="ident" name="ident" autocomplete="username" required /></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-icon"><i data-i="lock"></i><input class="input" id="password" name="password" type="password" autocomplete="current-password" required /></div>
+          </div>
+          <p class="form-error" id="err" role="alert"></p>
+          <div class="split">
+            <label class="check"><input type="checkbox" checked /> Remember me</label>
+            <a href="#" onclick="toast('A reset link has been sent to your registered email.');return false;" style="font-size:13px">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Log in <i data-i="arrowRight"></i></button>
+        </form>
+
+        <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--ink-500)" id="regLink">
+          New agent? <a href="register.html">Register here</a>
+        </p>
+
+        <div class="demo-hint" id="demoHint"></div>
+        <p style="text-align:center;margin-top:16px"><a href="#" id="resetDemo" style="font-size:12px;color:var(--ink-500)">Reset demo data</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script>
+    const DEMO = {
+      user:  { label: 'Email address', ph: 'you@example.com', hint: 'Demo customer: <code>priya@mail.com</code> / <code>user123</code>' },
+      agent: { label: 'Agent email', ph: 'agent@insureeasy.com', hint: 'Demo agent: <code>ravi@insureeasy.com</code> / <code>agent123</code><br>Pending agents (e.g. <code>karthik@insureeasy.com</code>) cannot log in until the admin approves them.' },
+      admin: { label: 'Admin username', ph: 'admin', hint: 'Demo admin: <code>admin</code> / <code>admin123</code>' },
+    };
+    let role = new URLSearchParams(location.search).get('role') || 'user';
+    if (!DEMO[role]) role = 'user';
+    const err = document.getElementById('err');
+
+    function setRole(r) {
+      role = r;
+      document.querySelectorAll('#roleTabs button').forEach(b => b.classList.toggle('active', b.dataset.role === r));
+      document.getElementById('identLabel').textContent = DEMO[r].label;
+      document.getElementById('ident').placeholder = DEMO[r].ph;
+      document.getElementById('demoHint').innerHTML = DEMO[r].hint;
+      document.getElementById('regLink').style.visibility = r === 'agent' ? 'visible' : 'hidden';
+      err.classList.remove('show');
+    }
+    document.querySelectorAll('#roleTabs button').forEach(b => b.addEventListener('click', () => setRole(b.dataset.role)));
+    setRole(role);
+
+    function fail(msg) { err.textContent = msg; err.classList.add('show'); }
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      db = Store.load();
+      const id = document.getElementById('ident').value.trim().toLowerCase();
+      const pw = document.getElementById('password').value;
+      if (!id || !pw) return fail('Please enter your credentials.');
+
+      if (role === 'admin') {
+        if (id === db.admin.username && pw === db.admin.password) { Session.set({ role: 'admin', id: 'admin' }); location.href = 'admin.html'; }
+        else fail('Invalid admin username or password.');
+      } else if (role === 'agent') {
+        const a = db.agents.find(x => x.email.toLowerCase() === id);
+        if (!a || a.password !== pw) return fail('Invalid email or password.');
+        if (a.status === 'pending') return fail('Your account is awaiting admin approval. You will be notified once approved.');
+        if (a.status === 'rejected') return fail('Your registration was not approved. Please contact the administrator.');
+        Session.set({ role: 'agent', id: a.id }); location.href = 'agent.html';
+      } else {
+        const c = db.customers.find(x => x.email.toLowerCase() === id || x.phone === id);
+        if (!c || c.password !== pw) return fail('Invalid email or password.');
+        Session.set({ role: 'user', id: c.id }); location.href = 'user.html';
+      }
+    });
+
+    document.getElementById('resetDemo').addEventListener('click', e => { e.preventDefault(); db = Store.reset(); toast('Demo data restored.'); });
+  </script>
+</body>
+</html>

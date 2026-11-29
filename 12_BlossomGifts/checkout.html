@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout — BlossomGifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container" id="page"></main>
+  <footer id="site-footer"></footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    const DELIV_KEY = 'blossom_delivery';
+    const page = document.getElementById('page');
+    let pref = {}; try { pref = JSON.parse(localStorage.getItem(DELIV_KEY) || '{}'); } catch (e) { }
+    const user = currentUser();
+    const st = {
+      step: 1, addr: user?.addresses?.length ? 0 : 'new', date: pref.date && daysUntil(pref.date) >= 0 ? pref.date : isoOffset(0),
+      slot: pref.slot || 'std', message: '', from: user?.name.split(' ')[0] || '', notify: { email: user?.prefs?.email ?? true, sms: user?.prefs?.sms ?? true },
+      coupon: '', pay: 'card', newAddr: { name: '', phone: '', line: '', city: '', pin: pref.pin || '', save: true },
+    };
+
+    function slotAvailable(s, date) { if (daysUntil(date) > 0) return true; const h = new Date().getHours(); return s.id === 'std' ? h < 18 : s.start - 2 > h; }
+    function fixSlot() { if (!slotAvailable(SLOTS.find(x => x.id === st.slot), st.date)) st.slot = (SLOTS.find(x => slotAvailable(x, st.date)) || SLOTS[0]).id; }
+
+    function totals() {
+      const lines = cartLines(); const subtotal = lines.reduce((s, l) => s + l.total, 0);
+      const slot = SLOTS.find(s => s.id === st.slot);
+      const base = subtotal >= FREE_DELIVERY_ABOVE ? 0 : STD_FEE;
+      const c = COUPONS[st.coupon]; let couponOff = 0;
+      if (c && subtotal >= c.min) couponOff = c.type === 'pct' ? Math.round(subtotal * c.value / 100) : c.value;
+      const tier = tierFor(user?.points || 0); const tierOff = Math.round((subtotal - couponOff) * tier.off / 100);
+      const total = Math.max(0, subtotal - couponOff - tierOff + base + slot.fee);
+      return { lines, subtotal, slot, base, couponOff, tier, tierOff, total, points: Math.floor(total / 10) };
+    }
+
+    function render() {
+      if (!user) {
+        page.innerHTML = `<div class="success"><div class="success-ico" style="background:var(--primary-50);color:var(--primary)">${icon('lock')}</div><h1>Sign in to check out</h1>
+          <p class="muted">We need an account so you can track your order, get email & SMS updates and earn loyalty points.</p>
+          <div class="hero-cta" style="justify-content:center"><a class="btn btn-primary btn-lg" href="login.html?next=checkout.html">Sign in</a><a class="btn btn-ghost btn-lg" href="login.html?next=checkout.html#register">Create account</a></div></div>`; return;
+      }
+      const t = totals();
+      if (!t.lines.length) {
+        page.innerHTML = `<div class="empty" style="padding:100px 0">${icon('cart', 'ico empty-ico')}<h2>Your basket is empty</h2><p class="muted">Add a gift to get started.</p><a class="btn btn-primary" href="shop.html">Browse gifts</a></div>`; return;
+      }
+      fixSlot();
+      const days = Array.from({ length: 7 }, (_, i) => isoOffset(i));
+      page.innerHTML = `
+        <nav class="crumbs"><a href="index.html">Home</a>${icon('chevronRight')}<a href="#" onclick="openCart();return false">Basket</a>${icon('chevronRight')}<b>Checkout</b></nav>
+        <div class="stepper">
+          <span class="s done"><i>${icon('check', 'ico')}</i> Basket</span><span class="line"></span>
+          <span class="s ${st.step === 1 ? 'on' : 'done'}"><i>${st.step > 1 ? icon('check', 'ico') : 2}</i> Delivery</span><span class="line"></span>
+          <span class="s ${st.step === 2 ? 'on' : ''}"><i>3</i> Payment</span><span class="line"></span>
+          <span class="s"><i>4</i> Done</span>
+        </div>
+        <div class="co-layout">
+          <div>${st.step === 1 ? stepDelivery(days) : stepPayment(t)}</div>
+          <aside class="summary">${summary(t)}</aside>
+        </div>`;
+      wire();
+    }
+
+    function stepDelivery(days) {
+      const a = st.newAddr;
+      return `
+      <div class="card"><h3>${icon('mapPin')} Who's receiving it?</h3>
+        <div class="addr-list">
+          ${user.addresses.map((ad, i) => `<label class="opt"><input type="radio" name="addr" value="${i}" ${st.addr === i ? 'checked' : ''}><b>${esc(ad.name)} <span class="badge" style="margin-left:6px">${esc(ad.label)}</span></b><span>${esc(ad.line)}, ${esc(ad.city)} – ${esc(ad.pin)} · ${esc(ad.phone)}</span></label>`).join('')}
+          <label class="opt"><input type="radio" name="addr" value="new" ${st.addr === 'new' ? 'checked' : ''}><b>${icon('plus', 'ico')} Send to someone new</b><span>Enter the recipient's name and address</span></label>
+        </div>
+        <div id="new-addr" ${st.addr === 'new' ? '' : 'hidden'}>
+          <div class="grid-2">
+            <label class="field" id="f-name"><span>Recipient name</span><input data-k="name" value="${esc(a.name)}" placeholder="e.g. Kavya Nair" autocomplete="name"><span class="errmsg">Please enter the recipient's name</span></label>
+            <label class="field" id="f-phone"><span>Recipient mobile</span><input data-k="phone" value="${esc(a.phone)}" inputmode="tel" maxlength="10" placeholder="10-digit mobile"><span class="errmsg">Enter a valid 10-digit mobile number</span></label>
+          </div>
+          <label class="field" id="f-line"><span>Address</span><input data-k="line" value="${esc(a.line)}" placeholder="House / flat no., street, area"><span class="errmsg">Please enter the delivery address</span></label>
+          <div class="grid-2">
+            <label class="field" id="f-city"><span>City</span><input data-k="city" value="${esc(a.city)}" placeholder="e.g. Bengaluru"><span class="errmsg">Please enter a city</span></label>
+            <label class="field" id="f-pin"><span>Pincode</span><input data-k="pin" value="${esc(a.pin)}" inputmode="numeric" maxlength="6" placeholder="6 digits"><span class="errmsg">Enter a valid 6-digit pincode</span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="save-addr" ${a.save ? 'checked' : ''}> Save this address to my account</label>
+        </div>
+      </div>
+
+      <div class="card"><h3>${icon('calendar')} When should it arrive?</h3>
+        <div class="date-strip">
+          ${days.map(d => { const dt = new Date(d + 'T00:00:00'), o = daysUntil(d);
+            return `<button class="date-pill ${st.date === d ? 'on' : ''}" data-date="${d}"><small>${o === 0 ? 'Today' : o === 1 ? 'Tmrw' : dt.toLocaleDateString('en-IN', { weekday: 'short' })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-IN', { month: 'short' })}</small></button>`; }).join('')}
+          <label class="date-pill cal ${!days.includes(st.date) ? 'on' : ''}">${!days.includes(st.date) ? `<span><small>${new Date(st.date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'short' })}</small><b>${new Date(st.date + 'T00:00:00').getDate()}</b></span>` : `${icon('calendar')}<small>Later</small>`}<input type="date" id="cal" min="${isoOffset(0)}" max="${isoOffset(90)}" aria-label="Schedule a future date"></label>
+        </div>
+        ${daysUntil(st.date) > 1 ? `<div class="sched" style="margin-top:14px"><div class="cal-tile"><small>${new Date(st.date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'short' })}</small><b>${new Date(st.date + 'T00:00:00').getDate()}</b></div><div><b>Scheduled delivery</b><br>We'll hold your order and arrange it fresh on ${fmtDay(st.date)}. You'll get a reminder the day before.</div></div>` : ''}
+        <label class="label" style="margin-top:18px">Time slot</label>
+        <div class="opt-row">${SLOTS.map(s => { const ok = slotAvailable(s, st.date);
+          return `<label class="opt"><input type="radio" name="slot" value="${s.id}" ${st.slot === s.id ? 'checked' : ''} ${ok ? '' : 'disabled'}><b>${s.name}</b><span>${s.time}${ok ? '' : ' · closed today'}</span><span class="fee">${s.fee ? '+' + money(s.fee) : ''}</span></label>`; }).join('')}</div>
+      </div>
+
+      <div class="card"><h3>${icon('message')} Add a gift message <span class="muted small" style="font-weight:400">(free card)</span></h3>
+        <label class="field"><span class="row-between">Message <span class="hint" id="msg-count">${st.message.length}/200</span></span><textarea id="msg" maxlength="200" placeholder="Write something from the heart…">${esc(st.message)}</textarea></label>
+        <div class="chip-wrap" style="margin:-4px 0 14px">${['Happy birthday! 🎂', 'Happy anniversary ❤️', 'Get well soon 🌻', 'Thank you so much!', 'Congratulations! 🎉'].map(m => `<button type="button" class="chip" data-msg="${esc(m)}">${esc(m)}</button>`).join('')}</div>
+        <label class="field" style="max-width:280px"><span>From</span><input id="from" value="${esc(st.from)}" placeholder="Your name"></label>
+      </div>
+
+      <div class="card"><h3>${icon('bell')} Order updates</h3>
+        <p class="muted small" style="margin-top:-8px">Confirmation, out-for-delivery and delivered alerts.</p>
+        <div class="row-between" style="padding:8px 0"><span class="check">${icon('mail')} Email to <b>${esc(user.email)}</b></span><label class="switch"><input type="checkbox" id="n-email" ${st.notify.email ? 'checked' : ''}><span></span></label></div>
+        <div class="row-between" style="padding:8px 0"><span class="check">${icon('phone')} SMS to <b>+91 ${esc(user.phone)}</b></span><label class="switch"><input type="checkbox" id="n-sms" ${st.notify.sms ? 'checked' : ''}><span></span></label></div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="to-pay">Continue to payment ${icon('arrowRight')}</button>`;
+    }
+
+    function recipient() { return st.addr === 'new' ? st.newAddr : user.addresses[st.addr]; }
+
+    function stepPayment(t) {
+      const r = recipient(), slot = SLOTS.find(s => s.id === st.slot);
+      return `
+      <div class="card"><div class="row-between"><h3 style="margin:0">${icon('truck')} Delivery</h3><button class="btn btn-ghost btn-sm" id="back">${icon('edit')} Edit</button></div>
+        <div class="grid-2" style="margin-top:14px;gap:14px">
+          <div><span class="muted small">Recipient</span><br><b>${esc(r.name)}</b><br><span class="small">${esc(r.line)}, ${esc(r.city)} – ${esc(r.pin)}<br>+91 ${esc(r.phone)}</span></div>
+          <div><span class="muted small">Arrives</span><br><b>${fmtDay(st.date)}</b><br><span class="small">${slot.name} · ${slot.time}</span>${st.message ? `<br><span class="small muted">Card: “${esc(st.message)}”</span>` : ''}</div>
+        </div>
+      </div>
+      <div class="card"><h3>${icon('lock')} Payment method</h3>
+        <div class="pay-methods">
+          ${[['card', 'card', 'Card'], ['upi', 'wallet', 'UPI'], ['netbanking', 'bank', 'Net banking'], ['cod', 'cash', 'Cash on delivery']].map(([id, ic, n]) =>
+            `<label class="opt"><input type="radio" name="pay" value="${id}" ${st.pay === id ? 'checked' : ''}>${icon(ic)}<b>${n}</b></label>`).join('')}
+        </div>
+        <div id="pay-fields">${payFields()}</div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="place">${icon('lock')} ${st.pay === 'cod' ? 'Place order' : 'Pay ' + money(t.total) + ' securely'}</button>
+      <div class="secure-note">${icon('shield')} Payments are encrypted with 256-bit SSL. We never store your card details.</div>`;
+    }
+    function payFields() {
+      if (st.pay === 'card') return `<label class="field" id="f-cn"><span>Card number</span><input id="cn" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="cc-number"><span class="errmsg">Enter a valid 16-digit card number</span></label>
+        <div class="grid-3"><label class="field" id="f-ch" style="grid-column:span 1"><span>Name on card</span><input id="ch" placeholder="${esc(user.name)}" autocomplete="cc-name"><span class="errmsg">Required</span></label>
+        <label class="field" id="f-ce"><span>Expiry</span><input id="ce" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp"><span class="errmsg">Use MM/YY</span></label>
+        <label class="field" id="f-cv"><span>CVV</span><input id="cv" maxlength="3" inputmode="numeric" type="password" placeholder="•••" autocomplete="cc-csc"><span class="errmsg">3 digits</span></label></div>`;
+      if (st.pay === 'upi') return `<label class="field" id="f-upi"><span>UPI ID</span><input id="upi" placeholder="yourname@okbank"><span class="hint">You'll approve the payment in your UPI app.</span><span class="errmsg">Enter a valid UPI ID (name@bank)</span></label>`;
+      if (st.pay === 'netbanking') return `<label class="field"><span>Choose your bank</span><select id="bank"><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option></select></label>`;
+      return `<div class="track-info">${icon('cash')}<div>Pay in cash or UPI when the gift is delivered. Please ensure someone at the address can pay.</div></div>`;
+    }
+
+    function summary(t) {
+      const next = nextTier(user.points);
+      return `<div class="card"><h3>Order summary</h3>
+        ${t.lines.map(l => `<div class="sum-line"><div style="position:relative"><div class="img-ph">${imgTag(l.p.img, '', 120)}</div><span class="qbadge">${l.qty}</span></div>
+          <div class="grow"><b class="small" style="display:block;line-height:1.3">${esc(l.p.name)}</b><span class="muted small">${l.size.id !== 'std' ? l.size.name : ''}${l.personal ? ' “' + esc(l.personal) + '”' : ''}</span></div><b class="small">${money(l.total)}</b></div>`).join('')}
+        <div class="coupon-row"><input class="input" id="coupon" placeholder="Coupon code" value="${esc(st.coupon)}" aria-label="Coupon code"><button class="btn btn-dark" id="apply">${st.coupon ? 'Remove' : 'Apply'}</button></div>
+        ${!st.coupon ? `<div class="coupon-hints">${Object.keys(COUPONS).map(k => `<button data-code="${k}" title="${esc(COUPONS[k].label)}">${k}</button>`).join('')}</div>` : `<p class="small" style="color:var(--ok);margin:8px 0 0">${icon('check', 'ico')} ${esc(COUPONS[st.coupon].label)}</p>`}
+        <div class="sum-rows">
+          <div class="row-between"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+          ${t.couponOff ? `<div class="row-between disc"><span>Coupon ${st.coupon}</span><span>−${money(t.couponOff)}</span></div>` : ''}
+          ${t.tierOff ? `<div class="row-between disc"><span>${t.tier.name} member (${t.tier.off}%)</span><span>−${money(t.tierOff)}</span></div>` : ''}
+          <div class="row-between"><span>Delivery</span><span>${t.base ? money(t.base) : '<span style="color:var(--ok)">Free</span>'}</span></div>
+          ${t.slot.fee ? `<div class="row-between"><span>${t.slot.name} slot</span><span>${money(t.slot.fee)}</span></div>` : ''}
+          <div class="row-between total"><span>Total</span><span>${money(t.total)}</span></div>
+        </div>
+        <div class="loyalty-box">${icon('crown')}<div>You'll earn <b>${t.points} points</b> on this order.${next ? ` ${(next.min - user.points).toLocaleString('en-IN')} more points to reach <b>${next.name}</b> (${next.off}% off).` : ' You are at our top tier!'}</div></div>
+      </div>`;
+    }
+
+    function wire() {
+      const $ = id => document.getElementById(id);
+      document.querySelectorAll('input[name=addr]').forEach(r => r.onchange = () => { st.addr = r.value === 'new' ? 'new' : +r.value; $('new-addr').hidden = st.addr !== 'new'; });
+      document.querySelectorAll('#new-addr input[data-k]').forEach(i => i.oninput = () => { st.newAddr[i.dataset.k] = i.value.trim(); i.closest('.field').classList.remove('err'); });
+      if ($('save-addr')) $('save-addr').onchange = e => st.newAddr.save = e.target.checked;
+      document.querySelectorAll('.date-pill[data-date]').forEach(b => b.onclick = () => { st.date = b.dataset.date; render(); });
+      if ($('cal')) $('cal').onchange = e => { if (e.target.value) { st.date = e.target.value; render(); } };
+      document.querySelectorAll('input[name=slot]').forEach(r => r.onchange = () => { st.slot = r.value; rerenderSummary(); });
+      if ($('msg')) $('msg').oninput = e => { st.message = e.target.value; $('msg-count').textContent = st.message.length + '/200'; };
+      document.querySelectorAll('[data-msg]').forEach(b => b.onclick = () => { st.message = b.dataset.msg; $('msg').value = st.message; $('msg-count').textContent = st.message.length + '/200'; });
+      if ($('from')) $('from').oninput = e => st.from = e.target.value;
+      if ($('n-email')) $('n-email').onchange = e => st.notify.email = e.target.checked;
+      if ($('n-sms')) $('n-sms').onchange = e => st.notify.sms = e.target.checked;
+      if ($('to-pay')) $('to-pay').onclick = () => { if (validateDelivery()) { st.step = 2; render(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+      if ($('back')) $('back').onclick = () => { st.step = 1; render(); };
+      document.querySelectorAll('input[name=pay]').forEach(r => r.onchange = () => { st.pay = r.value; render(); });
+      if ($('cn')) $('cn').oninput = e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+      if ($('ce')) $('ce').oninput = e => { let v = e.target.value.replace(/\D/g, '').slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2); e.target.value = v; };
+      if ($('place')) $('place').onclick = placeOrder;
+      wireSummary();
+    }
+    function wireSummary() {
+      const $ = id => document.getElementById(id);
+      $('apply').onclick = () => applyCoupon(st.coupon ? '' : $('coupon').value);
+      $('coupon').onkeydown = e => { if (e.key === 'Enter') applyCoupon($('coupon').value); };
+      document.querySelectorAll('[data-code]').forEach(b => b.onclick = () => applyCoupon(b.dataset.code));
+    }
+    function rerenderSummary() { document.querySelector('.summary').innerHTML = summary(totals()); wireSummary(); }
+    function applyCoupon(code) {
+      code = (code || '').trim().toUpperCase();
+      if (!code) { st.coupon = ''; rerenderSummary(); return; }
+      const c = COUPONS[code], sub = totals().subtotal;
+      if (!c) return toast('That code isn\'t valid', 'err');
+      if (sub < c.min) return toast(`${code} needs a subtotal of ${money(c.min)} or more`, 'err');
+      st.coupon = code; rerenderSummary(); toast(`${code} applied — ${c.label}`);
+    }
+
+    function validateDelivery() {
+      if (st.addr !== 'new') return true;
+      const a = st.newAddr; let ok = true;
+      const bad = (id, cond) => { document.getElementById(id).classList.toggle('err', cond); if (cond) ok = false; };
+      bad('f-name', !a.name); bad('f-phone', !/^[6-9]\d{9}$/.test(a.phone)); bad('f-line', a.line.length < 5); bad('f-city', !a.city); bad('f-pin', !/^[1-9]\d{5}$/.test(a.pin));
+      if (!ok) { toast('Please check the highlighted fields', 'err'); document.querySelector('.field.err input')?.focus(); }
+      return ok;
+    }
+    function validatePayment() {
+      const $ = id => document.getElementById(id); let ok = true;
+      const bad = (id, cond) => { $(id).classList.toggle('err', cond); if (cond) ok = false; };
+      if (st.pay === 'card') {
+        bad('f-cn', $('cn').value.replace(/\s/g, '').length !== 16); bad('f-ch', !$('ch').value.trim());
+        const [m, y] = ($('ce').value || '').split('/').map(Number); bad('f-ce', !(m >= 1 && m <= 12 && y >= 0)); bad('f-cv', !/^\d{3}$/.test($('cv').value));
+      }
+      if (st.pay === 'upi') bad('f-upi', !/^[\w.\-]{2,}@[a-z]{2,}$/i.test($('upi').value.trim()));
+      if (!ok) toast('Please check your payment details', 'err');
+      return ok;
+    }
+
+    function placeOrder() {
+      if (!validatePayment()) return;
+      const btn = document.getElementById('place'); btn.disabled = true; btn.innerHTML = `${icon('refresh')} Processing securely…`;
+      setTimeout(() => {
+        const t = totals(), r = { ...recipient() }; delete r.save; delete r.label;
+        const now = new Date().toISOString();
+        const ref = st.pay === 'card' ? 'XXXX ' + document.getElementById('cn').value.slice(-4) : st.pay === 'upi' ? document.getElementById('upi').value : st.pay === 'netbanking' ? document.getElementById('bank').value : 'Pay on delivery';
+        const order = {
+          id: 'BG-' + String(Date.now()).slice(-5), userId: user.id,
+          items: t.lines.map(l => ({ pid: l.pid, name: l.p.name, img: l.p.img, price: l.unit, qty: l.qty, size: l.size.id, personal: l.personal })),
+          subtotal: t.subtotal, delivery: t.base + t.slot.fee, discount: t.couponOff + t.tierOff, total: t.total, date: st.date, slot: st.slot,
+          recipient: r, message: st.message + (st.from && st.message ? ` — ${st.from}` : ''), notify: { ...st.notify }, payment: { method: st.pay, ref },
+          status: 'placed', placedAt: now, updatedAt: now, timeline: [{ status: 'placed', at: now }], coupon: st.coupon,
+        };
+        DB.orders.unshift(order);
+        t.lines.forEach(l => { const p = getProduct(l.pid); if (p) p.sold += l.qty; });
+        const u = DB.users.find(x => x.id === user.id);
+        u.points = (u.points || 0) + t.points; u.prefs = { ...st.notify };
+        if (st.addr === 'new' && st.newAddr.save) u.addresses.push({ label: 'Saved', ...r });
+        const slot = SLOTS.find(s => s.id === st.slot);
+        const emailBody = `Hi ${u.name.split(' ')[0]}, thank you for your order! ${order.items.length} gift${order.items.length > 1 ? 's' : ''} for ${r.name} will arrive on ${fmtDay(order.date)} (${slot.time}). Total paid: ${money(order.total)}. You earned ${t.points} points.`;
+        const smsBody = `BlossomGifts: Order ${order.id} confirmed! Delivery to ${r.name} on ${fmtDay(order.date)}, ${slot.time}. Track: blossomgifts.in/t/${order.id}`;
+        if (order.notify.email) notify(u.id, 'email', { subject: `Order ${order.id} confirmed 🌸`, body: emailBody });
+        if (order.notify.sms) notify(u.id, 'sms', { body: smsBody });
+        commit(); setCart([]);
+        showSuccess(order, emailBody, smsBody, t.points);
+      }, 1300);
+    }
+
+    function showSuccess(o, emailBody, smsBody, pts) {
+      const slot = SLOTS.find(s => s.id === o.slot);
+      st.step = 0;
+      page.innerHTML = `
+      <div class="success">
+        <div class="success-ico">${icon('check')}</div>
+        <span class="eyebrow">Order ${o.id}</span>
+        <h1>Thank you! Your gift is on its way.</h1>
+        <p class="muted">${esc(o.recipient.name)} will receive it on <b>${fmtDay(o.date)}</b>, ${slot.time}.${daysUntil(o.date) > 1 ? ' We\'ve scheduled it — nothing more to do.' : ''} You earned <b>${pts} loyalty points</b>.</p>
+        <div class="hero-cta" style="justify-content:center"><a href="account.html#orders" class="btn btn-primary btn-lg">${icon('truck')} Track this order</a><a href="shop.html" class="btn btn-ghost btn-lg">Keep shopping</a></div>
+        <div class="notif-previews">
+          ${o.notify.email ? `<div><p class="label">${icon('mail', 'ico')} Email sent to ${esc(user.email)}</p><div class="email-mock"><div class="bar">From <b>BlossomGifts</b> &lt;orders@blossomgifts.in&gt;<br>Subject: <b>Order ${o.id} confirmed 🌸</b></div><div class="hd">Your order is confirmed</div><div class="inner"><p>${esc(emailBody)}</p>
+            ${o.items.map(i => `<div class="oitem" style="margin-bottom:8px"><div class="img-ph">${imgTag(i.img, '', 120)}</div><div class="grow">${esc(i.name)} × ${i.qty}</div><b>${money(i.price * i.qty)}</b></div>`).join('')}
+            <span class="btn btn-primary btn-sm" style="margin-top:8px">Track order</span></div></div></div>` : ''}
+          ${o.notify.sms ? `<div><p class="label">${icon('phone', 'ico')} SMS sent to +91 ${esc(user.phone)}</p><div class="phone-mock"><div class="screen"><div class="who">BX-BLSMGF</div><div class="bubble">${esc(smsBody)}<time>now</time></div></div></div></div>` : ''}
+        </div>
+      </div>`;
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.onCartChange = () => { if (st.step) render(); };
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Meera Iyer, Cardiologist — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="hospitals.html">Find hospitals</a>
+      <a href="doctor.html" class="active">Doctors</a>
+      <a href="patient.html">My appointments</a>
+    </nav>
+    <div class="header-actions">
+      <a href="patient.html" class="row" style="text-decoration:none;gap:8px"><span class="avatar sm">KS</span><span class="small hide-sm">Karthik</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="hospital.html">MedCare Main Hospital</a><span>/</span><a href="hospital.html">Cardiology</a><span>/</span>Dr. Meera Iyer</div>
+
+  <div class="doc-layout">
+    <div>
+      <div class="doc-head">
+        <span class="avatar lg">MI</span>
+        <div>
+          <span class="label">Consultant cardiologist</span>
+          <h1 style="font-size:clamp(30px,4vw,42px);margin-top:4px">Dr. Meera Iyer</h1>
+          <p class="muted" style="margin-top:6px">MD (General Medicine), DM (Cardiology) — AIIMS New Delhi</p>
+          <div class="creds">
+            <span><b>16</b> yrs experience</span>
+            <span><span class="stars">★</span> <b>4.9</b> · 612 reviews</span>
+            <span>96% would recommend</span>
+            <span>Tamil · English · Hindi</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="grid-2" style="gap:32px">
+        <div class="stack">
+          <h4>About</h4>
+          <p class="small" style="color:var(--ink-2)">Dr. Iyer runs the preventive cardiology clinic at MedCare Main. Most of her patients come in for chest pain evaluation, high blood pressure, palpitations, and follow-up after angioplasty. She usually spends 15 minutes per new patient.</p>
+        </div>
+        <div class="stack">
+          <h4>Treats</h4>
+          <div class="chips">
+            <span class="tag">Hypertension</span><span class="tag">Chest pain</span><span class="tag">Arrhythmia</span>
+            <span class="tag">Heart failure</span><span class="tag">Post-angioplasty care</span><span class="tag">ECG / Echo review</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <h4 style="margin-bottom:12px">Consults at</h4>
+      <div class="card card-pad spread">
+        <div>
+          <b>MedCare Main Hospital</b>
+          <p class="small muted">2nd Avenue, Anna Nagar · OPD Block B, 2nd floor, Room 214</p>
+        </div>
+        <div class="small mono">Mon–Fri 09:00–13:00 · Sat 09:00–11:00</div>
+      </div>
+
+      <hr class="rule">
+
+      <!-- Reviews -->
+      <div class="spread" style="margin-bottom:16px">
+        <h3>What patients said</h3>
+        <button class="btn ghost sm" data-open="review-modal" type="button">Write a review</button>
+      </div>
+
+      <div class="rating-summary">
+        <div><div class="big">4.9</div><div class="stars">★★★★★</div><div class="small muted">612 verified visits</div></div>
+        <div>
+          <div class="bar-row"><span>5</span><div class="bar"><i style="width:89%"></i></div><span class="muted">545</span></div>
+          <div class="bar-row"><span>4</span><div class="bar"><i style="width:8%"></i></div><span class="muted">49</span></div>
+          <div class="bar-row"><span>3</span><div class="bar"><i style="width:2%"></i></div><span class="muted">12</span></div>
+          <div class="bar-row"><span>2</span><div class="bar"><i style="width:1%"></i></div><span class="muted">4</span></div>
+          <div class="bar-row"><span>1</span><div class="bar"><i style="width:.5%"></i></div><span class="muted">2</span></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin:18px 0 4px;gap:8px">
+        <span class="small muted">Mentioned often:</span>
+        <span class="tag">explains clearly (124)</span><span class="tag">on time (98)</span><span class="tag">doesn’t over-prescribe (41)</span>
+      </div>
+
+      <div class="review"><span class="avatar sm c2">PV</span><div>
+        <div class="spread"><b>Priya V.</b><span class="small muted">Visited 2 Nov 2026</span></div>
+        <div class="stars">★★★★★</div>
+        <p>She went through Appa’s old ECGs page by page before saying anything. Cut down one of his BP tablets instead of adding more.</p>
+      </div></div>
+      <div class="review"><span class="avatar sm c3">MA</span><div>
+        <div class="spread"><b>Mohammed A.</b><span class="small muted">Visited 21 Oct 2026</span></div>
+        <div class="stars">★★★★<span class="off">★</span></div>
+        <p>Good consultation. Slot was 10:40, I was seen at 11:05 — still better than most places.</p>
+      </div></div>
+      <div class="review" style="border-bottom:0"><span class="avatar sm c4">LS</span><div>
+        <div class="spread"><b>Lakshmi S.</b><span class="small muted">Visited 9 Oct 2026</span></div>
+        <div class="stars">★★★★★</div>
+        <p>Calm and direct. Gave me a written plan for the next 3 months.</p>
+      </div></div>
+      <a href="#" class="link small">Read all 612 reviews →</a>
+    </div>
+
+    <!-- Booking panel -->
+    <aside class="booking card">
+      <div class="card-head">
+        <div><h3 style="color:#fff">Book a visit</h3><span class="small muted">In-person · 15 min</span></div>
+        <span class="mono" style="font-size:18px">₹800</span>
+      </div>
+      <div class="card-pad">
+        <div class="spread" style="margin-bottom:8px"><span class="label">November 2026</span><span class="small"><a href="#" class="link">‹</a>&nbsp;&nbsp;<a href="#" class="link">›</a></span></div>
+        <div class="days" id="days" data-pick>
+          <div class="day on" data-label="Wed, 12 Nov"><small>Wed</small><b>12</b><i>6 open</i></div>
+          <div class="day" data-label="Thu, 13 Nov"><small>Thu</small><b>13</b><i>9 open</i></div>
+          <div class="day full" data-label="Fri, 14 Nov"><small>Fri</small><b>14</b><i>Full</i></div>
+          <div class="day" data-label="Sat, 15 Nov"><small>Sat</small><b>15</b><i>3 open</i></div>
+          <div class="day" data-label="Mon, 17 Nov"><small>Mon</small><b>17</b><i>12 open</i></div>
+        </div>
+
+        <div class="slots-label"><span class="label">Morning</span><span class="small muted">IST</span></div>
+        <div class="slots" id="slots" data-pick>
+          <button class="slot taken" type="button">09:00</button>
+          <button class="slot taken" type="button">09:15</button>
+          <button class="slot" type="button">09:30</button>
+          <button class="slot taken" type="button">09:45</button>
+          <button class="slot taken" type="button">10:00</button>
+          <button class="slot" type="button">10:15</button>
+          <button class="slot taken" type="button">10:30</button>
+          <button class="slot on" type="button">11:20</button>
+          <button class="slot" type="button">11:35</button>
+          <button class="slot taken" type="button">12:00</button>
+          <button class="slot" type="button">12:15</button>
+          <button class="slot" type="button">12:30</button>
+        </div>
+
+        <hr class="rule dashed">
+
+        <div class="field" style="margin-bottom:14px">
+          <span>Who is this for?</span>
+          <select class="select"><option>Myself — Karthik S.</option><option>Father — S. Subramanian</option><option>+ Add family member</option></select>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <span>Reason for visit <small>(optional)</small></span>
+          <input class="input" placeholder="e.g. follow-up, chest discomfort">
+        </div>
+
+        <div class="summary-line"><span class="muted">Date</span><span id="sum-date">Wed, 12 Nov</span></div>
+        <div class="summary-line"><span class="muted">Time</span><span id="sum-time" class="mono">11:20</span></div>
+        <div class="summary-line"><span class="muted">Consultation fee</span><span class="mono">₹800</span></div>
+        <div class="summary-line"><span class="muted">Booking fee</span><span class="mono">₹0</span></div>
+        <div class="summary-line total"><span>Pay at hospital</span><span class="mono">₹800</span></div>
+
+        <label class="check small" style="margin:14px 0"><input type="checkbox" checked> Send reminders by SMS and email</label>
+        <a href="checkin.html" class="btn block lg">Confirm appointment</a>
+        <p class="small muted" style="text-align:center;margin-top:10px">Free cancellation up to 2 hours before.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Review modal -->
+<div class="modal-bg" id="review-modal">
+  <div class="modal">
+    <div class="card-head"><h3>Review Dr. Meera Iyer</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <form class="card-pad stack">
+      <p class="small muted">For your visit on <b>2 Oct 2026</b> · MedCare Main</p>
+      <div class="field">
+        <span>Overall rating</span>
+        <div class="star-input">
+          <input type="radio" id="s5" name="r"><label for="s5">★</label>
+          <input type="radio" id="s4" name="r"><label for="s4">★</label>
+          <input type="radio" id="s3" name="r"><label for="s3">★</label>
+          <input type="radio" id="s2" name="r"><label for="s2">★</label>
+          <input type="radio" id="s1" name="r"><label for="s1">★</label>
+        </div>
+      </div>
+      <div class="field">
+        <span>What stood out?</span>
+        <div class="chips">
+          <label><input type="checkbox"><span>Explains clearly</span></label>
+          <label><input type="checkbox"><span>On time</span></label>
+          <label><input type="checkbox"><span>Friendly staff</span></label>
+          <label><input type="checkbox"><span>Long wait</span></label>
+          <label><input type="checkbox"><span>Rushed</span></label>
+        </div>
+      </div>
+      <div class="field"><span>Your review</span><textarea class="textarea" placeholder="What would you tell a friend about this visit?"></textarea></div>
+      <label class="check small"><input type="checkbox"> Post as “Karthik S.” (otherwise shown as “Verified patient”)</label>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn" data-toast="Thanks — your review will appear after moderation.">Submit review</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

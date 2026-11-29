@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StyleHub — premium online fashion for men, women and kids. Clothing, footwear and accessories with easy returns and secure payments.">
+  <title>StyleHub — Fashion, Delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* apply saved / system theme before first paint to avoid a flash */
+    try {
+      var t = JSON.parse(localStorage.getItem('sh_theme'));
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c1a17'/><text x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23e9b48a'>S</text></svg>">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Announcement bar -->
+  <div class="announce" id="announce">
+    <div class="announce-track">
+      <span>Free shipping on orders above ₹999</span>
+      <span>Use code <b>STYLE10</b> for 10% off</span>
+      <span>Easy 30-day returns &amp; exchanges</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-row">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="Open menu"></button>
+      <a href="#/" class="logo" aria-label="StyleHub home">Style<span>Hub</span></a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary"></nav>
+
+      <div class="search" id="searchWrap" role="search">
+        <span class="search-ic" id="searchIc"></span>
+        <input id="searchInput" type="search" placeholder="Search dresses, sneakers, brands…" autocomplete="off" aria-label="Search products" aria-controls="searchSuggest" aria-expanded="false">
+        <kbd class="search-kbd">/</kbd>
+        <div class="suggest" id="searchSuggest" role="listbox" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn only-mobile" id="mSearchBtn" aria-label="Search"></button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
+        <a href="#/wishlist" class="icon-btn" id="wishBtn" aria-label="Wishlist"><span class="badge" id="wishCount" hidden>0</span></a>
+        <button class="icon-btn" id="cartBtn" aria-label="Shopping bag"><span class="badge" id="cartCount" hidden>0</span></button>
+        <div class="account" id="accountWrap">
+          <button class="icon-btn account-btn" id="accountBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account"></button>
+          <div class="dropdown" id="accountMenu" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <aside class="drawer drawer-left" id="navDrawer" aria-hidden="true" aria-label="Menu">
+    <div class="drawer-head"><span class="logo">Style<span>Hub</span></span><button class="icon-btn" data-close-drawer aria-label="Close menu"></button></div>
+    <div class="drawer-body" id="navDrawerBody"></div>
+  </aside>
+
+  <!-- Cart drawer -->
+  <aside class="drawer drawer-right" id="cartDrawer" aria-hidden="true" aria-label="Shopping bag">
+    <div class="drawer-head"><h3>Your Bag</h3><button class="icon-btn" data-close-drawer aria-label="Close bag"></button></div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-foot" id="cartDrawerFoot"></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#/" class="logo logo-light">Style<span>Hub</span></a>
+        <p>Curated fashion for every season, every occasion and every body. Delivered to your door.</p>
+        <div class="pay-badges" aria-label="Accepted payments"><span>VISA</span><span>Mastercard</span><span>RuPay</span><span>UPI</span><span>COD</span></div>
+      </div>
+      <div><h4>Shop</h4><ul id="footerShop"></ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="#/orders">Track your order</a></li>
+        <li><a href="#" data-modal="returns">Returns &amp; exchanges</a></li>
+        <li><a href="#" data-modal="sizeguide">Size guide</a></li>
+        <li><a href="#" data-modal="shipping">Shipping info</a></li>
+      </ul></div>
+      <div><h4>Account</h4><ul>
+        <li><a href="#/account">My account</a></li>
+        <li><a href="#/orders">Order history</a></li>
+        <li><a href="#/wishlist">Wishlist</a></li>
+        <li><a href="#/goodbye">Leave site</a></li>
+      </ul></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 StyleHub Retail Pvt. Ltd. All rights reserved.</span>
+      <span class="secure-note"><span id="footLock"></span> 256-bit SSL secured checkout</span>
+    </div>
+  </footer>
+
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

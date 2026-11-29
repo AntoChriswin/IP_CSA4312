@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsureEasy — Insurance, made simple</title>
+  <meta name="description" content="Compare, buy and manage health, auto and home insurance in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+      <ul class="nav-links">
+        <li><a href="#plans">Compare Plans</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="#roles">For Agents</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Log in</a>
+        <a href="register.html" class="btn btn-primary">Become an Agent</a>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')"><i data-i="menu"></i></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="eyebrow"><i data-i="sparkle"></i> Personalised cover in under 5 minutes</span>
+        <h1>Insurance that's <em>easy</em> to compare, buy &amp; manage.</h1>
+        <p class="lead">Health, auto and home insurance in one dashboard. Compare plans side by side, pay premiums online, file claims, and get SMS reminders before every due date.</p>
+        <div class="hero-cta">
+          <a href="#plans" class="btn btn-accent btn-lg">Compare Plans <i data-i="arrowRight"></i></a>
+          <a href="login.html" class="btn btn-light btn-lg">Go to My Dashboard</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2.4L+</strong><span>Policies managed</span></div>
+          <div><strong>1,200+</strong><span>Certified agents</span></div>
+          <div><strong>98.2%</strong><span>Claims settled</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Dashboard preview">
+        <h3>My Policies</h3>
+        <p class="muted">Priya Sharma · 3 active policies</p>
+        <div class="mini-policy">
+          <div class="pi tone-teal"><i data-i="heart"></i></div>
+          <div class="grow"><b>Family Floater Plus</b><span class="muted">Health · ₹10L cover</span></div>
+          <span class="badge badge-warn">Due in 4d</span>
+        </div>
+        <div class="mini-policy">
+          <div class="pi tone-blue"><i data-i="car"></i></div>
+          <div class="grow"><b>Comprehensive Car</b><span class="muted">Auto · ₹6.5L IDV</span></div>
+          <span class="badge badge-ok">Active</span>
+        </div>
+        <div class="mini-policy">
+          <div class="pi tone-amber"><i data-i="home"></i></div>
+          <div class="grow"><b>Home Shield Basic</b><span class="muted">Home · ₹25L cover</span></div>
+          <span class="badge badge-bad">Overdue</span>
+        </div>
+        <div class="floating-alert">
+          <div class="dot"><i data-i="message"></i></div>
+          <div><b>SMS Reminder sent</b><br /><span class="muted">Premium ₹1,850 due on 15 Nov</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE PLANS ============ -->
+  <section class="block" id="plans">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Policy Comparison</span>
+        <h2>Find the right plan, side by side</h2>
+        <p>Plain-language benefits, transparent premiums. Pick a category to compare our most popular plans.</p>
+      </div>
+      <div class="compare-tabs" role="tablist" id="compareTabs">
+        <button class="tab-pill active" data-cat="health" role="tab"><i data-i="heart"></i> Health</button>
+        <button class="tab-pill" data-cat="auto" role="tab"><i data-i="car"></i> Auto</button>
+        <button class="tab-pill" data-cat="home" role="tab"><i data-i="home"></i> Home</button>
+      </div>
+      <div class="grid-3" id="planGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="block" id="features" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Why InsureEasy</span>
+        <h2>Everything for your insurance, in one place</h2>
+        <p>No more paper records or missed due dates. Your policies, payments and claims stay in one dashboard.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature"><div class="fi"><i data-i="scale"></i></div><h3>Smart Comparison</h3><p>Compare premiums, cover and benefits across health, auto and home plans in one view.</p></div>
+        <div class="feature"><div class="fi"><i data-i="sparkle"></i></div><h3>Personalised Picks</h3><p>Recommendations based on your age, family, vehicle and property profile.</p></div>
+        <div class="feature"><div class="fi"><i data-i="lock"></i></div><h3>Secure Applications</h3><p>Encrypted online applications with digital KYC, with no paperwork to submit.</p></div>
+        <div class="feature"><div class="fi"><i data-i="card"></i></div><h3>Online Premium Payment</h3><p>Pay by UPI, card or net banking and get instant receipts in your dashboard.</p></div>
+        <div class="feature"><div class="fi"><i data-i="claim"></i></div><h3>Easy Claims</h3><p>File claims in a few taps and track their status in real time.</p></div>
+        <div class="feature"><div class="fi"><i data-i="bell"></i></div><h3>SMS Due Alerts</h3><p>Automatic reminders before your due date, and again if a payment is overdue.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROLES ============ -->
+  <section class="block roles" id="roles">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">One platform, three portals</span>
+        <h2>Built for admins, agents &amp; policyholders</h2>
+        <p>Replace manual registers and hand-calculated commissions with one shared system.</p>
+      </div>
+      <div class="grid-3">
+        <div class="role-card">
+          <h3><span class="role-ico tone-red"><i data-i="shieldCheck"></i></span>Admin</h3>
+          <ul>
+            <li><i data-i="check"></i> Secure admin login</li>
+            <li><i data-i="check"></i> Approve or reject agent logins</li>
+            <li><i data-i="check"></i> View all agent details &amp; performance</li>
+          </ul>
+          <a href="login.html?role=admin" class="btn btn-outline btn-block">Admin Login</a>
+        </div>
+        <div class="role-card">
+          <h3><span class="role-ico tone-blue"><i data-i="briefcase"></i></span>Agent</h3>
+          <ul>
+            <li><i data-i="check"></i> Register &amp; log in after approval</li>
+            <li><i data-i="check"></i> Create &amp; manage customers</li>
+            <li><i data-i="check"></i> Manage policy details</li>
+            <li><i data-i="check"></i> Send SMS due-date alerts</li>
+          </ul>
+          <a href="register.html" class="btn btn-primary btn-block">Register as Agent</a>
+        </div>
+        <div class="role-card">
+          <h3><span class="role-ico tone-teal"><i data-i="user"></i></span>Policyholder</h3>
+          <ul>
+            <li><i data-i="check"></i> Log in to your dashboard</li>
+            <li><i data-i="check"></i> Manage policy details &amp; pay premiums</li>
+            <li><i data-i="check"></i> Receive SMS alerts</li>
+          </ul>
+          <a href="login.html?role=user" class="btn btn-outline btn-block">Customer Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="block" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">How it works</span>
+        <h2>Covered in four simple steps</h2>
+      </div>
+      <div class="grid-4 steps">
+        <div class="step"><div class="num">1</div><h4>Compare</h4><p>Browse and compare plans that match your needs.</p></div>
+        <div class="step"><div class="num">2</div><h4>Apply</h4><p>Your agent sets up your profile and policy securely.</p></div>
+        <div class="step"><div class="num">3</div><h4>Pay</h4><p>Pay premiums online with instant confirmation.</p></div>
+        <div class="step"><div class="num">4</div><h4>Relax</h4><p>Get SMS reminders and file claims anytime.</p></div>
+      </div>
+
+      <div class="cta-band" style="margin-top:72px">
+        <div>
+          <h2>Ready to simplify your insurance?</h2>
+          <p>Log in to see your policies, or join as an agent and grow your book of business.</p>
+        </div>
+        <div class="toolbar">
+          <a href="login.html" class="btn btn-accent btn-lg">Log in</a>
+          <a href="register.html" class="btn btn-light btn-lg">Become an Agent</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+          <p style="font-size:14px;max-width:300px">One platform to compare, buy and manage your insurance.</p>
+        </div>
+        <div><h5>Insurance</h5><a href="#plans">Health</a><a href="#plans">Auto</a><a href="#plans">Home</a></div>
+        <div><h5>Portals</h5><a href="login.html?role=admin">Admin</a><a href="login.html?role=agent">Agent</a><a href="login.html?role=user">Customer</a></div>
+        <div><h5>Support</h5><a href="#">Help Centre</a><a href="#">Claims Support</a><a href="#">Contact Us</a></div>
+      </div>
+      <div class="copy">© 2026 InsureEasy. All rights reserved. · UI prototype</div>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    const PLANS = {
+      health: [
+        { name: 'Individual Care', provider: 'Star Health', price: 980, cover: '₹5 Lakh cover', yes: ['Cashless at 9,000+ hospitals', 'Pre & post hospitalisation', 'Annual health check-up'], no: ['Maternity cover'] },
+        { name: 'Family Floater Plus', provider: 'HDFC Ergo', price: 1850, cover: '₹10 Lakh shared cover', featured: true, yes: ['Covers spouse + 2 children', 'Cashless at 12,000+ hospitals', 'Maternity after 2 years', 'No-claim bonus up to 100%'], no: [] },
+        { name: 'Senior Citizen Care', provider: 'Niva Bupa', price: 2600, cover: '₹7 Lakh cover', yes: ['Entry age up to 75', 'Pre-existing after 1 year', 'Domiciliary treatment'], no: ['Co-pay waiver'] },
+      ],
+      auto: [
+        { name: 'Two-Wheeler Third Party', provider: 'ICICI Lombard', price: 100, cover: 'Mandatory TP liability', yes: ['Third-party injury & damage', 'Personal accident ₹15L'], no: ['Own damage', 'Roadside assistance'] },
+        { name: 'Comprehensive Car Cover', provider: 'Bajaj Allianz', price: 800, cover: 'Up to ₹6.5L IDV', featured: true, yes: ['Own damage + third party', 'Zero depreciation add-on', '24×7 roadside assistance', 'Cashless garages: 5,000+'], no: [] },
+        { name: 'Own Damage Only', provider: 'Tata AIG', price: 520, cover: 'Standalone OD', yes: ['Accident, fire & theft', 'Natural calamities'], no: ['Third-party liability'] },
+      ],
+      home: [
+        { name: 'Home Shield Basic', provider: 'SBI General', price: 800, cover: '₹25 Lakh structure', yes: ['Fire & natural calamities', 'Burglary cover'], no: ['Contents cover', 'Rent for alternate stay'] },
+        { name: 'Home Shield Premium', provider: 'HDFC Ergo', price: 1300, cover: '₹50 Lakh structure + contents', featured: true, yes: ['Structure + contents', 'Jewellery & valuables', 'Alternate stay rent', 'Public liability'], no: [] },
+        { name: 'Renter\'s Contents', provider: 'Digit', price: 350, cover: '₹5 Lakh contents', yes: ['Electronics & furniture', 'Theft & burglary'], no: ['Building structure'] },
+      ],
+    };
+    function renderPlans(cat) {
+      document.getElementById('planGrid').innerHTML = PLANS[cat].map(p => `
+        <article class="plan ${p.featured ? 'featured' : ''}">
+          ${p.featured ? '<span class="ribbon">Most popular</span>' : ''}
+          <h3>${p.name}</h3>
+          <div class="provider">${p.provider}</div>
+          <div class="price">${money(p.price)}<small> /month</small></div>
+          <div class="cover">${p.cover}</div>
+          <ul>
+            ${p.yes.map(f => `<li>${icon('check')}<span>${f}</span></li>`).join('')}
+            ${p.no.map(f => `<li class="no">${icon('x')}<span>${f}</span></li>`).join('')}
+          </ul>
+          <a href="login.html?role=user" class="btn ${p.featured ? 'btn-primary' : 'btn-outline'} btn-block">Get this plan</a>
+        </article>`).join('');
+    }
+    document.querySelectorAll('#compareTabs .tab-pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#compareTabs .tab-pill').forEach(x => x.classList.toggle('active', x === b));
+      renderPlans(b.dataset.cat);
+    }));
+    renderPlans('health');
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
+  </script>
+</body>
+</html>

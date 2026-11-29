@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin console — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Admin console</small></span></a>
+    <nav>
+      <span class="label">Overview</span>
+      <a href="#" class="active" data-side="dash">Dashboard</a>
+      <span class="label">Manage</span>
+      <a href="#" data-side="appts">Appointments <span class="count">214</span></a>
+      <a href="#" data-side="docs">Doctors <span class="count">58</span></a>
+      <a href="#" data-side="ratings">Ratings &amp; reviews <span class="count">7</span></a>
+      <span class="label">Settings</span>
+      <a href="hospital-portal.html">Hospital profile</a>
+      <a href="#">Staff &amp; roles</a>
+    </nav>
+    <div class="me"><span class="avatar sm">AD</span><div>Anitha D.<br><a href="login.html">Log out</a></div></div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section data-view="dash">
+      <div class="topbar">
+        <div><div class="date">Wed 12 Nov 2026 · 09:14</div><h1>Good morning, Anitha</h1></div>
+        <div class="row">
+          <select class="select" style="width:auto"><option>MedCare Main Hospital</option><option>All hospitals</option></select>
+          <select class="select" style="width:auto"><option>Last 30 days</option><option>This year</option></select>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span class="label">Appointments today</span><b>214</b><span class="delta up">+18 vs last Wed</span></div>
+        <div class="kpi"><span class="label">Checked in online</span><b>61%</b><span class="delta up">+6 pts this month</span></div>
+        <div class="kpi"><span class="label">Cancellations</span><b>4.2%</b><span class="delta down">+0.8 pts</span></div>
+        <div class="kpi"><span class="label">Avg. rating</span><b>4.7</b><span class="delta muted">2,140 reviews</span></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>Appointments per month</h3>
+            <div class="legend"><span><i style="background:var(--green)"></i>Completed</span><span><i style="background:var(--clay)"></i>Cancelled / no-show</span></div>
+          </div>
+          <div class="chart">
+            <div class="y"><span>8k</span><span>6k</span><span>4k</span><span>2k</span><span>0</span></div>
+            <div class="plot">
+              <div class="col"><i class="cx" style="height:4%"></i><i style="height:48%"></i></div>
+              <div class="col"><i class="cx" style="height:4%"></i><i style="height:51%"></i></div>
+              <div class="col"><i class="cx" style="height:5%"></i><i style="height:58%"></i></div>
+              <div class="col"><i class="cx" style="height:4%"></i><i style="height:55%"></i></div>
+              <div class="col"><i class="cx" style="height:6%"></i><i style="height:62%"></i></div>
+              <div class="col"><i class="cx" style="height:5%"></i><i style="height:60%"></i></div>
+              <div class="col"><i class="cx" style="height:5%"></i><i style="height:66%"></i></div>
+              <div class="col"><i class="cx" style="height:4%"></i><i style="height:71%"></i></div>
+              <div class="col"><i class="cx" style="height:6%"></i><i style="height:74%"></i></div>
+              <div class="col"><i class="cx" style="height:5%"></i><i style="height:80%"></i></div>
+              <div class="col"><i class="cx" style="height:3%"></i><i style="height:38%;opacity:.55"></i></div>
+              <div class="col"></div>
+            </div>
+            <div class="x"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>By department</h3><span class="small muted">this month</span></div>
+          <div class="card-pad">
+            <div class="hbar"><span>General med.</span><div class="bar"><i style="width:92%"></i></div><span class="mono small">1,412</span></div>
+            <div class="hbar"><span>Cardiology</span><div class="bar"><i style="width:64%"></i></div><span class="mono small">984</span></div>
+            <div class="hbar"><span>Paediatrics</span><div class="bar"><i style="width:55%"></i></div><span class="mono small">846</span></div>
+            <div class="hbar"><span>Orthopaedics</span><div class="bar"><i style="width:41%"></i></div><span class="mono small">630</span></div>
+            <div class="hbar"><span>Gynaecology</span><div class="bar"><i style="width:33%"></i></div><span class="mono small">512</span></div>
+            <div class="hbar"><span>Dermatology</span><div class="bar"><i style="width:22%"></i></div><span class="mono small">341</span></div>
+            <div class="hbar"><span>Neurology</span><div class="bar"><i style="width:14%"></i></div><span class="mono small">215</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head"><h3>Next up</h3><a href="#" class="link small" data-side-go="appts">All appointments →</a></div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">09:15</td><td>Revathi M.</td><td>Dr. Suresh Kumar</td><td><span class="tag blue">In consult</span></td></tr>
+                <tr><td class="mono">09:20</td><td>Abdul Rahman</td><td>Dr. Meera Iyer</td><td><span class="tag green">Arrived</span></td></tr>
+                <tr><td class="mono">09:30</td><td>Jaya Prakash</td><td>Dr. Meera Iyer</td><td><span class="tag mustard">Not arrived</span></td></tr>
+                <tr><td class="mono">09:30</td><td>Baby of Nandini</td><td>Dr. Fathima Nazeer</td><td><span class="tag clay">Doctor on leave</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Needs attention</h3></div>
+          <div class="card-pad stack">
+            <div class="notice"><b>Dr. Fathima Nazeer</b> is on leave till 15 Nov — 9 appointments need reassigning. <a href="#" class="link">Reassign</a></div>
+            <div class="notice" style="border-color:var(--clay);background:var(--clay-soft)"><b>3 reviews flagged</b> for abusive language. <a href="#" class="link" data-side-go="ratings">Moderate</a></div>
+            <div class="notice green"><b>Dr. Anand Joseph</b> added Saturday slots. 12 new openings.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENTS -->
+    <section data-view="appts" hidden>
+      <div class="topbar">
+        <div><div class="date">MedCare Main · 214 today</div><h1>Appointments</h1></div>
+        <button class="btn" data-open="new-appt">+ Walk-in booking</button>
+      </div>
+      <div class="spread" style="margin-bottom:14px">
+        <div class="seg" data-pick><button class="on" type="button">Today</button><button type="button">Tomorrow</button><button type="button">This week</button><button type="button">Custom</button></div>
+        <div class="row">
+          <input class="input" placeholder="Search patient, ref, phone" style="width:240px">
+          <select class="select" style="width:auto"><option>All doctors</option><option>Dr. Meera Iyer</option><option>Dr. V. Raghavan</option></select>
+          <select class="select" style="width:auto"><option>All statuses</option><option>Confirmed</option><option>Arrived</option><option>Cancelled</option></select>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table class="data">
+          <thead><tr><th>Ref</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Check-in</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono">MC-26-48190</td><td class="mono">09:15</td><td><div class="who"><span class="avatar sm c2">RM</span><div><b>Revathi M.</b><span class="small muted">F · 41 · 98840 •• •21</span></div></div></td><td>Dr. Suresh Kumar</td><td><span class="tag green">Online</span></td><td><span class="tag blue">In consult</span></td><td class="right"><button class="icon-btn">•••</button></td></tr>
+            <tr><td class="mono">MC-26-48201</td><td class="mono">09:20</td><td><div class="who"><span class="avatar sm c3">AR</span><div><b>Abdul Rahman</b><span class="small muted">M · 58 · 90030 •• •87</span></div></div></td><td>Dr. Meera Iyer</td><td><span class="tag green">Online</span></td><td><span class="tag green">Arrived</span></td><td class="right"><button class="icon-btn">•••</button></td></tr>
+            <tr><td class="mono">MC-26-48205</td><td class="mono">09:30</td><td><div class="who"><span class="avatar sm">JP</span><div><b>Jaya Prakash</b><span class="small muted">M · 66 · 94440 •• •02</span></div></div></td><td>Dr. Meera Iyer</td><td><span class="tag">At desk</span></td><td><span class="tag mustard">Not arrived</span></td><td class="right"><button class="icon-btn">•••</button></td></tr>
+            <tr><td class="mono">MC-26-48207</td><td class="mono">09:30</td><td><div class="who"><span class="avatar sm c4">BN</span><div><b>Baby of Nandini</b><span class="small muted">F · 2 · 98410 •• •55</span></div></div></td><td>Dr. Fathima Nazeer</td><td><span class="tag green">Online</span></td><td><span class="tag clay">Reassign</span></td><td class="right"><button class="btn ghost sm">Reassign</button></td></tr>
+            <tr><td class="mono">MC-26-48213</td><td class="mono">11:20</td><td><div class="who"><span class="avatar sm">KS</span><div><b>Karthik S.</b><span class="small muted">M · 32 · 98400 •• •12</span></div></div></td><td>Dr. Meera Iyer</td><td><span class="tag green">Online</span></td><td><span class="tag">Confirmed</span></td><td class="right"><button class="icon-btn">•••</button></td></tr>
+            <tr><td class="mono">MC-26-48220</td><td class="mono">11:35</td><td><div class="who"><span class="avatar sm c2">LS</span><div><b>Lakshmi S.</b><span class="small muted">F · 47 · 99620 •• •40</span></div></div></td><td>Dr. Meera Iyer</td><td><span class="tag">Pending</span></td><td><span class="tag" style="text-decoration:line-through">Cancelled</span></td><td class="right"><button class="icon-btn">•••</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="spread small muted" style="margin-top:12px"><span>Showing 1–6 of 214</span><div class="row"><button class="btn ghost sm">‹ Prev</button><button class="btn ghost sm">Next ›</button></div></div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section data-view="docs" hidden>
+      <div class="topbar">
+        <div><div class="date">13 departments</div><h1>Doctors</h1></div>
+        <button class="btn" data-open="new-doc">+ Add doctor</button>
+      </div>
+      <div class="card table-wrap">
+        <table class="data">
+          <thead><tr><th>Doctor</th><th>Department</th><th>Fee</th><th>Schedule</th><th>Rating</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="who"><span class="avatar sm">MI</span><div><b>Dr. Meera Iyer</b><span class="small muted">MD, DM · 16 yrs</span></div></div></td><td>Cardiology</td><td class="mono">₹800</td><td class="small">Mon–Sat · 09–13</td><td><span class="stars">★</span> 4.9 <span class="muted small">(612)</span></td><td><span class="tag green">Active</span></td><td class="right"><button class="icon-btn" data-open="new-doc">Edit</button><button class="icon-btn">Slots</button></td></tr>
+            <tr><td><div class="who"><span class="avatar sm c3">VR</span><div><b>Dr. V. Raghavan</b><span class="small muted">MD, DM · 24 yrs</span></div></div></td><td>Cardiology</td><td class="mono">₹1,000</td><td class="small">Mon–Fri · 07–11</td><td><span class="stars">★</span> 4.8 <span class="muted small">(940)</span></td><td><span class="tag green">Active</span></td><td class="right"><button class="icon-btn" data-open="new-doc">Edit</button><button class="icon-btn">Slots</button></td></tr>
+            <tr><td><div class="who"><span class="avatar sm c2">SK</span><div><b>Dr. Suresh Kumar</b><span class="small muted">MS Ortho · 12 yrs</span></div></div></td><td>Orthopaedics</td><td class="mono">₹600</td><td class="small">Mon–Sat · 14–18</td><td><span class="stars">★</span> 4.6 <span class="muted small">(288)</span></td><td><span class="tag green">Active</span></td><td class="right"><button class="icon-btn" data-open="new-doc">Edit</button><button class="icon-btn">Slots</button></td></tr>
+            <tr><td><div class="who"><span class="avatar sm c4">FN</span><div><b>Dr. Fathima Nazeer</b><span class="small muted">MD, DCH · 9 yrs</span></div></div></td><td>Paediatrics</td><td class="mono">₹500</td><td class="small">Mon–Fri · 09–15</td><td><span class="stars">★</span> 4.9 <span class="muted small">(401)</span></td><td><span class="tag mustard">On leave</span></td><td class="right"><button class="icon-btn" data-open="new-doc">Edit</button><button class="icon-btn">Slots</button></td></tr>
+            <tr><td><div class="who"><span class="avatar sm">AJ</span><div><b>Dr. Anand Joseph</b><span class="small muted">MD, DM · 19 yrs</span></div></div></td><td>Neurology</td><td class="mono">₹900</td><td class="small">Tue, Thu, Sat · 10–14</td><td><span class="stars">★</span> 4.5 <span class="muted small">(176)</span></td><td><span class="tag green">Active</span></td><td class="right"><button class="icon-btn" data-open="new-doc">Edit</button><button class="icon-btn">Slots</button></td></tr>
+            <tr><td><div class="who"><span class="avatar sm c3">RN</span><div><b>Dr. Rekha Nair</b><span class="small muted">MD Derm · 7 yrs</span></div></div></td><td>Dermatology</td><td class="mono">₹550</td><td class="small">—</td><td class="muted small">New</td><td><span class="tag">Inactive</span></td><td class="right"><button class="icon-btn" data-open="new-doc">Edit</button><button class="icon-btn">Slots</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RATINGS -->
+    <section data-view="ratings" hidden>
+      <div class="topbar">
+        <div><div class="date">2,140 reviews · 7 waiting</div><h1>Ratings &amp; reviews</h1></div>
+        <div class="seg" data-pick><button class="on" type="button">Waiting (7)</button><button type="button">Flagged (3)</button><button type="button">Published</button></div>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head"><h3>Moderation queue</h3></div>
+          <div class="card-pad" style="padding-top:0">
+            <div class="review"><span class="avatar sm c2">RM</span><div>
+              <div class="spread"><b>Revathi M. <span class="muted small">on Dr. Suresh Kumar</span></b><span class="stars">★★★★★</span></div>
+              <p>Explained the MRI properly and didn’t push surgery. Physio referral was helpful.</p>
+              <div class="row" style="margin-top:10px"><button class="btn sm" data-toast="Review published">Publish</button><button class="btn ghost sm" data-toast="Review hidden">Hide</button></div>
+            </div></div>
+            <div class="review"><span class="avatar sm c4">??</span><div>
+              <div class="spread"><b>Verified patient <span class="muted small">on Dr. V. Raghavan</span></b><span class="stars">★<span class="off">★★★★</span></span></div>
+              <p>Waited 1 hr 40 min. Nobody at the desk told us the doctor was in surgery. <span class="tag clay">Flagged by staff</span></p>
+              <div class="row" style="margin-top:10px"><button class="btn sm" data-toast="Review published">Publish</button><button class="btn ghost sm" data-toast="Reply drafted">Reply as hospital</button></div>
+            </div></div>
+            <div class="review" style="border-bottom:0"><span class="avatar sm c3">DK</span><div>
+              <div class="spread"><b>Dinesh K. <span class="muted small">on Dr. Meera Iyer</span></b><span class="stars">★★★★<span class="off">★</span></span></div>
+              <p>Good doctor, billing counter took 25 minutes.</p>
+              <div class="row" style="margin-top:10px"><button class="btn sm" data-toast="Review published">Publish</button><button class="btn ghost sm" data-toast="Review hidden">Hide</button></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Doctor ratings</h3><span class="small muted">last 90 days</span></div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Doctor</th><th>Avg</th><th>Reviews</th></tr></thead>
+              <tbody>
+                <tr><td>Dr. Meera Iyer</td><td class="mono">4.9</td><td class="mono">88</td></tr>
+                <tr><td>Dr. Fathima Nazeer</td><td class="mono">4.9</td><td class="mono">64</td></tr>
+                <tr><td>Dr. V. Raghavan</td><td class="mono">4.7 <span class="down small" style="color:var(--clay)">▼0.1</span></td><td class="mono">121</td></tr>
+                <tr><td>Dr. Suresh Kumar</td><td class="mono">4.6</td><td class="mono">41</td></tr>
+                <tr><td>Dr. Anand Joseph</td><td class="mono">4.5</td><td class="mono">22</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Add / edit doctor -->
+<div class="modal-bg" id="new-doc">
+  <div class="modal" style="max-width:600px">
+    <div class="card-head"><h3>Doctor details</h3><button class="x" data-close>×</button></div>
+    <form class="card-pad stack">
+      <div class="grid-2">
+        <label class="field"><span>Full name</span><input class="input" value="Dr. Meera Iyer"></label>
+        <label class="field"><span>Department</span><select class="select"><option>Cardiology</option><option>Orthopaedics</option><option>Paediatrics</option></select></label>
+        <label class="field"><span>Qualifications</span><input class="input" value="MD, DM (Cardiology)"></label>
+        <label class="field"><span>Experience (years)</span><input class="input" type="number" value="16"></label>
+        <label class="field"><span>Consultation fee (₹)</span><input class="input mono" value="800"></label>
+        <label class="field"><span>Slot length</span><select class="select"><option>15 min</option><option>10 min</option><option>20 min</option></select></label>
+      </div>
+      <div class="field"><span>OPD days</span>
+        <div class="chips">
+          <label><input type="checkbox" checked><span>Mon</span></label><label><input type="checkbox" checked><span>Tue</span></label><label><input type="checkbox" checked><span>Wed</span></label>
+          <label><input type="checkbox" checked><span>Thu</span></label><label><input type="checkbox" checked><span>Fri</span></label><label><input type="checkbox" checked><span>Sat</span></label><label><input type="checkbox"><span>Sun</span></label>
+        </div>
+      </div>
+      <div class="grid-2">
+        <label class="field"><span>From</span><input class="input" type="time" value="09:00"></label>
+        <label class="field"><span>To</span><input class="input" type="time" value="13:00"></label>
+      </div>
+      <div class="row" style="justify-content:space-between"><button type="button" class="btn clay sm" data-toast="Doctor marked inactive">Deactivate</button><div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Doctor saved">Save</button></div></div>
+    </form>
+  </div>
+</div>
+
+<!-- Walk-in booking -->
+<div class="modal-bg" id="new-appt">
+  <div class="modal">
+    <div class="card-head"><h3>Walk-in booking</h3><button class="x" data-close>×</button></div>
+    <form class="card-pad stack">
+      <label class="field"><span>Patient mobile</span><input class="input" placeholder="Search existing patient or enter new"></label>
+      <label class="field"><span>Doctor</span><select class="select"><option>Dr. Meera Iyer — next 09:30</option><option>Dr. Suresh Kumar — next 14:00</option></select></label>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Booked — token B-12">Book &amp; print token</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // Sidebar view switching (admin)
+  (function () {
+    const links = document.querySelectorAll("[data-side]");
+    const views = document.querySelectorAll("[data-view]");
+    function show(v) {
+      views.forEach((s) => (s.hidden = s.dataset.view !== v));
+      links.forEach((a) => a.classList.toggle("active", a.dataset.side === v));
+      window.scrollTo(0, 0);
+    }
+    links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.side); }));
+    document.querySelectorAll("[data-side-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.sideGo); }));
+  })();
+</script>
+</body>
+</html>

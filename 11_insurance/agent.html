@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Dashboard — InsureEasy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+      <div class="side-label">Agent</div>
+      <ul class="side-nav">
+        <li><a href="#" data-view="overview" data-title="Dashboard"><i data-i="grid"></i> Dashboard</a></li>
+        <li><a href="#" data-view="customers" data-title="Customers"><i data-i="users"></i> Customers</a></li>
+        <li><a href="#" data-view="policies" data-title="Policies"><i data-i="file"></i> Policies</a></li>
+        <li><a href="#" data-view="sms" data-title="SMS Alerts"><i data-i="message"></i> SMS Alerts <span class="count" id="dueCount">0</span></a></li>
+      </ul>
+      <div class="side-foot">
+        <div class="user-chip"><div class="avatar" id="meAvatar"></div><div><b id="meName"></b><small id="meId"></small></div></div>
+        <a href="#" class="btn btn-light btn-block" data-logout style="margin-top:10px"><i data-i="logout"></i> Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="icon-btn menu-btn" aria-label="Open menu"><i data-i="menu"></i></button>
+          <div><h1 id="pageTitle">Dashboard</h1><div class="crumb">Agent portal</div></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="quickAdd"><i data-i="userPlus"></i> <span>New Customer</span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="view" id="view-overview">
+          <div class="alert-banner" id="dueBanner"></div>
+          <div class="stats" id="agentStats"></div>
+          <div class="cols-2">
+            <div class="card">
+              <div class="card-head"><div><h3>Upcoming &amp; overdue premiums</h3><p>Send a reminder SMS straight from this list</p></div><button class="btn btn-outline btn-sm" data-goto="policies">All policies</button></div>
+              <div class="table-wrap"><table class="data">
+                <thead><tr><th>Customer</th><th>Policy</th><th>Premium</th><th>Due</th><th></th></tr></thead>
+                <tbody id="dueRows"></tbody>
+              </table></div>
+            </div>
+            <div class="stack">
+              <div class="card">
+                <div class="card-head"><div><h3>Commission</h3><p>10% of annual premium (active policies)</p></div></div>
+                <div class="card-body"><div class="bar-chart" id="commChart"></div></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h3>Policy mix</h3></div>
+                <div class="card-body stack" id="policyMix"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section class="view" id="view-customers">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>My customers</h3><p id="custSummary"></p></div>
+              <div class="toolbar">
+                <div class="search"><i data-i="search"></i><input id="custSearch" placeholder="Search name, phone, email…" aria-label="Search customers" /></div>
+                <button class="btn btn-primary btn-sm" id="addCust"><i data-i="plus"></i> Create Customer</button>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Customer</th><th>Phone</th><th>Policies</th><th>Annual premium</th><th>Since</th><th style="text-align:right">Actions</th></tr></thead>
+              <tbody id="custRows"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- POLICIES -->
+        <section class="view" id="view-policies">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Policy details</h3><p id="polSummary"></p></div>
+              <div class="toolbar">
+                <div class="search"><i data-i="search"></i><input id="polSearch" placeholder="Policy no, customer, plan…" aria-label="Search policies" /></div>
+                <select id="polType" aria-label="Filter by type"><option value="">All types</option><option>Health</option><option>Auto</option><option>Home</option><option>Life</option></select>
+                <select id="polStatus" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Pending</option><option>Lapsed</option></select>
+                <button class="btn btn-primary btn-sm" id="addPol"><i data-i="plus"></i> Add Policy</button>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Policy</th><th>Customer</th><th>Type</th><th>Premium</th><th>Sum assured</th><th>Next due</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
+              <tbody id="polRows"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- SMS -->
+        <section class="view" id="view-sms">
+          <div class="cols-2" style="margin-bottom:20px">
+            <div class="card">
+              <div class="card-head"><div><h3>Send SMS alert</h3><p>Remind a policyholder before, or after, their due date</p></div></div>
+              <form class="card-body" id="smsForm">
+                <div class="form-row">
+                  <div class="field"><label for="smsCust">Customer</label><select class="input" id="smsCust" required></select></div>
+                  <div class="field"><label for="smsPol">Policy</label><select class="input" id="smsPol" required></select></div>
+                </div>
+                <label style="font-size:13px;font-weight:600;color:var(--ink-700);display:block;margin-bottom:8px">Template</label>
+                <div class="templates" id="smsTpl">
+                  <button type="button" class="chip active" data-k="reminder">Due reminder</button>
+                  <button type="button" class="chip" data-k="overdue">Overdue notice</button>
+                  <button type="button" class="chip" data-k="renewal">Renewal</button>
+                  <button type="button" class="chip" data-k="custom">Custom</button>
+                </div>
+                <div class="field"><label for="smsMsg">Message</label><textarea class="input" id="smsMsg" rows="4" maxlength="320" required></textarea></div>
+                <div class="char-count" id="smsCount"></div>
+                <div class="toolbar">
+                  <button class="btn btn-primary" type="submit"><i data-i="send"></i> Send SMS</button>
+                  <button class="btn btn-outline" type="button" id="bulkSend"><i data-i="bell"></i> Send all due reminders</button>
+                </div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Preview</h3></div>
+              <div class="card-body">
+                <div class="phone"><div class="phone-screen">
+                  <div class="phone-head"><b>IE-INSURE</b><span id="pvTo">To: —</span></div>
+                  <div class="bubble" id="pvMsg"></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Sent messages</h3><p>Delivery log for your customers</p></div></div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Sent</th><th>Customer</th><th>Type</th><th>Message</th><th>Status</th></tr></thead>
+              <tbody id="smsLog"></tbody>
+            </table></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script>
+    const sess = Session.require('agent');
+    const me = sess && db.agents.find(a => a.id === sess.id);
+    if (sess && !me) logout();
+    const PER_YEAR = { Monthly: 12, Quarterly: 4, 'Half-Yearly': 2, Yearly: 1 };
+    const annual = p => p.premium * (PER_YEAR[p.frequency] || 1);
+    const myCustomers = () => db.customers.filter(c => c.agentId === me.id);
+    const myPolicies = () => db.policies.filter(p => p.agentId === me.id);
+    const custById = id => db.customers.find(c => c.id === id) || { name: 'Unknown', phone: '' };
+    const dueSoon = () => myPolicies().filter(p => p.status !== 'Lapsed' && daysUntil(p.nextDue) <= 7).sort((a, b) => a.nextDue.localeCompare(b.nextDue));
+
+    document.getElementById('meName').textContent = me.name;
+    document.getElementById('meId').textContent = me.id + ' · ' + me.city;
+    document.getElementById('meAvatar').textContent = initials(me.name);
+
+    /* ---------- Overview ---------- */
+    function renderOverview() {
+      const pols = myPolicies(), active = pols.filter(p => p.status === 'Active');
+      const due = dueSoon(), overdue = due.filter(p => daysUntil(p.nextDue) < 0);
+      const prem = pols.filter(p => p.status !== 'Lapsed').reduce((s, p) => s + annual(p), 0);
+      document.getElementById('dueCount').textContent = due.length;
+      document.getElementById('dueCount').style.display = due.length ? '' : 'none';
+
+      const banner = document.getElementById('dueBanner');
+      banner.style.display = due.length ? '' : 'none';
+      banner.innerHTML = `${icon('alert')}<div class="grow"><b>${due.length} premium${due.length === 1 ? '' : 's'} need attention</b>${overdue.length} overdue, ${due.length - overdue.length} due within 7 days. Send SMS reminders so customers stay covered.</div><button class="btn btn-primary btn-sm" data-goto-sms>${icon('send')} Send reminders</button>`;
+
+      document.getElementById('agentStats').innerHTML = [
+        ['Customers', myCustomers().length, 'users', 'tone-blue'],
+        ['Active policies', active.length, 'shieldCheck', 'tone-teal'],
+        ['Due this week', due.length, 'calendar', 'tone-amber'],
+        ['Commission / yr', money(Math.round(prem * 0.1)), 'trend', 'tone-green'],
+      ].map(([l, v, i, t]) => `<div class="stat"><div class="si ${t}">${icon(i)}</div><div><div class="label">${l}</div><div class="value">${v}</div></div></div>`).join('');
+
+      document.getElementById('dueRows').innerHTML = due.length ? due.map(p => {
+        const c = custById(p.customerId);
+        return `<tr><td><div class="person"><div class="avatar">${initials(c.name)}</div><div><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div></div></td>
+          <td><b style="font-size:13px">${esc(p.plan)}</b><br><small style="color:var(--ink-500)">${p.policyNo}</small></td>
+          <td>${money(p.premium)}</td><td>${dueBadge(p)}</td>
+          <td><div class="row-actions"><button class="btn btn-outline btn-sm" data-sms="${p.id}">${icon('message')} SMS</button></div></td></tr>`;
+      }).join('') : `<tr><td colspan="5"><div class="empty">${icon('check')}No premiums due this week.</div></td></tr>`;
+
+      // commission by month (illustrative: last 6 months, current from real data)
+      const base = Math.round(prem * 0.1 / 12);
+      const months = [...Array(6)].map((_, i) => { const d = new Date(); d.setMonth(d.getMonth() - 5 + i); return d.toLocaleString('en-IN', { month: 'short' }); });
+      const vals = [0.62, 0.71, 0.68, 0.83, 0.9, 1].map(f => Math.round(base * f));
+      const mx = Math.max(1, ...vals);
+      document.getElementById('commChart').innerHTML = vals.map((v, i) => `<div class="bar ${i === 5 ? 'hi' : ''}" title="${months[i]}: ${money(v)}"><span style="height:${(v / mx) * 100}%"></span><small>${months[i]}</small></div>`).join('');
+
+      const types = ['Health', 'Auto', 'Home', 'Life'];
+      document.getElementById('policyMix').innerHTML = types.map(t => {
+        const n = pols.filter(p => p.type === t).length, pct = pols.length ? Math.round(n / pols.length * 100) : 0;
+        return `<div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="display:flex;gap:8px;align-items:center">${icon(TYPE_META[t].icon)} ${t}</span><b>${n}</b></div><div class="progress"><span style="width:${pct}%"></span></div></div>`;
+      }).join('');
+    }
+
+    /* ---------- Customers ---------- */
+    function renderCustomers() {
+      const q = document.getElementById('custSearch').value.toLowerCase();
+      const all = myCustomers();
+      const list = all.filter(c => [c.name, c.email, c.phone, c.id].join(' ').toLowerCase().includes(q));
+      document.getElementById('custSummary').textContent = `${list.length} of ${all.length} customers`;
+      document.getElementById('custRows').innerHTML = list.length ? list.map(c => {
+        const pols = db.policies.filter(p => p.customerId === c.id);
+        const prem = pols.filter(p => p.status !== 'Lapsed').reduce((s, p) => s + annual(p), 0);
+        return `<tr><td><div class="person"><div class="avatar">${initials(c.name)}</div><div><b>${esc(c.name)}</b><small>${esc(c.email)}</small></div></div></td>
+          <td>${esc(c.phone)}</td><td>${pols.length}</td><td>${money(prem)}</td><td>${fmtDate(c.created)}</td>
+          <td><div class="row-actions">
+            <button class="btn btn-ghost btn-sm" data-view-cust="${c.id}" aria-label="View ${esc(c.name)}">${icon('eye')}</button>
+            <button class="btn btn-ghost btn-sm" data-edit-cust="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button>
+            <button class="btn btn-ghost btn-sm" data-del-cust="${c.id}" aria-label="Delete ${esc(c.name)}" style="color:var(--bad)">${icon('trash')}</button>
+          </div></td></tr>`;
+      }).join('') : `<tr><td colspan="6"><div class="empty">${icon('users')}No customers yet. Use “Create Customer” to add one.</div></td></tr>`;
+    }
+
+    function customerForm(c = {}) {
+      return `
+        <div class="form-row">
+          <div class="field"><label>Full name</label><input class="input" name="name" value="${esc(c.name)}" required /></div>
+          <div class="field"><label>Mobile (for SMS)</label><input class="input" name="phone" value="${esc(c.phone)}" pattern="[0-9]{10}" title="10-digit mobile number" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Email</label><input class="input" type="email" name="email" value="${esc(c.email)}" required /></div>
+          <div class="field"><label>Date of birth</label><input class="input" type="date" name="dob" value="${esc(c.dob)}" required /></div>
+        </div>
+        <div class="field"><label>Address</label><textarea class="input" name="address" rows="2" required>${esc(c.address)}</textarea></div>
+        <div class="field"><label>Login password ${c.id ? '(leave blank to keep the current one)' : ''}</label><input class="input" name="password" type="text" ${c.id ? '' : 'value="user123" required'} minlength="6" /></div>`;
+    }
+    function createCustomer() {
+      openModal({ title: 'Create customer', confirmText: 'Create customer', body: customerForm(), onConfirm: d => {
+        if (db.customers.some(c => c.email.toLowerCase() === d.email.toLowerCase())) { toast('A customer with this email already exists.'); return false; }
+        db.customers.push({ id: uid('CU'), agentId: me.id, ...d, created: isoOffset(0) }); commit(); refresh();
+        toast(`${d.name} added. They can log in with ${d.email}.`);
+      } });
+    }
+    function editCustomer(id) {
+      const c = db.customers.find(x => x.id === id);
+      openModal({ title: 'Edit customer', body: customerForm(c), onConfirm: d => {
+        if (!d.password) delete d.password;
+        Object.assign(c, d); commit(); refresh(); toast('Customer details updated.');
+      } });
+    }
+    function deleteCustomer(id) {
+      const c = db.customers.find(x => x.id === id);
+      const n = db.policies.filter(p => p.customerId === id).length;
+      openModal({ title: 'Delete customer?', danger: true, confirmText: 'Delete', body: `<p>This permanently removes <b>${esc(c.name)}</b>${n ? ` and their <b>${n} polic${n === 1 ? 'y' : 'ies'}</b>` : ''}. This can't be undone.</p>`, onConfirm: () => {
+        db.customers = db.customers.filter(x => x.id !== id);
+        db.policies = db.policies.filter(p => p.customerId !== id);
+        commit(); refresh(); toast('Customer deleted.');
+      } });
+    }
+    function viewCustomer(id) {
+      const c = db.customers.find(x => x.id === id);
+      const pols = db.policies.filter(p => p.customerId === id);
+      openModal({ title: 'Customer profile', wide: true, body: `
+        <div class="profile-head" style="margin-bottom:20px"><div class="avatar lg">${initials(c.name)}</div><div><h3>${esc(c.name)}</h3><small style="color:var(--ink-500)">${c.id}</small></div></div>
+        <dl class="kv" style="margin-bottom:20px"><dt>Phone</dt><dd>${esc(c.phone)}</dd><dt>Email</dt><dd>${esc(c.email)}</dd><dt>Date of birth</dt><dd>${fmtDate(c.dob)}</dd><dt>Address</dt><dd>${esc(c.address)}</dd></dl>
+        <h4 style="margin-bottom:10px">Policies</h4>
+        ${pols.length ? `<div class="table-wrap" style="border:1px solid var(--ink-200);border-radius:var(--radius)"><table class="data"><thead><tr><th>Policy</th><th>Premium</th><th>Due</th><th>Status</th></tr></thead><tbody>
+        ${pols.map(p => `<tr><td><b style="font-size:13px">${esc(p.plan)}</b><br><small>${p.policyNo}</small></td><td>${money(p.premium)} <small>/${p.frequency}</small></td><td>${dueBadge(p)}</td><td>${statusBadge(p.status)}</td></tr>`).join('')}
+        </tbody></table></div>` : '<p style="color:var(--ink-500)">No policies yet.</p>'}` });
+    }
+
+    /* ---------- Policies ---------- */
+    function renderPolicies() {
+      const q = document.getElementById('polSearch').value.toLowerCase();
+      const t = document.getElementById('polType').value, s = document.getElementById('polStatus').value;
+      const all = myPolicies();
+      const list = all.filter(p => (!t || p.type === t) && (!s || p.status === s) && [p.policyNo, p.plan, custById(p.customerId).name].join(' ').toLowerCase().includes(q));
+      document.getElementById('polSummary').textContent = `${list.length} of ${all.length} policies`;
+      document.getElementById('polRows').innerHTML = list.length ? list.map(p => {
+        const c = custById(p.customerId), m = TYPE_META[p.type];
+        return `<tr>
+          <td><b style="font-size:13px">${esc(p.plan)}</b><br><small style="color:var(--ink-500)">${p.policyNo}</small></td>
+          <td>${esc(c.name)}</td>
+          <td><span style="display:inline-flex;gap:6px;align-items:center">${icon(m.icon)} ${p.type}</span></td>
+          <td>${money(p.premium)}<br><small style="color:var(--ink-500)">${p.frequency}</small></td>
+          <td>${money(p.sumAssured)}</td>
+          <td>${fmtDate(p.nextDue)}<br>${dueBadge(p)}</td>
+          <td>${statusBadge(p.status)}</td>
+          <td><div class="row-actions">
+            <button class="btn btn-ghost btn-sm" data-sms="${p.id}" aria-label="Send SMS">${icon('message')}</button>
+            <button class="btn btn-ghost btn-sm" data-edit-pol="${p.id}" aria-label="Edit policy">${icon('edit')}</button>
+            <button class="btn btn-ghost btn-sm" data-del-pol="${p.id}" aria-label="Delete policy" style="color:var(--bad)">${icon('trash')}</button>
+          </div></td></tr>`;
+      }).join('') : `<tr><td colspan="8"><div class="empty">${icon('file')}No policies match.</div></td></tr>`;
+    }
+
+    function policyForm(p = {}) {
+      const custs = myCustomers();
+      const opt = (arr, v) => arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+      return `
+        <div class="form-row">
+          <div class="field"><label>Customer</label><select class="input" name="customerId" required>${custs.map(c => `<option value="${c.id}" ${c.id === p.customerId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Insurance type</label><select class="input" name="type" required>${opt(['Health', 'Auto', 'Home', 'Life'], p.type)}</select></div>
+        </div>
+        <div class="field"><label>Plan name</label><input class="input" name="plan" value="${esc(p.plan)}" placeholder="e.g. Family Floater Plus" required /></div>
+        <div class="form-row">
+          <div class="field"><label>Premium (₹)</label><input class="input" type="number" min="1" name="premium" value="${esc(p.premium)}" required /></div>
+          <div class="field"><label>Payment frequency</label><select class="input" name="frequency">${opt(['Monthly', 'Quarterly', 'Half-Yearly', 'Yearly'], p.frequency)}</select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Sum assured (₹)</label><input class="input" type="number" min="1" name="sumAssured" value="${esc(p.sumAssured)}" required /></div>
+          <div class="field"><label>Status</label><select class="input" name="status">${opt(['Active', 'Pending', 'Lapsed'], p.status || 'Active')}</select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Start date</label><input class="input" type="date" name="start" value="${p.start || isoOffset(0)}" required /></div>
+          <div class="field"><label>Next due date</label><input class="input" type="date" name="nextDue" value="${p.nextDue || isoOffset(30)}" required /></div>
+        </div>`;
+    }
+    function addPolicy() {
+      if (!myCustomers().length) { toast('Create a customer first.'); return; }
+      openModal({ title: 'Add policy', confirmText: 'Add policy', body: policyForm(), onConfirm: d => {
+        const code = { Health: 'HL', Auto: 'AU', Home: 'HM', Life: 'LI' }[d.type];
+        db.policies.push({ id: uid('PO'), policyNo: `IE-${code}-${Math.floor(240000 + Math.random() * 9999)}`, agentId: me.id, ...d, premium: +d.premium, sumAssured: +d.sumAssured });
+        commit(); refresh(); toast('Policy added.');
+      } });
+    }
+    function editPolicy(id) {
+      const p = db.policies.find(x => x.id === id);
+      openModal({ title: 'Edit policy · ' + p.policyNo, body: policyForm(p), onConfirm: d => {
+        Object.assign(p, d, { premium: +d.premium, sumAssured: +d.sumAssured }); commit(); refresh(); toast('Policy updated.');
+      } });
+    }
+    function deletePolicy(id) {
+      const p = db.policies.find(x => x.id === id);
+      openModal({ title: 'Delete policy?', danger: true, confirmText: 'Delete', body: `<p>Delete policy <b>${p.policyNo}</b> (${esc(p.plan)})? This can't be undone.</p>`, onConfirm: () => {
+        db.policies = db.policies.filter(x => x.id !== id); commit(); refresh(); toast('Policy deleted.');
+      } });
+    }
+
+    /* ---------- SMS ---------- */
+    let tplKind = 'reminder';
+    const smsCust = document.getElementById('smsCust'), smsPol = document.getElementById('smsPol'), smsMsg = document.getElementById('smsMsg');
+    function fillSmsCustomers(sel) {
+      smsCust.innerHTML = myCustomers().map(c => `<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('');
+      if (sel) smsCust.value = sel;
+      fillSmsPolicies();
+    }
+    function fillSmsPolicies(sel) {
+      const pols = db.policies.filter(p => p.customerId === smsCust.value);
+      smsPol.innerHTML = pols.map(p => `<option value="${p.id}">${p.policyNo} · ${esc(p.plan)}</option>`).join('') || '<option value="">No policies</option>';
+      if (sel) smsPol.value = sel;
+      applyTemplate();
+    }
+    function applyTemplate() {
+      const c = custById(smsCust.value), p = db.policies.find(x => x.id === smsPol.value);
+      smsMsg.value = p ? smsTemplate(tplKind, c, p, me) : '';
+      updatePreview();
+    }
+    function updatePreview() {
+      const c = custById(smsCust.value);
+      document.getElementById('pvTo').textContent = 'To: ' + (c.phone ? '+91 ' + c.phone : '—');
+      document.getElementById('pvMsg').textContent = smsMsg.value || 'Your message will appear here…';
+      const n = smsMsg.value.length;
+      document.getElementById('smsCount').textContent = `${n}/320 characters · ${Math.max(1, Math.ceil(n / 160))} SMS`;
+    }
+    function sendSms(customerId, policyId, kind, message) {
+      db.sms.unshift({ id: uid('SM'), agentId: me.id, customerId, policyId, kind, message, sentAt: new Date().toISOString(), read: false });
+    }
+    function renderSmsLog() {
+      const log = db.sms.filter(s => s.agentId === me.id);
+      const kindBadge = { reminder: 'info', overdue: 'bad', renewal: 'ok', custom: 'muted' };
+      document.getElementById('smsLog').innerHTML = log.length ? log.map(s => `<tr>
+        <td style="white-space:nowrap">${fmtDateTime(s.sentAt)}</td>
+        <td>${esc(custById(s.customerId).name)}</td>
+        <td><span class="badge badge-${kindBadge[s.kind] || 'muted'}">${s.kind}</span></td>
+        <td style="max-width:420px;font-size:13px;color:var(--ink-700)">${esc(s.message)}</td>
+        <td><span class="badge badge-ok">Delivered</span></td></tr>`).join('')
+        : `<tr><td colspan="5"><div class="empty">${icon('message')}No messages sent yet.</div></td></tr>`;
+    }
+    function goSms(policyId) {
+      const p = db.policies.find(x => x.id === policyId);
+      tplKind = daysUntil(p.nextDue) < 0 ? 'overdue' : 'reminder';
+      document.querySelectorAll('#smsTpl .chip').forEach(ch => ch.classList.toggle('active', ch.dataset.k === tplKind));
+      show('sms');
+      smsCust.value = p.customerId; fillSmsPolicies(p.id);
+    }
+
+    document.querySelectorAll('#smsTpl .chip').forEach(ch => ch.addEventListener('click', () => {
+      tplKind = ch.dataset.k;
+      document.querySelectorAll('#smsTpl .chip').forEach(x => x.classList.toggle('active', x === ch));
+      applyTemplate(); if (tplKind === 'custom') smsMsg.focus();
+    }));
+    smsCust.addEventListener('change', () => fillSmsPolicies());
+    smsPol.addEventListener('change', applyTemplate);
+    smsMsg.addEventListener('input', updatePreview);
+    document.getElementById('smsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!smsMsg.value.trim() || !smsPol.value) { toast('Pick a policy and write a message.'); return; }
+      sendSms(smsCust.value, smsPol.value, tplKind, smsMsg.value.trim()); commit(); refresh();
+      toast('SMS sent to ' + custById(smsCust.value).name + '.');
+    });
+    document.getElementById('bulkSend').addEventListener('click', () => {
+      const due = dueSoon();
+      if (!due.length) { toast('No premiums are due this week.'); return; }
+      openModal({ title: 'Send all due reminders', confirmText: `Send ${due.length} SMS`, body: `
+        <p style="margin-bottom:14px">These customers will get an automatic reminder or overdue notice:</p>
+        <ul class="list" style="border:1px solid var(--ink-200);border-radius:var(--radius)">${due.map(p => { const c = custById(p.customerId); return `<li><div class="grow"><b>${esc(c.name)}</b><p>${p.policyNo} · ${money(p.premium)}</p></div>${dueBadge(p)}</li>`; }).join('')}</ul>`,
+        onConfirm: () => {
+          due.forEach(p => { const k = daysUntil(p.nextDue) < 0 ? 'overdue' : 'reminder'; sendSms(p.customerId, p.id, k, smsTemplate(k, custById(p.customerId), p, me)); });
+          commit(); refresh(); toast(`${due.length} SMS alerts sent.`);
+        } });
+    });
+
+    /* ---------- Wiring ---------- */
+    function refresh() {
+      renderOverview(); renderCustomers(); renderPolicies(); renderSmsLog();
+      const keepC = smsCust.value, keepP = smsPol.value;
+      fillSmsCustomers(keepC);
+      if (keepP) { smsPol.value = keepP; }
+    }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-view-cust],[data-edit-cust],[data-del-cust],[data-edit-pol],[data-del-pol],[data-sms],[data-goto-sms]');
+      if (!t) return;
+      const d = t.dataset;
+      if (d.viewCust) viewCustomer(d.viewCust);
+      else if (d.editCust) editCustomer(d.editCust);
+      else if (d.delCust) deleteCustomer(d.delCust);
+      else if (d.editPol) editPolicy(d.editPol);
+      else if (d.delPol) deletePolicy(d.delPol);
+      else if (d.sms) { closeModal(); goSms(d.sms); }
+      else if ('gotoSms' in d) show('sms');
+    });
+    document.getElementById('custSearch').addEventListener('input', renderCustomers);
+    ['polSearch', 'polType', 'polStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderPolicies));
+    document.getElementById('addCust').addEventListener('click', createCustomer);
+    document.getElementById('quickAdd').addEventListener('click', createCustomer);
+    document.getElementById('addPol').addEventListener('click', addPolicy);
+
+    refresh();
+    const show = initShell();
+  </script>
+</body>
+</html>

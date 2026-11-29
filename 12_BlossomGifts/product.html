@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — BlossomGifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container" id="page"></main>
+  <footer id="site-footer"></footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    const DELIV_KEY = 'blossom_delivery';
+    const p = getProduct(qs('id'));
+    const page = document.getElementById('page');
+    let pref = {}; try { pref = JSON.parse(localStorage.getItem(DELIV_KEY) || '{}'); } catch (e) { }
+    if (!pref.date || daysUntil(pref.date) < 0) pref.date = isoOffset(0);
+    const sel = { size: 'std', qty: 1, date: pref.date, slot: pref.slot || 'std', pin: pref.pin || '' };
+    const sized = ['flowers', 'combos'].includes(p?.cat);
+
+    function slotAvailable(s, date) {
+      if (daysUntil(date) > 0) return true;
+      const h = new Date().getHours();
+      return s.id === 'std' ? h < 18 : s.start - 2 > h; // need ~2 h lead time
+    }
+    function savePref() { try { localStorage.setItem(DELIV_KEY, JSON.stringify({ date: sel.date, slot: sel.slot, pin: sel.pin })); } catch (e) { } }
+
+    function render() {
+      if (!p || p.active === false) {
+        page.innerHTML = `<div class="empty" style="padding:100px 0">${icon('flower', 'ico empty-ico')}<h2>This gift is no longer available</h2><p class="muted">It may have been removed from our catalogue.</p><a class="btn btn-primary" href="shop.html">Browse all gifts</a></div>`;
+        return;
+      }
+      document.title = p.name + ' — BlossomGifts';
+      const cat = getCat(p.cat), sub = getSub(p.cat, p.sub), off = discountPct(p);
+      const days = Array.from({ length: 7 }, (_, i) => isoOffset(i));
+      const customDate = !days.includes(sel.date);
+      const size = SIZES.find(s => s.id === sel.size);
+      const unit = Math.round(p.price * size.mult);
+      const thumbs = [[p.img, p.name], ['giftPattern', 'Signature gift wrap'], ['kraft', 'Free handwritten card']];
+
+      page.innerHTML = `
+      <nav class="crumbs"><a href="index.html">Home</a>${icon('chevronRight')}<a href="shop.html?cat=${cat.id}">${esc(cat.name)}</a>${sub ? `${icon('chevronRight')}<a href="shop.html?cat=${cat.id}&sub=${sub.id}">${esc(sub.name)}</a>` : ''}${icon('chevronRight')}<b>${esc(p.name)}</b></nav>
+      <div class="pd">
+        <div class="pd-gallery">
+          <div class="pd-main img-ph" id="main-img">${imgTag(p.img, p.name, 1000)}</div>
+          <div class="pd-thumbs">${thumbs.map((t, i) => `<button class="${i === 0 ? 'on' : ''}" data-img="${t[0]}" aria-label="${esc(t[1])}" title="${esc(t[1])}"><div class="img-ph">${imgTag(t[0], t[1], 200)}</div></button>`).join('')}</div>
+          <div class="perks">
+            <div>${icon('leaf')} Fresh-guarantee or full refund</div>
+            <div>${icon('message')} Free message card</div>
+            <div>${icon('shield')} Secure checkout</div>
+          </div>
+        </div>
+
+        <div>
+          ${p.badge ? `<span class="badge badge-rose" style="margin-bottom:10px">${esc(p.badge)}</span>` : ''}
+          <h1>${esc(p.name)}</h1>
+          <div class="pd-rating">${stars(p.rating)} <span>${p.reviews} reviews</span> · <span>${p.sold.toLocaleString('en-IN')} sent</span></div>
+          <div class="pd-price"><b id="price">${money(unit)}</b>${off && sel.size === 'std' ? `<s>${money(p.mrp)}</s><span class="off">${off}% off</span>` : ''}</div>
+          <p class="muted small">Inclusive of all taxes</p>
+          <p>${esc(p.desc)}</p>
+          <div class="tagline" style="margin-bottom:18px">${p.occasions.slice(0, 4).map(o => `<a class="chip" href="shop.html?occ=${o}">${OCCASIONS.find(x => x.id === o)?.name}</a>`).join('')}</div>
+
+          ${sized ? `<div class="pd-block"><label>Choose a size</label><div class="opt-row">${SIZES.map(s => `
+            <label class="opt"><input type="radio" name="size" value="${s.id}" ${sel.size === s.id ? 'checked' : ''}><b>${s.name}</b><span>${money(Math.round(p.price * s.mult))}${s.note ? ' · ' + s.note : ''}</span></label>`).join('')}</div></div>` : ''}
+
+          ${p.personalisable ? `<div class="pd-block"><label for="personal">Personalise it <span class="muted small" style="font-weight:400">(name or short message, max 30 characters)</span></label>
+            <input class="input" id="personal" maxlength="30" placeholder="e.g. Happy Birthday, Riya!" value="${esc(sel.personal || '')}"></div>` : ''}
+
+          <div class="pd-block">
+            <label for="pin">Check delivery to your area</label>
+            <div class="pin-check"><input class="input" id="pin" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" value="${esc(sel.pin)}"><button class="btn btn-ghost" id="pin-btn">Check</button></div>
+            <div class="pin-msg" id="pin-msg"></div>
+          </div>
+
+          <div class="pd-block">
+            <label>Delivery date</label>
+            <div class="date-strip">
+              ${days.map(d => { const dt = new Date(d + 'T00:00:00'); const off = daysUntil(d);
+                return `<button class="date-pill ${sel.date === d ? 'on' : ''}" data-date="${d}"><small>${off === 0 ? 'Today' : off === 1 ? 'Tmrw' : dt.toLocaleDateString('en-IN', { weekday: 'short' })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-IN', { month: 'short' })}</small></button>`; }).join('')}
+              <label class="date-pill cal ${customDate ? 'on' : ''}" title="Schedule a later date">${customDate ? `<span><small>${new Date(sel.date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'short' })}</small><b>${new Date(sel.date + 'T00:00:00').getDate()}</b></span>` : `${icon('calendar')}<small>Later</small>`}
+                <input type="date" id="cal" min="${isoOffset(0)}" max="${isoOffset(90)}" aria-label="Pick a future delivery date"></label>
+            </div>
+            <p class="muted small" style="margin:8px 0 0">${icon('calendar', 'ico')} Schedule up to 90 days ahead — perfect for birthdays and anniversaries you don't want to forget.</p>
+          </div>
+
+          <div class="pd-block">
+            <label>Delivery time slot</label>
+            <div class="opt-row">${SLOTS.map(s => { const ok = slotAvailable(s, sel.date);
+              return `<label class="opt"><input type="radio" name="slot" value="${s.id}" ${sel.slot === s.id && ok ? 'checked' : ''} ${ok ? '' : 'disabled'}><b>${s.name}</b><span>${s.time}${ok ? '' : ' · closed today'}</span>${s.fee ? `<span class="fee">+${money(s.fee)}</span>` : `<span class="fee" style="color:var(--ok)">Free*</span>`}</label>`; }).join('')}</div>
+            <p class="muted small" style="margin:8px 0 0">*Standard delivery is free on orders above ${money(FREE_DELIVERY_ABOVE)}.</p>
+          </div>
+
+          <div class="buy-row">
+            <div class="qty lg"><button aria-label="Decrease quantity" id="q-">${icon('minus')}</button><span id="qv">${sel.qty}</span><button aria-label="Increase quantity" id="q+">${icon('plus')}</button></div>
+            <button class="btn btn-ghost btn-lg" id="add">${icon('cart')} Add to basket</button>
+            <button class="btn btn-primary btn-lg" id="buy">Buy now</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-sm" style="padding-top:10px">
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-t="desc">Description</button>
+          <button class="tab" data-t="inc">What's included</button>
+          <button class="tab" data-t="del">Delivery & care</button>
+          <button class="tab" data-t="rev">Reviews <span class="badge">${p.reviews}</span></button>
+        </div>
+        <div id="tab-body" style="max-width:820px"></div>
+      </section>
+
+      <section class="section-sm">
+        <div class="section-head"><div><h2>You may also like</h2></div><a class="link-arrow" href="shop.html?cat=${cat.id}">More in ${esc(cat.name)} ${icon('arrowRight')}</a></div>
+        <div class="pgrid">${liveProducts().filter(x => x.id !== p.id).sort((a, b) => (b.sub === p.sub) - (a.sub === p.sub) || (b.cat === p.cat) - (a.cat === p.cat) || b.sold - a.sold).slice(0, 4).map(productCard).join('')}</div>
+      </section>`;
+      wire();
+      showTab('desc');
+      checkPin(false);
+    }
+
+    const TABS = {
+      desc: () => `<p>${esc(p.desc)}</p><p class="muted">Every BlossomGifts order is arranged by hand by a local partner florist on the morning of delivery, so it arrives at its freshest. Actual blooms may vary slightly with the season; we always match colour and style.</p>`,
+      inc: () => `<ul class="ticks">${p.includes.map(i => `<li>${icon('check')}${esc(i)}</li>`).join('')}<li>${icon('check')}Free personalised message card</li></ul>`,
+      del: () => `<ul class="ticks">
+        <li>${icon('truck')}Same-day delivery on orders placed before 6 PM. Fixed-time slots need about 2 hours' notice.</li>
+        <li>${icon('clock')}Midnight delivery arrives between 11:30 PM and 12:30 AM — perfect for birthdays.</li>
+        <li>${icon('bell')}You'll get email & SMS updates when your order is confirmed, out for delivery and delivered.</li>
+        <li>${icon('leaf')}Care: trim stems at an angle, change water every two days, and keep away from direct sunlight.</li></ul>`,
+      rev: () => [['Ananya R.', 5, 'Arrived exactly at midnight and looked even better than the photo. My sister cried!'], ['Vikram S.', 5, 'Fresh, beautifully wrapped, and the live tracking meant I knew the moment it was delivered.'], ['Megha P.', 4, 'Lovely gift. The delivery person called ahead, which was thoughtful.']]
+        .map(([n, r, t]) => `<div class="notif"><span class="avatar sm">${initials(n)}</span><div><b>${n}</b> ${stars(r)}<p>${t}</p></div></div>`).join(''),
+    };
+    function showTab(t) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+      document.getElementById('tab-body').innerHTML = TABS[t]();
+    }
+
+    function checkPin(show = true) {
+      const v = (document.getElementById('pin').value || '').trim(), msg = document.getElementById('pin-msg');
+      if (!v) { msg.innerHTML = ''; return; }
+      if (!/^[1-9]\d{5}$/.test(v)) { msg.innerHTML = `<span style="color:var(--danger)">${icon('info')} Please enter a valid 6-digit pincode.</span>`; return; }
+      sel.pin = v; savePref();
+      msg.innerHTML = `<span style="color:var(--ok)">${icon('checkCircle')} Delivers to ${v} — same-day available, all time slots.</span>`;
+      if (show) toast('Great news — we deliver there!');
+    }
+
+    function wire() {
+      document.querySelectorAll('.pd-thumbs button').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.pd-thumbs button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+        const m = document.getElementById('main-img'); m.classList.remove('noimg'); m.innerHTML = imgTag(b.dataset.img, b.title, 1000);
+      });
+      document.querySelectorAll('input[name=size]').forEach(r => r.onchange = () => { sel.size = r.value; keepPersonal(); render(); });
+      document.querySelectorAll('.date-pill[data-date]').forEach(b => b.onclick = () => { sel.date = b.dataset.date; fixSlot(); keepPersonal(); savePref(); render(); });
+      document.getElementById('cal').onchange = e => { if (e.target.value) { sel.date = e.target.value; fixSlot(); keepPersonal(); savePref(); render(); toast('Delivery scheduled for ' + fmtDay(sel.date)); } };
+      document.querySelectorAll('input[name=slot]').forEach(r => r.onchange = () => { sel.slot = r.value; savePref(); });
+      document.getElementById('pin-btn').onclick = () => checkPin(true);
+      document.getElementById('pin').onkeydown = e => { if (e.key === 'Enter') checkPin(true); };
+      document.getElementById('q-').onclick = () => { sel.qty = Math.max(1, sel.qty - 1); document.getElementById('qv').textContent = sel.qty; };
+      document.getElementById('q+').onclick = () => { sel.qty = Math.min(20, sel.qty + 1); document.getElementById('qv').textContent = sel.qty; };
+      document.getElementById('add').onclick = () => add() && openCart();
+      document.getElementById('buy').onclick = () => { if (add(true)) location.href = 'checkout.html'; };
+      document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.t));
+    }
+    function keepPersonal() { const el = document.getElementById('personal'); if (el) sel.personal = el.value; }
+    function fixSlot() { const s = SLOTS.find(x => x.id === sel.slot); if (!slotAvailable(s, sel.date)) sel.slot = (SLOTS.find(x => slotAvailable(x, sel.date)) || SLOTS[0]).id; }
+    function add(quiet) {
+      keepPersonal();
+      if (p.personalisable && p.cat === 'personalised' && !(sel.personal || '').trim()) {
+        const el = document.getElementById('personal'); el.focus(); el.style.borderColor = 'var(--danger)';
+        toast('Add the name or message to personalise this gift', 'err'); return false;
+      }
+      const chosen = document.querySelector('input[name=slot]:checked');
+      if (!chosen) { toast('Please choose an available delivery slot', 'err'); return false; }
+      sel.slot = chosen.value; savePref();
+      if (quiet) { const c = getCart(); c.push({ key: uid('L'), pid: p.id, qty: sel.qty, size: sel.size, personal: (sel.personal || '').trim() }); setCart(c); }
+      else addToCart(p.id, { qty: sel.qty, size: sel.size, personal: (sel.personal || '').trim() });
+      return true;
+    }
+    fixSlot();
+    render();
+  </script>
+</body>
+</html>

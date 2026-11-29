@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechSavvy – Electronics Store</title>
+  <meta name="description" content="TechSavvy online store for smartphones, laptops, tablets and accessories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Promo strip -->
+  <div class="promo-strip">🔥 Online exclusive: extra 10% off with code <b>SAVVY10</b> · Free delivery over ₹999</div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#/" class="logo" aria-label="TechSavvy home">
+        <span class="logo-mark">T</span><span>Tech<b>Savvy</b></span>
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <select id="searchCat" aria-label="Search category">
+          <option value="">All</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="Search phones, laptops, earbuds…" autocomplete="off" aria-label="Search items" />
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+        </button>
+        <ul class="suggest" id="suggest" hidden></ul>
+      </form>
+
+      <nav class="header-actions">
+        <a href="#/orders" class="hdr-btn" title="Orders">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v2H4V4Zm0 4h16l-1 12H5L4 8Zm2.2 2 .7 8h10.2l.7-8H6.2Z"/></svg>
+          <span>Orders</span>
+        </a>
+        <a href="#/wishlist" class="hdr-btn" title="Wishlist">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.3l1 .1c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z"/></svg>
+          <span>Wishlist</span><i class="badge" id="wishCount">0</i>
+        </a>
+        <a href="#/cart" class="hdr-btn" title="Cart">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 18a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm10 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM1 2h3.3l.9 2H22l-3.5 8.2a2 2 0 0 1-1.8 1.3H8.1l-.9 1.5H19v2H7a2 2 0 0 1-1.7-3l1.3-2.3L3 4H1V2Z"/></svg>
+          <span>Cart</span><i class="badge" id="cartCount">0</i>
+        </a>
+        <div class="account" id="accountArea"></div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌓</button>
+      </nav>
+    </div>
+
+    <!-- Category bar -->
+    <div class="catbar">
+      <div class="container catbar-inner" id="catbar"></div>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#/" class="logo"><span class="logo-mark">T</span><span>Tech<b>Savvy</b></span></a>
+        <p class="muted">Latest gadgets, best deals, delivered fast. Secure payments · Easy returns · 1-year warranty.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul id="footerCats"></ul>
+      </div>
+      <div>
+        <h4>My Account</h4>
+        <ul>
+          <li><a href="#/orders">Order history</a></li>
+          <li><a href="#/track">Track order</a></li>
+          <li><a href="#/wishlist">Wishlist</a></li>
+          <li><a href="#/cart">Shopping cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#/admin">Admin panel</a></li>
+          <li><a href="#" id="leaveSiteLink">Leave site</a></li>
+        </ul>
+        <div class="pay-icons"><span>VISA</span><span>MC</span><span>UPI</span><span>COD</span></div>
+      </div>
+    </div>
+    <div class="container footer-bottom muted">© 2026 TechSavvy Retail Pvt. Ltd. — UI/UX prototype</div>
+  </footer>
+
+  <!-- Modal (login / register / generic) -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

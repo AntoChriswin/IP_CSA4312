@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Library Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">📚</span><div><strong>Campus Library</strong><small>Management Portal</small></div></div>
+      <div id="sessionBadge" class="session-badge">Not signed in</div>
+      <nav id="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-view="catalog">⌕ <span>Book catalog</span></button>
+        <button class="nav-link" data-view="myborrows">▤ <span>My borrow history</span></button>
+        <button class="nav-link" data-view="materials">⇩ <span>Study materials</span></button>
+        <button class="nav-link" data-view="profile">♙ <span>My profile</span></button>
+        <button class="nav-link admin-only" data-view="managebooks">＋ <span>Manage books</span></button>
+        <button class="nav-link admin-only" data-view="circulation">↔ <span>Issue / return</span></button>
+        <button class="nav-link admin-only" data-view="manageusers">♧ <span>Manage users</span></button>
+        <button class="nav-link admin-only" data-view="managematerials">▧ <span>Manage materials</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Local demo database</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">LIBRARY PORTAL</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span id="todayLabel" class="today"></span><button id="logoutBtn" class="btn btn-quiet hidden">Log out</button></div>
+      </header>
+
+      <section id="authScreen" class="auth-layout">
+        <div class="auth-hero">
+          <div class="hero-icon">📖</div>
+          <p class="eyebrow light">YOUR CAMPUS, YOUR LIBRARY</p>
+          <h2>Knowledge is<br><em>always in reach.</em></h2>
+          <p>Find books, manage borrowing, keep track of due dates, and access course materials in one place.</p>
+          <div class="hero-points"><span>✓ Search up to 50 books</span><span>✓ Borrowing and fine tracking</span><span>✓ Semester-wise materials</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab" data-auth="register">Create account</button></div>
+          <form id="loginForm" class="auth-form">
+            <h2>Welcome back</h2><p class="muted">Sign in to access your library.</p>
+            <label>Email address<input type="email" id="loginEmail" placeholder="you@college.edu" required /></label>
+            <label>Password<input type="password" id="loginPassword" placeholder="Enter password" required /></label>
+            <button class="btn btn-primary full" type="submit">Sign in</button>
+            <div class="demo-credentials"><strong>Demo accounts</strong><span>Admin: admin@library.com / admin123</span><span>Student: student@college.com / student123</span></div>
+          </form>
+          <form id="registerForm" class="auth-form hidden">
+            <h2>Create your account</h2><p class="muted">Register as a student to start using the library.</p>
+            <label>Full name<input id="regName" required placeholder="Your full name" /></label>
+            <label>Email address<input id="regEmail" type="email" required placeholder="you@college.edu" /></label>
+            <label>Password<input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters" /></label>
+            <button class="btn btn-primary full" type="submit">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <div id="portal" class="hidden">
+        <section id="dashboardView" class="view">
+          <div class="welcome-banner"><div><p class="eyebrow light">GOOD TO SEE YOU</p><h2 id="welcomeTitle">Welcome to your library</h2><p>Discover your next great read or check on your current loans.</p></div><div class="banner-illustration">📚</div></div>
+          <div id="statsGrid" class="stats-grid"></div>
+          <div class="dashboard-grid">
+            <div class="panel"><div class="panel-heading"><div><h3>Recently added books</h3><p class="muted">Explore the latest catalog entries</p></div><button class="text-button" data-go="catalog">View catalog →</button></div><div id="recentBooks" class="book-list"></div></div>
+            <div class="panel"><div class="panel-heading"><div><h3>Upcoming due dates</h3><p class="muted">Keep your loans on time</p></div></div><div id="dueList" class="due-list"></div></div>
+          </div>
+        </section>
+
+        <section id="catalogView" class="view hidden">
+          <div class="section-intro"><div><h2>Book catalog</h2><p>Search by title, author, category, or ISBN.</p></div></div>
+          <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="bookSearch" placeholder="Search books..." /></div><select id="categoryFilter"><option value="">All categories</option></select><select id="availabilityFilter"><option value="">Any availability</option><option value="available">Available</option><option value="unavailable">Currently issued</option></select></div>
+          <div id="catalogGrid" class="catalog-grid"></div>
+          <p id="catalogEmpty" class="empty-state hidden">No books match your search.</p>
+        </section>
+
+        <section id="myborrowsView" class="view hidden">
+          <div class="section-intro"><div><h2>My borrow history</h2><p>Review issue dates, due dates, return status, and fines.</p></div></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Book</th><th>Issue date</th><th>Due date</th><th>Returned</th><th>Fine</th><th>Status</th></tr></thead><tbody id="myBorrowRows"></tbody></table></div></div>
+        </section>
+
+        <section id="materialsView" class="view hidden">
+          <div class="section-intro"><div><h2>Study materials</h2><p>Find resources by academic year and semester.</p></div></div>
+          <div class="toolbar"><select id="materialYearFilter"><option value="">All years</option></select><select id="materialSemesterFilter"><option value="">All semesters</option></select><div class="searchbox"><span>⌕</span><input id="materialSearch" placeholder="Search materials..." /></div></div>
+          <div id="materialsGrid" class="materials-grid"></div><p id="materialsEmpty" class="empty-state hidden">No materials found for these filters.</p>
+        </section>
+
+        <section id="profileView" class="view hidden">
+          <div class="section-intro"><div><h2>My profile</h2><p>Keep your account details up to date.</p></div></div>
+          <div class="panel profile-panel"><div class="avatar" id="profileAvatar">S</div><form id="profileForm" class="profile-form"><label>Full name<input id="profileName" required /></label><label>Email address<input id="profileEmail" type="email" disabled /></label><label>New password <small>(leave blank to keep current)</small><input id="profilePassword" type="password" minlength="6" placeholder="Enter a new password" /></label><button class="btn btn-primary" type="submit">Save changes</button></form></div>
+          <div class="panel fine-panel"><h3>Fine summary</h3><p id="fineSummary">Your current outstanding fine is ₹0.</p></div>
+        </section>
+
+        <section id="managebooksView" class="view hidden admin-view">
+          <div class="section-intro"><div><h2>Manage books</h2><p>Add, edit, and remove catalog entries. The demo supports 50 books.</p></div><button id="addBookBtn" class="btn btn-primary">＋ Add book</button></div>
+          <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="adminBookSearch" placeholder="Search inventory..." /></div><span id="bookCount" class="count-label"></span></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Book</th><th>ISBN</th><th>Category</th><th>Copies</th><th>Available</th><th>Actions</th></tr></thead><tbody id="adminBookRows"></tbody></table></div></div>
+        </section>
+
+        <section id="circulationView" class="view hidden admin-view">
+          <div class="section-intro"><div><h2>Issue & return desk</h2><p>Issue a book to a registered student, record returns, and calculate overdue fines.</p></div></div>
+          <div class="circulation-grid">
+            <div class="panel"><h3>Issue a book</h3><form id="issueForm" class="stack-form"><label>Student<select id="issueUser" required></select></label><label>Book<select id="issueBook" required></select></label><label>Loan period<select id="loanDays"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="21">21 days</option><option value="30">30 days</option></select></label><button class="btn btn-primary" type="submit">Issue book</button></form></div>
+            <div class="panel"><h3>Fine settings</h3><p class="muted">Fine is calculated automatically for overdue unreturned books.</p><label>Fine per overdue day (₹)<input id="fineRate" type="number" min="0" step="1" value="5" /></label><button id="saveFineRate" class="btn btn-secondary">Save fine rate</button><p class="fine-note">Formula: overdue days × fine per day.</p></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><h3>All issued books</h3><p class="muted">Mark a loan returned to close it.</p></div><select id="loanStatusFilter"><option value="">All loans</option><option value="active">Not returned</option><option value="returned">Returned</option></select></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine</th><th>Action</th></tr></thead><tbody id="loanRows"></tbody></table></div></div>
+        </section>
+
+        <section id="manageusersView" class="view hidden admin-view">
+          <div class="section-intro"><div><h2>Manage users</h2><p>View registered students and their account activity.</p></div></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active loans</th><th>Outstanding fine</th></tr></thead><tbody id="userRows"></tbody></table></div></div>
+        </section>
+
+        <section id="managematerialsView" class="view hidden admin-view">
+          <div class="section-intro"><div><h2>Manage study materials</h2><p>Add course notes by academic year and semester. Files are stored in this browser for this demo.</p></div></div>
+          <div class="panel"><h3>Add study material</h3><form id="materialForm" class="material-form"><label>Material title<input id="matTitle" required placeholder="e.g. Data Structures Notes" /></label><label>Subject<input id="matSubject" required placeholder="e.g. Computer Science" /></label><label>Academic year<select id="matYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label><label>Semester<select id="matSemester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select></label><label class="file-field">Upload file<input id="matFile" type="file" /></label><button class="btn btn-primary" type="submit">Add material</button></form></div>
+          <div class="panel"><div class="panel-heading"><h3>Uploaded materials</h3><span id="materialCount" class="count-label"></span></div><div class="table-wrap"><table><thead><tr><th>Title</th><th>Subject</th><th>Year</th><th>Semester</th><th>File</th><th>Action</th></tr></thead><tbody id="adminMaterialRows"></tbody></table></div></div>
+        </section>
+      </div>
+      <footer class="footer"><span>Campus Library Management</span><span>Frontend demo · Data saved in this browser</span></footer>
+    </main>
+  </div>
+
+  <dialog id="bookDialog" class="modal"><form id="bookForm" method="dialog"><div class="modal-heading"><div><p class="eyebrow">CATALOG MANAGEMENT</p><h2 id="bookDialogTitle">Add a book</h2></div><button type="button" class="icon-button" id="closeBookDialog" aria-label="Close">×</button></div><input type="hidden" id="editBookId" /><div class="form-grid"><label>Book title<input id="bookTitle" required maxlength="120" /></label><label>Author<input id="bookAuthor" required maxlength="100" /></label><label>ISBN<input id="bookIsbn" maxlength="30" /></label><label>Category<input id="bookCategory" required maxlength="60" placeholder="e.g. Computer Science" /></label><label>Publication year<input id="bookYear" type="number" min="1400" max="2100" /></label><label>Total copies<input id="bookCopies" type="number" min="1" max="999" value="1" required /></label><label class="wide">Description<textarea id="bookDescription" rows="3" placeholder="A short description..."></textarea></label></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelBook">Cancel</button><button type="submit" class="btn btn-primary">Save book</button></div></form></dialog>
+  <dialog id="bookDetailDialog" class="modal detail-modal"><button type="button" class="icon-button close-detail" id="closeDetail">×</button><div id="bookDetailContent"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

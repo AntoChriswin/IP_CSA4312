@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedCare Main Hospital — Anna Nagar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="hospitals.html" class="active">Find hospitals</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="patient.html">My appointments</a>
+    </nav>
+    <div class="header-actions">
+      <a href="patient.html" class="row" style="text-decoration:none;gap:8px"><span class="avatar sm">KS</span><span class="small hide-sm">Karthik</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="hospitals.html">Anna Nagar</a><span>/</span>MedCare Main Hospital</div>
+
+  <div class="hosp-hero">
+    <div>
+      <div class="row" style="gap:8px;margin-bottom:12px">
+        <span class="tag green"><span class="dot"></span>Open 24 hours</span>
+        <span class="tag">NABH accredited</span>
+        <span class="tag">Est. 1998</span>
+      </div>
+      <h1 style="font-size:clamp(32px,4vw,46px)">MedCare Main Hospital</h1>
+      <p class="muted" style="margin-top:8px">2nd Avenue, Block AE, Anna Nagar, Chennai 600040 · <span class="stars">★★★★★</span> 4.7 from 2,140 reviews</p>
+
+      <div class="gallery">
+        <div><div class="ph ph-a" style="position:absolute;inset:0"></div><div class="ph-win"></div></div>
+        <div><div class="ph ph-b" style="position:absolute;inset:0"></div></div>
+        <div style="display:grid;place-items:center;background:var(--ink);color:#fff"><span class="small">+ 14 photos</span></div>
+      </div>
+
+      <div class="facts">
+        <div><span class="label">Beds</span><b>320</b></div>
+        <div><span class="label">Doctors</span><b>58</b></div>
+        <div><span class="label">Departments</span><b>13</b></div>
+        <div><span class="label">Avg. wait</span><b>11 min</b></div>
+      </div>
+    </div>
+
+    <aside class="stack">
+      <div class="map-embed">
+        <iframe title="Hospital location" loading="lazy"
+          src="https://maps.google.com/maps?q=Anna%20Nagar%202nd%20Avenue%20Chennai&z=15&output=embed"></iframe>
+      </div>
+      <div class="card card-pad stack">
+        <div class="spread"><span class="label">Get there</span><a class="link small" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Anna+Nagar+2nd+Avenue+Chennai">Directions ↗</a></div>
+        <p class="small">Opp. Anna Nagar Tower Park. Metro: Anna Nagar Tower (400 m). Visitor parking at Gate 2.</p>
+        <hr class="rule dashed" style="margin:8px 0">
+        <div class="spread small"><span class="muted">Reception</span><span class="mono">044 2615 0000</span></div>
+        <div class="spread small"><span class="muted">Emergency</span><span class="mono">044 2615 0108</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="tabs" data-tabs="h">
+    <button class="on" data-tab="doctors">Doctors (58)</button>
+    <button data-tab="about">About &amp; facilities</button>
+    <button data-tab="hours">OPD hours</button>
+    <button data-tab="reviews">Reviews</button>
+  </div>
+
+  <!-- Doctors -->
+  <div class="tab-panel on" data-group="h" data-panel="doctors" style="padding-bottom:64px">
+    <div class="spread" style="margin-bottom:18px">
+      <div class="seg" data-pick>
+        <button type="button" class="on">All</button><button type="button">Cardiology</button><button type="button">Orthopaedics</button><button type="button">Neurology</button><button type="button">General</button>
+      </div>
+      <input class="input" placeholder="Search doctor by name" style="max-width:260px">
+    </div>
+    <div class="card card-pad">
+      <div class="doc-row">
+        <span class="avatar">MI</span>
+        <div>
+          <h4><a href="doctor.html">Dr. Meera Iyer</a></h4>
+          <p class="small muted">Cardiology · MD, DM (AIIMS) · 16 yrs · Tamil, English, Hindi</p>
+          <p class="small" style="margin-top:4px"><span class="stars">★</span> 4.9 · 612 reviews · <span class="mono">₹800</span></p>
+        </div>
+        <div class="row"><span class="small muted">Today 11:20</span><a href="doctor.html" class="btn sm">Book</a></div>
+      </div>
+      <div class="doc-row">
+        <span class="avatar c3">VR</span>
+        <div>
+          <h4><a href="doctor.html">Dr. V. Raghavan</a></h4>
+          <p class="small muted">Cardiology · MD, DM · 24 yrs · Tamil, English</p>
+          <p class="small" style="margin-top:4px"><span class="stars">★</span> 4.8 · 940 reviews · <span class="mono">₹1,000</span></p>
+        </div>
+        <div class="row"><span class="small muted">Tomorrow 07:30</span><a href="doctor.html" class="btn sm">Book</a></div>
+      </div>
+      <div class="doc-row">
+        <span class="avatar c2">SK</span>
+        <div>
+          <h4><a href="doctor.html">Dr. Suresh Kumar</a></h4>
+          <p class="small muted">Orthopaedics · MS (Ortho) · 12 yrs · Tamil, English, Telugu</p>
+          <p class="small" style="margin-top:4px"><span class="stars">★</span> 4.6 · 288 reviews · <span class="mono">₹600</span></p>
+        </div>
+        <div class="row"><span class="small muted">Today 15:40</span><a href="doctor.html" class="btn sm">Book</a></div>
+      </div>
+      <div class="doc-row">
+        <span class="avatar c4">FN</span>
+        <div>
+          <h4><a href="doctor.html">Dr. Fathima Nazeer</a></h4>
+          <p class="small muted">Paediatrics · MD, DCH · 9 yrs · Tamil, English, Malayalam</p>
+          <p class="small" style="margin-top:4px"><span class="stars">★</span> 4.9 · 401 reviews · <span class="mono">₹500</span></p>
+        </div>
+        <div class="row"><span class="tag clay">On leave till 15 Nov</span></div>
+      </div>
+      <div class="doc-row" style="border-bottom:0;padding-bottom:0">
+        <span class="avatar">AJ</span>
+        <div>
+          <h4><a href="doctor.html">Dr. Anand Joseph</a></h4>
+          <p class="small muted">Neurology · MD, DM (Neuro) · 19 yrs · English, Tamil</p>
+          <p class="small" style="margin-top:4px"><span class="stars">★</span> 4.5 · 176 reviews · <span class="mono">₹900</span></p>
+        </div>
+        <div class="row"><span class="small muted">Fri 10:00</span><a href="doctor.html" class="btn sm">Book</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="tab-panel" data-group="h" data-panel="about" style="padding-bottom:64px">
+    <div class="grid-2" style="gap:32px">
+      <div class="stack">
+        <h3>About</h3>
+        <p>MedCare Main is the flagship of the MedCare network: a 320-bed multispeciality hospital with a 24-hour emergency department, a cardiac cath lab and a dedicated paediatric wing. Outpatient consultations run from 7:00 to 21:00.</p>
+        <p class="muted small">Registration no. TN/CHN/HOSP/1998/0442</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Facilities</h3>
+        <div class="chips">
+          <span class="tag">24h pharmacy</span><span class="tag">ICU · 40 beds</span><span class="tag">Cath lab</span><span class="tag">MRI &amp; CT</span>
+          <span class="tag">Blood bank</span><span class="tag">Wheelchair access</span><span class="tag">Cafeteria</span><span class="tag">Parking · 120</span>
+          <span class="tag green">Cashless insurance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hours -->
+  <div class="tab-panel" data-group="h" data-panel="hours" style="padding-bottom:64px;max-width:520px">
+    <table class="hours">
+      <tr><td>Monday</td><td>07:00 – 21:00</td></tr>
+      <tr><td>Tuesday</td><td>07:00 – 21:00</td></tr>
+      <tr class="today"><td>Wednesday (today)</td><td>07:00 – 21:00</td></tr>
+      <tr><td>Thursday</td><td>07:00 – 21:00</td></tr>
+      <tr><td>Friday</td><td>07:00 – 21:00</td></tr>
+      <tr><td>Saturday</td><td>08:00 – 14:00</td></tr>
+      <tr><td>Sunday</td><td>Emergency only</td></tr>
+    </table>
+  </div>
+
+  <!-- Reviews -->
+  <div class="tab-panel" data-group="h" data-panel="reviews" style="padding-bottom:64px;max-width:760px">
+    <div class="rating-summary">
+      <div><div class="big">4.7</div><div class="stars">★★★★★</div><div class="small muted">2,140 reviews</div></div>
+      <div>
+        <div class="bar-row"><span>5</span><div class="bar"><i style="width:78%"></i></div><span class="muted">1,670</span></div>
+        <div class="bar-row"><span>4</span><div class="bar"><i style="width:15%"></i></div><span class="muted">322</span></div>
+        <div class="bar-row"><span>3</span><div class="bar"><i style="width:4%"></i></div><span class="muted">86</span></div>
+        <div class="bar-row"><span>2</span><div class="bar"><i style="width:2%"></i></div><span class="muted">39</span></div>
+        <div class="bar-row"><span>1</span><div class="bar"><i style="width:1%"></i></div><span class="muted">23</span></div>
+      </div>
+    </div>
+    <div class="review"><span class="avatar sm c2">RM</span><div><div class="spread"><b>Revathi M.</b><span class="small muted">3 Nov 2026</span></div><div class="stars">★★★★★</div><p>Clean, organised, and the token screen actually matched the online time. Parking at Gate 2 was full by 10.</p></div></div>
+    <div class="review"><span class="avatar sm c3">DK</span><div><div class="spread"><b>Dinesh K.</b><span class="small muted">28 Oct 2026</span></div><div class="stars">★★★★<span class="off">★</span></div><p>Doctor was excellent. Billing counter took 25 minutes though.</p></div></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

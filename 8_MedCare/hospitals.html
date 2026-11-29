@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospitals in Anna Nagar — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="hospitals.html" class="active">Find hospitals</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="patient.html">My appointments</a>
+    </nav>
+    <div class="header-actions">
+      <a href="patient.html" class="row" style="text-decoration:none;gap:8px"><span class="avatar sm">KS</span><span class="small hide-sm">Karthik</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<div class="results-bar">
+  <form class="wrap" action="hospitals.html">
+    <input class="input" placeholder="Specialty, doctor or hospital" value="Cardiology">
+    <select class="select"><option>Anna Nagar</option><option>T. Nagar</option><option>Adyar</option><option>Velachery</option><option>Tambaram</option></select>
+    <input class="input" type="date" value="2026-11-12">
+    <button class="btn ink">Update</button>
+  </form>
+</div>
+
+<div class="wrap">
+  <div class="results-layout">
+
+    <!-- Filters -->
+    <aside class="filters">
+      <div class="filter-group">
+        <h5>Distance</h5>
+        <div class="seg" data-pick><button type="button">2 km</button><button type="button" class="on">5 km</button><button type="button">10 km</button></div>
+      </div>
+      <div class="filter-group">
+        <h5>Specialty</h5>
+        <label class="check"><input type="checkbox" checked> Cardiology <span class="c">8</span></label>
+        <label class="check"><input type="checkbox"> Orthopaedics <span class="c">6</span></label>
+        <label class="check"><input type="checkbox"> Paediatrics <span class="c">9</span></label>
+        <label class="check"><input type="checkbox"> Gynaecology <span class="c">5</span></label>
+        <label class="check"><input type="checkbox"> Dermatology <span class="c">4</span></label>
+        <a href="#" class="small link">+ 11 more</a>
+      </div>
+      <div class="filter-group">
+        <h5>Availability</h5>
+        <label class="check"><input type="radio" name="av" checked> Any day</label>
+        <label class="check"><input type="radio" name="av"> Today</label>
+        <label class="check"><input type="radio" name="av"> Next 3 days</label>
+      </div>
+      <div class="filter-group">
+        <h5>Patient rating</h5>
+        <label class="check"><input type="radio" name="rt"> <span class="stars">★★★★★</span>&nbsp;only</label>
+        <label class="check"><input type="radio" name="rt" checked> 4.0 &amp; up</label>
+        <label class="check"><input type="radio" name="rt"> Any</label>
+      </div>
+      <div class="filter-group">
+        <h5>Facilities</h5>
+        <label class="check"><input type="checkbox"> 24h emergency</label>
+        <label class="check"><input type="checkbox" checked> Accepts insurance</label>
+        <label class="check"><input type="checkbox"> Wheelchair access</label>
+        <label class="check"><input type="checkbox"> Parking</label>
+      </div>
+      <button class="btn ghost sm block" style="margin-top:16px" type="button">Clear filters</button>
+    </aside>
+
+    <!-- Results -->
+    <section>
+      <div class="spread" style="margin-bottom:18px">
+        <div>
+          <h2 style="font-size:26px">8 hospitals for <span class="italic">Cardiology</span></h2>
+          <p class="small muted">within 5 km of Anna Nagar · sorted by earliest slot</p>
+        </div>
+        <div class="row">
+          <button class="btn ghost sm" data-toggle-filters type="button">Filters</button>
+          <select class="select" style="width:auto;padding:6px 10px;font-size:13.5px"><option>Earliest slot</option><option>Nearest</option><option>Highest rated</option><option>Lowest fee</option></select>
+        </div>
+      </div>
+
+      <article class="result">
+        <div class="thumb"><div class="ph ph-a" style="position:absolute;inset:0"></div><div class="ph-win"></div></div>
+        <div>
+          <div class="row" style="gap:8px;margin-bottom:6px"><span class="tag green"><span class="dot"></span>Open now</span><span class="tag">24h emergency</span></div>
+          <h3><a href="hospital.html">MedCare Main Hospital</a></h3>
+          <div class="meta"><span>2nd Avenue, Anna Nagar</span><span>0.8 km</span><span><span class="stars">★</span> 4.7 (2,140)</span></div>
+          <p class="small">5 cardiologists · Echo, TMT &amp; cath lab on site · Insurance: Star, HDFC Ergo, CGHS</p>
+        </div>
+        <div class="side">
+          <div class="next">Next available<b>Today, 11:20</b></div>
+          <a href="hospital.html" class="btn sm">View &amp; book</a>
+        </div>
+      </article>
+
+      <article class="result">
+        <div class="thumb"><div class="ph ph-b" style="position:absolute;inset:0"></div><div class="ph-win"></div></div>
+        <div>
+          <div class="row" style="gap:8px;margin-bottom:6px"><span class="tag green"><span class="dot"></span>Open now</span></div>
+          <h3><a href="hospital.html">St. Clare Multispeciality</a></h3>
+          <div class="meta"><span>Shanthi Colony, Anna Nagar</span><span>1.6 km</span><span><span class="stars">★</span> 4.4 (812)</span></div>
+          <p class="small">2 cardiologists · Women’s heart clinic on Saturdays · Insurance: Star, Niva Bupa</p>
+        </div>
+        <div class="side">
+          <div class="next">Next available<b>Today, 16:00</b></div>
+          <a href="hospital.html" class="btn sm">View &amp; book</a>
+        </div>
+      </article>
+
+      <article class="result">
+        <div class="thumb"><div class="ph ph-d" style="position:absolute;inset:0"></div><div class="ph-win"></div></div>
+        <div>
+          <div class="row" style="gap:8px;margin-bottom:6px"><span class="tag mustard"><span class="dot"></span>Closes 19:00</span></div>
+          <h3><a href="hospital.html">Kaveri Heart &amp; Vascular Clinic</a></h3>
+          <div class="meta"><span>Aminjikarai</span><span>2.3 km</span><span><span class="stars">★</span> 4.6 (430)</span></div>
+          <p class="small">Specialist heart clinic · 3 cardiologists · Holter monitoring</p>
+        </div>
+        <div class="side">
+          <div class="next">Next available<b>Tomorrow, 09:00</b></div>
+          <a href="hospital.html" class="btn sm">View &amp; book</a>
+        </div>
+      </article>
+
+      <article class="result">
+        <div class="thumb"><div class="ph ph-c" style="position:absolute;inset:0"></div><div class="ph-win"></div></div>
+        <div>
+          <div class="row" style="gap:8px;margin-bottom:6px"><span class="tag clay"><span class="dot"></span>Closed today</span></div>
+          <h3><a href="hospital.html">Sundaram Medical Foundation</a></h3>
+          <div class="meta"><span>Shanthi Colony</span><span>3.1 km</span><span><span class="stars">★</span> 4.3 (1,005)</span></div>
+          <p class="small">1 cardiologist · Charitable OPD fee ₹150 on weekdays</p>
+        </div>
+        <div class="side">
+          <div class="next">Next available<b>Fri 14 Nov, 10:30</b></div>
+          <a href="hospital.html" class="btn ghost sm">View</a>
+        </div>
+      </article>
+
+      <div class="row" style="justify-content:center;margin-top:28px">
+        <button class="btn ghost" type="button">Show 4 more hospitals</button>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <aside class="map-panel">
+      <iframe title="Map of hospitals" loading="lazy"
+        src="https://maps.google.com/maps?q=Anna%20Nagar%20hospitals%20Chennai&z=14&output=embed"></iframe>
+      <div class="map-cap spread"><span class="muted">Showing hospitals near Anna Nagar</span><a class="link" href="#">Expand</a></div>
+    </aside>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

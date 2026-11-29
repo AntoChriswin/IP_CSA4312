@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — InsureEasy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+      <div class="side-label">My account</div>
+      <ul class="side-nav">
+        <li><a href="#" data-view="overview" data-title="Dashboard"><i data-i="grid"></i> Dashboard</a></li>
+        <li><a href="#" data-view="policies" data-title="My Policies"><i data-i="file"></i> My Policies</a></li>
+        <li><a href="#" data-view="payments" data-title="Payments"><i data-i="card"></i> Payments</a></li>
+        <li><a href="#" data-view="claims" data-title="Claims"><i data-i="claim"></i> Claims</a></li>
+        <li><a href="#" data-view="alerts" data-title="SMS Alerts"><i data-i="message"></i> SMS Alerts <span class="count" id="unreadCount">0</span></a></li>
+      </ul>
+      <div class="side-foot">
+        <div class="user-chip"><div class="avatar" id="meAvatar"></div><div><b id="meName"></b><small id="mePhone"></small></div></div>
+        <a href="#" class="btn btn-light btn-block" data-logout style="margin-top:10px"><i data-i="logout"></i> Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="icon-btn menu-btn" aria-label="Open menu"><i data-i="menu"></i></button>
+          <div><h1 id="pageTitle">Dashboard</h1><div class="crumb">Policyholder portal</div></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="SMS alerts" data-goto="alerts"><i data-i="bell"></i><span class="pip" id="pip"></span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="view" id="view-overview">
+          <div style="margin-bottom:22px"><h2 id="greet" style="font-size:24px"></h2><p style="color:var(--ink-500)">Here's a summary of your insurance cover.</p></div>
+          <div class="alert-banner" id="overdueBanner"></div>
+          <div class="stats" id="userStats"></div>
+          <div class="cols-2">
+            <div class="card">
+              <div class="card-head"><div><h3>Upcoming payments</h3><p>Pay before the due date to stay covered</p></div><button class="btn btn-outline btn-sm" data-goto="payments">View all</button></div>
+              <ul class="list" id="upcoming"></ul>
+            </div>
+            <div class="stack">
+              <div class="card">
+                <div class="card-head"><div><h3>Latest SMS alerts</h3></div><button class="btn btn-ghost btn-sm" data-goto="alerts">Inbox</button></div>
+                <div id="latestSms"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div><h3>Recommended for you</h3><p>Based on your profile</p></div></div>
+                <ul class="list" id="recos"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POLICIES -->
+        <section class="view" id="view-policies">
+          <div class="policy-grid" id="policyCards"></div>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="view" id="view-payments">
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-head"><div><h3>Premiums due</h3><p>All your policies and their next payment</p></div></div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Policy</th><th>Amount</th><th>Frequency</th><th>Due date</th><th></th></tr></thead>
+              <tbody id="dueTable"></tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Payment history</h3></div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Date</th><th>Receipt</th><th>Policy</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="payHistory"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- CLAIMS -->
+        <section class="view" id="view-claims">
+          <div class="card">
+            <div class="card-head"><div><h3>My claims</h3><p>Track the status of claims you've filed</p></div><button class="btn btn-primary btn-sm" id="newClaim"><i data-i="plus"></i> File a claim</button></div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Claim ID</th><th>Policy</th><th>Reason</th><th>Amount</th><th>Filed</th><th>Status</th></tr></thead>
+              <tbody id="claimRows"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ALERTS -->
+        <section class="view" id="view-alerts">
+          <div class="card">
+            <div class="card-head"><div><h3>SMS alerts</h3><p>Messages sent to <span id="alertPhone"></span> by your agent</p></div><button class="btn btn-outline btn-sm" id="markAll"><i data-i="check"></i> Mark all as read</button></div>
+            <div id="inbox"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script>
+    const sess = Session.require('user');
+    const me = sess && db.customers.find(c => c.id === sess.id);
+    if (sess && !me) logout();
+    const agent = db.agents.find(a => a.id === me.agentId) || { name: 'InsureEasy Support', phone: '1800-000-000' };
+    const myPolicies = () => db.policies.filter(p => p.customerId === me.id);
+    const polById = id => db.policies.find(p => p.id === id) || { plan: 'Removed policy', policyNo: '—' };
+    const mySms = () => db.sms.filter(s => s.customerId === me.id).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+
+    document.getElementById('meName').textContent = me.name;
+    document.getElementById('mePhone').textContent = '+91 ' + me.phone;
+    document.getElementById('meAvatar').textContent = initials(me.name);
+    document.getElementById('alertPhone').textContent = '+91 ' + me.phone;
+    const hr = new Date().getHours();
+    document.getElementById('greet').textContent = `Good ${hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening'}, ${me.name.split(' ')[0]}`;
+
+    const kindIcon = { reminder: ['bell', 'tone-blue', 'Payment reminder'], overdue: ['alert', 'tone-red', 'Overdue notice'], renewal: ['calendar', 'tone-green', 'Renewal'], custom: ['message', 'tone-teal', 'Message from agent'] };
+    function smsItem(s) {
+      const [ic, tone, label] = kindIcon[s.kind] || kindIcon.custom;
+      return `<div class="sms-item ${s.read ? '' : 'unread'}" data-read="${s.id}">
+        <div class="li-ico ${tone}" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0">${icon(ic)}</div>
+        <div class="grow"><div class="meta"><b>${label}${s.read ? '' : ' <span class="badge badge-info" style="margin-left:6px">New</span>'}</b><time style="font-size:12px;color:var(--ink-500)">${fmtDateTime(s.sentAt)}</time></div>
+        <p>${esc(s.message)}</p></div></div>`;
+    }
+
+    function render() {
+      const pols = myPolicies();
+      const active = pols.filter(p => p.status === 'Active');
+      const upcoming = pols.filter(p => p.status !== 'Lapsed').sort((a, b) => a.nextDue.localeCompare(b.nextDue));
+      const overdue = upcoming.filter(p => daysUntil(p.nextDue) < 0);
+      const unread = mySms().filter(s => !s.read).length;
+      const cover = active.reduce((s, p) => s + p.sumAssured, 0);
+
+      ['unreadCount'].forEach(id => { const el = document.getElementById(id); el.textContent = unread; el.style.display = unread ? '' : 'none'; });
+      document.getElementById('pip').style.display = unread ? '' : 'none';
+
+      const ob = document.getElementById('overdueBanner');
+      ob.style.display = overdue.length ? '' : 'none';
+      if (overdue.length) {
+        const p = overdue[0];
+        ob.innerHTML = `${icon('alert')}<div class="grow"><b>Payment overdue: ${esc(p.plan)}</b>${money(p.premium)} was due on ${fmtDate(p.nextDue)}. Pay now to avoid your policy lapsing.</div><button class="btn btn-primary btn-sm" data-pay="${p.id}">Pay ${money(p.premium)}</button>`;
+      }
+
+      const next = upcoming[0];
+      document.getElementById('userStats').innerHTML = [
+        ['Active policies', active.length, 'shieldCheck', 'tone-teal'],
+        ['Total cover', money(cover), 'shield', 'tone-blue'],
+        ['Next payment', next ? money(next.premium) : '—', 'calendar', 'tone-amber', next ? 'Due ' + fmtDate(next.nextDue) : ''],
+        ['Unread alerts', unread, 'bell', 'tone-red'],
+      ].map(([l, v, i, t, s]) => `<div class="stat"><div class="si ${t}">${icon(i)}</div><div><div class="label">${l}</div><div class="value">${v}</div>${s ? `<div class="trend" style="color:var(--ink-500);font-weight:500">${s}</div>` : ''}</div></div>`).join('');
+
+      document.getElementById('upcoming').innerHTML = upcoming.length ? upcoming.map(p => `
+        <li><div class="li-ico ${TYPE_META[p.type].tone}">${icon(TYPE_META[p.type].icon)}</div>
+          <div class="grow"><b>${esc(p.plan)}</b><p>${p.policyNo} · ${fmtDate(p.nextDue)}</p></div>
+          <div style="text-align:right"><b>${money(p.premium)}</b>${dueBadge(p)}</div>
+          <button class="btn btn-primary btn-sm" data-pay="${p.id}">Pay</button></li>`).join('')
+        : `<li class="empty" style="display:block">${icon('check')}No upcoming payments.</li>`;
+
+      const latest = mySms().slice(0, 2);
+      document.getElementById('latestSms').innerHTML = latest.length ? latest.map(smsItem).join('') : `<div class="empty">${icon('message')}No alerts yet.</div>`;
+
+      const owned = new Set(pols.map(p => p.type));
+      const recos = [
+        { t: 'Life', title: 'Term Secure 30', d: '₹1 Cr cover from ₹1,200/month. Protects your family’s future.' },
+        { t: 'Health', title: 'Super Top-up ₹20L', d: 'Adds extra cover on top of your existing health plan.' },
+        { t: 'Home', title: 'Home Contents Add-on', d: 'Covers electronics and valuables in your home.' },
+        { t: 'Auto', title: 'Zero Depreciation Add-on', d: 'Get the full claim amount without depreciation cuts.' },
+      ].sort((a, b) => owned.has(a.t) - owned.has(b.t)).slice(0, 3);
+      document.getElementById('recos').innerHTML = recos.map(r => `<li><div class="li-ico ${TYPE_META[r.t].tone}">${icon(TYPE_META[r.t].icon)}</div><div class="grow"><b>${r.title}</b><p>${r.d}</p></div><button class="btn btn-outline btn-sm" data-interest="${r.title}">I'm interested</button></li>`).join('');
+
+      // policy cards
+      document.getElementById('policyCards').innerHTML = pols.length ? pols.map(p => {
+        const m = TYPE_META[p.type];
+        return `<article class="pcard">
+          <div class="pcard-top ${m.cls}">
+            <div class="type">${icon(m.icon)} ${p.type} Insurance</div>
+            <h4>${esc(p.plan)}</h4><div class="pno">${p.policyNo}</div>
+            ${statusBadge(p.status)}
+          </div>
+          <div class="pcard-body">
+            <div><small>Sum assured</small><b>${money(p.sumAssured)}</b></div>
+            <div><small>Premium</small><b>${money(p.premium)}</b> <small style="display:inline">/${p.frequency}</small></div>
+            <div><small>Next due</small><b>${fmtDate(p.nextDue)}</b></div>
+            <div><small>Due status</small>${dueBadge(p)}</div>
+          </div>
+          <div class="pcard-foot">
+            <button class="btn btn-outline btn-sm" data-details="${p.id}">${icon('eye')} Details</button>
+            ${p.status !== 'Lapsed' ? `<button class="btn btn-primary btn-sm" data-pay="${p.id}">${icon('card')} Pay premium</button>` : `<button class="btn btn-danger btn-sm" data-revive="${p.id}">Request revival</button>`}
+          </div></article>`;
+      }).join('') : `<div class="card empty">${icon('file')}You don't have any policies yet. Your agent will add them for you.</div>`;
+
+      document.getElementById('dueTable').innerHTML = pols.map(p => `<tr>
+        <td><b style="font-size:13px">${esc(p.plan)}</b><br><small style="color:var(--ink-500)">${p.policyNo}</small></td>
+        <td>${money(p.premium)}</td><td>${p.frequency}</td><td>${fmtDate(p.nextDue)} ${dueBadge(p)}</td>
+        <td><div class="row-actions">${p.status !== 'Lapsed' ? `<button class="btn btn-primary btn-sm" data-pay="${p.id}">Pay now</button>` : ''}</div></td></tr>`).join('');
+
+      const pays = db.payments.filter(x => x.customerId === me.id).sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById('payHistory').innerHTML = pays.length ? pays.map(x => `<tr>
+        <td>${fmtDate(x.date)}</td><td><code>RCPT-${x.id}</code></td><td>${polById(x.policyId).policyNo}</td><td>${x.method}</td><td><b>${money(x.amount)}</b></td><td>${statusBadge('Paid')}</td></tr>`).join('')
+        : `<tr><td colspan="6"><div class="empty">${icon('card')}No payments yet.</div></td></tr>`;
+
+      const claims = db.claims.filter(c => c.customerId === me.id).sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById('claimRows').innerHTML = claims.length ? claims.map(c => `<tr>
+        <td><code>${c.id}</code></td><td>${polById(c.policyId).policyNo}</td><td>${esc(c.reason)}</td><td>${money(c.amount)}</td><td>${fmtDate(c.date)}</td><td>${statusBadge(c.status)}</td></tr>`).join('')
+        : `<tr><td colspan="6"><div class="empty">${icon('claim')}No claims filed.</div></td></tr>`;
+
+      const inbox = mySms();
+      document.getElementById('inbox').innerHTML = inbox.length ? inbox.map(smsItem).join('') : `<div class="empty">${icon('message')}No SMS alerts yet.</div>`;
+    }
+
+    function payPremium(id) {
+      const p = db.policies.find(x => x.id === id);
+      openModal({ title: 'Pay premium', confirmText: `Pay ${money(p.premium)}`, body: `
+        <div class="mini-policy" style="margin:0 0 20px"><div class="pi ${TYPE_META[p.type].tone}">${icon(TYPE_META[p.type].icon)}</div><div class="grow"><b>${esc(p.plan)}</b><span style="color:var(--ink-500);font-size:13px">${p.policyNo} · due ${fmtDate(p.nextDue)}</span></div><b style="font-size:20px">${money(p.premium)}</b></div>
+        <div class="field"><label>Payment method</label>
+          <div class="templates" id="payMethods">
+            <label class="chip"><input type="radio" name="method" value="UPI" checked hidden> UPI</label>
+            <label class="chip"><input type="radio" name="method" value="Card" hidden> Debit / Credit card</label>
+            <label class="chip"><input type="radio" name="method" value="Net Banking" hidden> Net banking</label>
+          </div></div>
+        <div class="field"><label>UPI ID / card number</label><input class="input" name="ref" placeholder="name@bank" required /></div>
+        <p style="font-size:12px;color:var(--ink-500);display:flex;gap:6px;align-items:center">${icon('lock')} Secured with 256-bit encryption (demo: no real payment is made).</p>` ,
+        onConfirm: d => {
+          db.payments.push({ id: uid('PY'), policyId: p.id, customerId: me.id, amount: p.premium, date: isoOffset(0), method: d.method });
+          advanceDue(p); if (p.status === 'Pending') p.status = 'Active';
+          commit(); render(); toast(`Payment of ${money(p.premium)} successful. Next due ${fmtDate(p.nextDue)}.`);
+        } });
+      const sync = () => document.querySelectorAll('#payMethods .chip').forEach(c => c.classList.toggle('active', c.querySelector('input').checked));
+      document.querySelectorAll('#payMethods input').forEach(i => i.addEventListener('change', sync)); sync();
+    }
+
+    function details(id) {
+      const p = db.policies.find(x => x.id === id);
+      openModal({ title: p.plan, confirmText: 'Save changes', wide: true, body: `
+        <div style="margin-bottom:16px">${statusBadge(p.status)} <span style="color:var(--ink-500);font-size:13px;margin-left:8px">${p.policyNo}</span></div>
+        <dl class="kv" style="margin-bottom:20px">
+          <dt>Type</dt><dd>${p.type} Insurance</dd>
+          <dt>Sum assured</dt><dd>${money(p.sumAssured)}</dd>
+          <dt>Premium</dt><dd>${money(p.premium)} (${p.frequency})</dd>
+          <dt>Start date</dt><dd>${fmtDate(p.start)}</dd>
+          <dt>Next due</dt><dd>${fmtDate(p.nextDue)} ${dueBadge(p)}</dd>
+          <dt>Your agent</dt><dd>${esc(agent.name)} · ${esc(agent.phone)}</dd>
+        </dl>
+        <h4 style="margin-bottom:10px">Update your details</h4>
+        <div class="form-row">
+          <div class="field"><label>Nominee name</label><input class="input" name="nominee" value="${esc(p.nominee || '')}" placeholder="e.g. Rahul Sharma" /></div>
+          <div class="field"><label>Relationship</label><select class="input" name="nomineeRel">${['', 'Spouse', 'Parent', 'Child', 'Sibling', 'Other'].map(r => `<option ${r === (p.nomineeRel || '') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Mobile for SMS alerts</label><input class="input" name="phone" value="${esc(me.phone)}" pattern="[0-9]{10}" title="10-digit mobile number" required /></div>
+          <div class="field"><label>Auto-debit</label><select class="input" name="autopay"><option ${p.autopay ? '' : 'selected'} value="">Off</option><option ${p.autopay ? 'selected' : ''} value="on">On: pay on the due date</option></select></div>
+        </div>`,
+        onConfirm: d => {
+          p.nominee = d.nominee; p.nomineeRel = d.nomineeRel; p.autopay = !!d.autopay; me.phone = d.phone;
+          commit(); document.getElementById('mePhone').textContent = '+91 ' + me.phone; render(); toast('Policy details updated.');
+        } });
+    }
+
+    function fileClaim() {
+      const pols = myPolicies().filter(p => p.status === 'Active');
+      if (!pols.length) { toast('You need an active policy to file a claim.'); return; }
+      openModal({ title: 'File a claim', confirmText: 'Submit claim', body: `
+        <div class="field"><label>Policy</label><select class="input" name="policyId">${pols.map(p => `<option value="${p.id}">${p.policyNo} · ${esc(p.plan)}</option>`).join('')}</select></div>
+        <div class="form-row">
+          <div class="field"><label>Claim amount (₹)</label><input class="input" type="number" min="1" name="amount" required /></div>
+          <div class="field"><label>Date of incident</label><input class="input" type="date" name="incident" value="${isoOffset(0)}" max="${isoOffset(0)}" required /></div>
+        </div>
+        <div class="field"><label>What happened?</label><textarea class="input" name="reason" placeholder="Briefly describe the incident" required></textarea></div>
+        <div class="field"><label>Supporting documents</label><input class="input" type="file" multiple /></div>`,
+        onConfirm: d => {
+          db.claims.push({ id: uid('CL'), policyId: d.policyId, customerId: me.id, amount: +d.amount, reason: d.reason, date: isoOffset(0), status: 'Under Review' });
+          commit(); render(); toast('Claim submitted. We will update you by SMS.');
+        } });
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-pay],[data-details],[data-revive],[data-read],[data-interest]');
+      if (!t) return;
+      const d = t.dataset;
+      if (d.pay) payPremium(d.pay);
+      else if (d.details) details(d.details);
+      else if (d.revive) toast('Revival request sent to ' + agent.name + '.');
+      else if (d.interest) toast(`${agent.name} will contact you about ${d.interest}.`);
+      else if (d.read) { const s = db.sms.find(x => x.id === d.read); if (s && !s.read) { s.read = true; commit(); render(); } }
+    });
+    document.getElementById('newClaim').addEventListener('click', fileClaim);
+    document.getElementById('markAll').addEventListener('click', () => { mySms().forEach(s => s.read = true); commit(); render(); toast('All alerts marked as read.'); });
+
+    render();
+    initShell();
+  </script>
+</body>
+</html>

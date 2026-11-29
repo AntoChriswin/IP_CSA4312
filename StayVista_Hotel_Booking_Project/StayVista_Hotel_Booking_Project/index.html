@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayVista | Hotel Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">S</span><span>stay<span class="brand-light">vista</span><small>STAYS MADE SIMPLE</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#" data-page="home" class="nav-link active">Home</a>
+      <a href="#" data-page="rooms" class="nav-link">Rooms</a>
+      <a href="#" data-page="guide" class="nav-link">Local Guide</a>
+      <a href="#" data-page="contact" class="nav-link">Contact</a>
+      <button class="btn btn-outline btn-small" id="accountBtn">Sign in</button>
+      <button class="btn btn-primary btn-small hidden" id="logoutBtn">Sign out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="homePage" class="page">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">YOUR NEXT STAY STARTS HERE</span>
+          <h1>Find a stay that<br><em>feels like yours.</em></h1>
+          <p>Thoughtfully designed rooms, clear prices, and a smoother way to plan your next trip.</p>
+          <a class="btn btn-primary" href="#searchPanel">Explore rooms <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-dot"></span> Comfortable stays. Thoughtful details.</div>
+      </div>
+
+      <section class="search-wrap" id="searchPanel">
+        <div class="search-heading"><div><span class="eyebrow">PLAN YOUR STAY</span><h2>Make yourself at home.</h2></div><span class="muted">Find the right room for your dates</span></div>
+        <form id="searchForm" class="search-form">
+          <label>Destination / hotel<input id="destination" placeholder="e.g. StayVista City Hotel" value="StayVista City Hotel"></label>
+          <label>Check-in<input id="checkIn" type="date" required></label>
+          <label>Check-out<input id="checkOut" type="date" required></label>
+          <label>Guests<select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <button class="btn btn-primary search-btn" type="submit">Search rooms <span>→</span></button>
+        </form>
+        <p class="form-hint">Changes and cancellations are available up to 3 days before check-in.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="eyebrow">ROOM COLLECTION</span><h2>Stay your way.</h2></div><a href="#" data-page="rooms" class="text-link">View all rooms ↗</a></div>
+        <div class="room-grid" id="homeRoomGrid"></div>
+      </section>
+
+      <section class="feature-band">
+        <div><span class="eyebrow">A BETTER BOOKING EXPERIENCE</span><h2>Less planning stress.<br><em>More time away.</em></h2></div>
+        <div class="feature-list"><p><span>01</span><strong>Clear room choices</strong><small>Compare capacity, amenities, and prices before booking.</small></p><p><span>02</span><strong>Your bookings, together</strong><small>Review your booking history from your account.</small></p><p><span>03</span><strong>Help when you need it</strong><small>Find contact details, FAQs, and local travel tips.</small></p></div>
+      </section>
+    </section>
+
+    <section id="roomsPage" class="page hidden">
+      <div class="page-banner"><span class="eyebrow">THE ROOM COLLECTION</span><h1>Room for every kind<br><em>of getaway.</em></h1><p>Choose the room that fits your trip and your budget.</p></div>
+      <div class="section"><div class="room-grid" id="allRoomGrid"></div></div>
+    </section>
+
+    <section id="guidePage" class="page hidden">
+      <div class="page-banner"><span class="eyebrow">EXPLORE THE NEIGHBOURHOOD</span><h1>Know before<br><em>you go.</em></h1><p id="guideIntro">Local tips to make your stay easier.</p></div>
+      <div class="content-panel"><h2>Local travel guide</h2><div id="guideContent" class="editable-content"></div><h2>Customer service Q&amp;A</h2><div id="faqContent" class="editable-content"></div><h2>Privacy policy</h2><div id="privacyContent" class="editable-content"></div></div>
+    </section>
+
+    <section id="contactPage" class="page hidden">
+      <div class="page-banner"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Let's make your<br><em>stay seamless.</em></h1><p>Reach out to our guest support team for booking assistance.</p></div>
+      <div class="contact-grid"><div class="contact-card"><span class="contact-icon">✉</span><h3>Email support</h3><p id="contactEmail">hello@stayvista.example</p></div><div class="contact-card"><span class="contact-icon">☎</span><h3>Call us</h3><p id="contactPhone">+91 44 4000 2020</p></div><div class="contact-card"><span class="contact-icon">⌖</span><h3>Visit us</h3><p id="contactAddress">12 Marina View Road, Chennai</p></div></div>
+      <div class="content-panel"><h2>About StayVista</h2><div id="aboutContent" class="editable-content"></div></div>
+    </section>
+
+    <section id="accountPage" class="page hidden">
+      <div class="page-banner compact-banner"><span class="eyebrow">YOUR STAY, YOUR SPACE</span><h1 id="accountHeading">Welcome back.</h1><p>Manage your profile, upcoming trips, and booking history.</p></div>
+      <div id="accountContent" class="account-layout"></div>
+    </section>
+
+    <section id="adminPage" class="page hidden">
+      <div class="page-banner compact-banner"><span class="eyebrow">PROPERTY CONTROL CENTRE</span><h1>Admin <em>dashboard.</em></h1><p>Manage room inventory, reservations, and website information.</p></div>
+      <div id="adminContent" class="admin-layout"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-top"><a class="brand footer-brand" href="#" data-page="home"><span class="brand-mark">S</span><span>stay<span class="brand-light">vista</span><small>STAYS MADE SIMPLE</small></span></a><p>Good stays begin with good planning.</p><div><a href="#" data-page="guide">Local guide</a><a href="#" data-page="contact">Contact</a><a href="#" id="adminLink">Admin</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> StayVista Hotel Demo</span><span>Demo project · Data stored in this browser</span></div></footer>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

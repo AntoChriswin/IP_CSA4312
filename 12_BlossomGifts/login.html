@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — BlossomGifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="auth">
+    <div class="auth-art">
+      <div class="img-ph" id="art"></div>
+      <div>
+        <span class="eyebrow" style="color:#F7C6D6"><i data-i="crown"></i> BlossomGifts Rewards</span>
+        <h2>Gifting is better with an account.</h2>
+        <ul>
+          <li><i data-i="truck"></i> Track every order live, from florist to doorstep</li>
+          <li><i data-i="calendar"></i> Schedule deliveries weeks in advance</li>
+          <li><i data-i="bell"></i> Get confirmations by email & SMS</li>
+          <li><i data-i="percent"></i> Earn points and unlock up to 10% off every order</li>
+        </ul>
+      </div>
+    </div>
+    <div class="auth-form">
+      <div class="auth-box">
+        <h1 id="h">Welcome back</h1>
+        <p class="muted" id="sub">Sign in to track orders and check out faster.</p>
+        <div class="seg" role="tablist">
+          <button data-m="login" class="on">Sign in</button>
+          <button data-m="register">Register</button>
+          <button data-m="admin">Admin</button>
+        </div>
+        <form id="form" novalidate></form>
+        <div class="demo-note" id="demo"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.getElementById('art').innerHTML = imgTag('tulipVase', 'Pink tulips', 1200);
+    const next = qs('next') || '';
+    let mode = location.hash === '#register' ? 'register' : 'login';
+    const form = document.getElementById('form');
+    const F = (id, label, type, ph, extra = '') => `<label class="field" id="f-${id}"><span>${label}</span><input id="${id}" type="${type}" placeholder="${ph}" ${extra}><span class="errmsg"></span></label>`;
+
+    function render() {
+      document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      const copy = { login: ['Welcome back', 'Sign in to track orders and check out faster.'], register: ['Create your account', 'Join free and get 100 welcome points.'], admin: ['Admin sign in', 'Manage products, prices, orders and customers.'] }[mode];
+      document.getElementById('h').textContent = copy[0]; document.getElementById('sub').textContent = copy[1];
+      form.innerHTML = mode === 'register'
+        ? F('name', 'Full name', 'text', 'e.g. Priya Sharma', 'autocomplete="name"') + F('email', 'Email', 'email', 'you@example.com', 'autocomplete="email"')
+          + F('phone', 'Mobile number', 'tel', '10-digit mobile (for SMS updates)', 'maxlength="10" inputmode="tel"') + F('pw', 'Password', 'password', 'At least 6 characters', 'autocomplete="new-password"')
+          + `<label class="check" style="margin-bottom:16px"><input type="checkbox" id="optin" checked> Send me order updates by email & SMS</label>
+             <button class="btn btn-primary btn-lg btn-block">Create account</button>`
+        : F('email', mode === 'admin' ? 'Admin username' : 'Email', mode === 'admin' ? 'text' : 'email', mode === 'admin' ? 'admin' : 'you@example.com', 'autocomplete="username"')
+          + F('pw', 'Password', 'password', '••••••••', 'autocomplete="current-password"')
+          + `<button class="btn ${mode === 'admin' ? 'btn-dark' : 'btn-primary'} btn-lg btn-block">${mode === 'admin' ? 'Sign in to admin panel' : 'Sign in'}</button>`;
+      document.getElementById('demo').innerHTML = mode === 'admin'
+        ? `<b>Demo admin:</b> <code>admin</code> / <code>admin123</code> · <button type="button" onclick="fill('admin','admin123')">Fill in</button>`
+        : `<b>Demo customer:</b> <code>priya@mail.com</code> / <code>user123</code> · <button type="button" onclick="mode='login';render();fill('priya@mail.com','user123')">Fill in</button><br>
+           <span style="opacity:.8">Data is stored in your browser.</span> <button type="button" onclick="resetDemo()">Reset demo data</button>`;
+      form.querySelector('input')?.focus();
+    }
+    function fill(e, p) { document.getElementById('email').value = e; document.getElementById('pw').value = p; }
+    function resetDemo() { confirmBox('Reset demo data?', 'This restores the sample products, orders and customers and clears your basket.', 'Reset', () => { resetDB(); location.reload(); }); }
+    function err(id, msg) { const f = document.getElementById('f-' + id); f.classList.add('err'); f.querySelector('.errmsg').textContent = msg; }
+    form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('err'));
+
+    form.onsubmit = e => {
+      e.preventDefault();
+      const v = id => (document.getElementById(id)?.value || '').trim();
+      const go = () => location.href = next || (mode === 'admin' ? 'admin.html' : 'account.html');
+      if (mode === 'admin') {
+        if (v('email') === 'admin' && v('pw') === 'admin123') { setSession({ role: 'admin', id: 'admin' }); go(); }
+        else err('pw', 'Incorrect admin username or password');
+        return;
+      }
+      if (mode === 'login') {
+        const u = DB.users.find(x => x.email.toLowerCase() === v('email').toLowerCase());
+        if (!u) return err('email', 'No account found with that email');
+        if (u.password !== v('pw')) return err('pw', 'Incorrect password');
+        setSession({ role: 'customer', id: u.id }); go(); return;
+      }
+      let ok = true;
+      if (v('name').length < 2) { err('name', 'Please enter your name'); ok = false; }
+      if (!/^\S+@\S+\.\S+$/.test(v('email'))) { err('email', 'Enter a valid email'); ok = false; }
+      else if (DB.users.some(x => x.email.toLowerCase() === v('email').toLowerCase())) { err('email', 'An account already exists — try signing in'); ok = false; }
+      if (!/^[6-9]\d{9}$/.test(v('phone'))) { err('phone', 'Enter a valid 10-digit mobile number'); ok = false; }
+      if (v('pw').length < 6) { err('pw', 'Use at least 6 characters'); ok = false; }
+      if (!ok) return;
+      const optin = document.getElementById('optin').checked;
+      const u = { id: uid('U'), name: v('name'), email: v('email'), phone: v('phone'), password: v('pw'), joined: isoOffset(0), points: 100, addresses: [], prefs: { email: optin, sms: optin } };
+      DB.users.push(u);
+      notify(u.id, 'email', { subject: 'Welcome to BlossomGifts 🌸', body: `Hi ${u.name.split(' ')[0]}, welcome aboard! We've added 100 points to your account. Use code FIRSTGIFT for ₹150 off your first order over ₹999.` });
+      commit(); setSession({ role: 'customer', id: u.id }); go();
+    };
+    document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { mode = b.dataset.m; render(); });
+    render();
+  </script>
+</body>
+</html>

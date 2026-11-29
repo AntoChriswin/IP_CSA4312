@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital portal — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital portal</small></span></a>
+    <nav>
+      <span class="label">Your hospital</span>
+      <a href="#details" class="active" data-side="details">Hospital details</a>
+      <a href="#location" data-side="location">Location &amp; map</a>
+      <a href="#hours" data-side="hours">OPD hours</a>
+      <span class="label">Operations</span>
+      <a href="admin.html">Appointments</a>
+      <a href="admin.html">Doctors</a>
+      <span class="label">New partner</span>
+      <a href="#register" data-side="register">Register a hospital</a>
+    </nav>
+    <div class="me"><span class="avatar sm">SC</span><div>St. Clare Multispeciality<br><a href="login.html">Log out</a></div></div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DETAILS -->
+    <section data-view="details">
+      <div class="topbar">
+        <div><div class="date">Listing ID <span>HSP-CHN-0117</span> · <span style="color:var(--green)">● Live</span></div><h1>Hospital details</h1></div>
+        <div class="row"><a href="hospital.html" class="btn ghost">Preview public page ↗</a></div>
+      </div>
+
+      <div class="notice" style="margin-bottom:20px">Your listing is <b>82% complete</b>. Add at least 3 photos and insurance partners to appear higher in search.</div>
+
+      <form class="dash-grid" data-demo="Hospital details updated">
+        <div>
+          <div class="fieldset">
+            <div class="fs-head"><span class="num">01</span><h3>Basic information</h3></div>
+            <div class="grid-2">
+              <label class="field"><span>Hospital name</span><input class="input" value="St. Clare Multispeciality Hospital"></label>
+              <label class="field"><span>Type</span><select class="select"><option>Multispeciality</option><option>Single specialty clinic</option><option>Nursing home</option><option>Diagnostic centre</option></select></label>
+              <label class="field"><span>Registration no.</span><input class="input mono" value="TN/CHN/HOSP/2009/1187"></label>
+              <label class="field"><span>Year established</span><input class="input" value="2009"></label>
+              <label class="field"><span>Reception phone</span><input class="input" value="044 2626 4400"></label>
+              <label class="field"><span>Emergency phone</span><input class="input" value="044 2626 4108"></label>
+            </div>
+            <label class="field" style="margin-top:16px"><span>About the hospital <small>(shown to patients, 600 chars)</small></span>
+              <textarea class="textarea">A 120-bed hospital in Shanthi Colony with a strong women’s and children’s wing. Known for the Saturday women’s heart clinic and a NICU with 14 cots.</textarea></label>
+          </div>
+
+          <div class="fieldset">
+            <div class="fs-head"><span class="num">02</span><h3>Departments &amp; facilities</h3></div>
+            <div class="field" style="margin-bottom:16px"><span>Departments</span>
+              <div class="chips">
+                <label><input type="checkbox" checked><span>Gynaecology</span></label><label><input type="checkbox" checked><span>Paediatrics</span></label>
+                <label><input type="checkbox" checked><span>Cardiology</span></label><label><input type="checkbox" checked><span>Dermatology</span></label>
+                <label><input type="checkbox"><span>Orthopaedics</span></label><label><input type="checkbox" checked><span>General medicine</span></label>
+                <label><input type="checkbox"><span>Neurology</span></label><label><input type="checkbox"><span>Dental</span></label>
+              </div>
+            </div>
+            <div class="field"><span>Facilities</span>
+              <div class="chips">
+                <label><input type="checkbox" checked><span>24h emergency</span></label><label><input type="checkbox" checked><span>Pharmacy</span></label>
+                <label><input type="checkbox" checked><span>NICU</span></label><label><input type="checkbox"><span>ICU</span></label>
+                <label><input type="checkbox" checked><span>Lab</span></label><label><input type="checkbox"><span>MRI / CT</span></label>
+                <label><input type="checkbox" checked><span>Wheelchair access</span></label><label><input type="checkbox"><span>Parking</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack" style="gap:20px">
+          <div class="card">
+            <div class="card-head"><h3>Photos</h3><span class="small muted">2 of 3 minimum</span></div>
+            <div class="card-pad">
+              <div class="grid-3" style="gap:8px">
+                <div style="height:80px;position:relative;border-radius:2px;overflow:hidden"><div class="ph ph-b" style="position:absolute;inset:0"></div></div>
+                <div style="height:80px;position:relative;border-radius:2px;overflow:hidden"><div class="ph ph-d" style="position:absolute;inset:0"></div></div>
+                <label style="height:80px;border:1px dashed var(--line-2);border-radius:2px;display:grid;place-items:center;cursor:pointer" class="small muted">+ Upload<input type="file" hidden></label>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Insurance partners</h3></div>
+            <div class="card-pad stack">
+              <label class="check"><input type="checkbox" checked> Star Health</label>
+              <label class="check"><input type="checkbox" checked> Niva Bupa</label>
+              <label class="check"><input type="checkbox"> HDFC Ergo</label>
+              <label class="check"><input type="checkbox"> CGHS</label>
+            </div>
+          </div>
+          <button class="btn lg block" type="submit">Save details</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- LOCATION -->
+    <section data-view="location" hidden>
+      <div class="topbar">
+        <div><div class="date">Used for “near me” search and directions</div><h1>Location &amp; map</h1></div>
+      </div>
+      <form class="dash-grid" data-demo="Location updated">
+        <div class="card">
+          <div class="map-embed" style="border:0;border-bottom:1px solid var(--line);border-radius:0">
+            <iframe title="Hospital location" style="height:380px" loading="lazy" src="https://maps.google.com/maps?q=Shanthi%20Colony%20Anna%20Nagar%20Chennai&z=16&output=embed"></iframe>
+          </div>
+          <div class="card-pad spread small">
+            <span class="muted">Pin not exactly on your gate? Adjust coordinates on the right.</span>
+            <span class="mono">13.0850° N, 80.2101° E</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Address</h3></div>
+          <div class="card-pad stack">
+            <label class="field"><span>Street address</span><input class="input" value="AC-12, 4th Avenue, Shanthi Colony"></label>
+            <div class="grid-2">
+              <label class="field"><span>Area</span><select class="select"><option>Anna Nagar</option><option>T. Nagar</option><option>Adyar</option></select></label>
+              <label class="field"><span>PIN code</span><input class="input mono" value="600040"></label>
+              <label class="field"><span>City</span><input class="input" value="Chennai"></label>
+              <label class="field"><span>State</span><input class="input" value="Tamil Nadu"></label>
+              <label class="field"><span>Latitude</span><input class="input mono" value="13.0850"></label>
+              <label class="field"><span>Longitude</span><input class="input mono" value="80.2101"></label>
+            </div>
+            <label class="field"><span>Landmark / directions for patients</span><input class="input" value="Behind Shanthi Colony bus stop, next to Indian Bank"></label>
+            <button class="btn ghost" type="button" data-toast="Using this device’s location…">Use my current location</button>
+            <button class="btn" type="submit">Update location</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- HOURS -->
+    <section data-view="hours" hidden>
+      <div class="topbar"><div><div class="date">Patients can only book inside these hours</div><h1>OPD hours</h1></div></div>
+      <form class="card" style="max-width:640px" data-demo="Hours saved">
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Day</th><th>Open</th><th>From</th><th>To</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td><input type="checkbox" checked></td><td><input class="input" type="time" value="08:00"></td><td><input class="input" type="time" value="21:00"></td></tr>
+              <tr><td>Tuesday</td><td><input type="checkbox" checked></td><td><input class="input" type="time" value="08:00"></td><td><input class="input" type="time" value="21:00"></td></tr>
+              <tr><td>Wednesday</td><td><input type="checkbox" checked></td><td><input class="input" type="time" value="08:00"></td><td><input class="input" type="time" value="21:00"></td></tr>
+              <tr><td>Thursday</td><td><input type="checkbox" checked></td><td><input class="input" type="time" value="08:00"></td><td><input class="input" type="time" value="21:00"></td></tr>
+              <tr><td>Friday</td><td><input type="checkbox" checked></td><td><input class="input" type="time" value="08:00"></td><td><input class="input" type="time" value="21:00"></td></tr>
+              <tr><td>Saturday</td><td><input type="checkbox" checked></td><td><input class="input" type="time" value="08:00"></td><td><input class="input" type="time" value="14:00"></td></tr>
+              <tr><td>Sunday</td><td><input type="checkbox"></td><td class="muted small" colspan="2">Closed (emergency only)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-pad row" style="justify-content:flex-end;border-top:1px solid var(--line)"><button class="btn" type="submit">Save hours</button></div>
+      </form>
+    </section>
+
+    <!-- REGISTER -->
+    <section data-view="register" hidden>
+      <div class="topbar">
+        <div><div class="date">Takes about 10 minutes · verified within 2 working days</div><h1>Register your hospital</h1></div>
+      </div>
+      <form style="max-width:820px" data-demo="Application submitted — we’ll email you within 2 working days.">
+        <div class="fieldset">
+          <div class="fs-head"><span class="num">01</span><h3>Hospital</h3></div>
+          <div class="grid-2">
+            <label class="field"><span>Hospital name</span><input class="input" required></label>
+            <label class="field"><span>Type</span><select class="select"><option>Multispeciality</option><option>Single specialty clinic</option><option>Nursing home</option></select></label>
+            <label class="field"><span>Govt. registration no.</span><input class="input mono" required></label>
+            <label class="field"><span>Number of beds</span><input class="input" type="number"></label>
+          </div>
+        </div>
+        <div class="fieldset">
+          <div class="fs-head"><span class="num">02</span><h3>Address</h3></div>
+          <label class="field" style="margin-bottom:16px"><span>Street address</span><input class="input" required></label>
+          <div class="grid-3">
+            <label class="field"><span>Area</span><input class="input"></label>
+            <label class="field"><span>City</span><input class="input" value="Chennai"></label>
+            <label class="field"><span>PIN code</span><input class="input mono"></label>
+          </div>
+        </div>
+        <div class="fieldset">
+          <div class="fs-head"><span class="num">03</span><h3>Admin login</h3><span class="small muted" style="margin-left:auto">The person who will manage this listing</span></div>
+          <div class="grid-2">
+            <label class="field"><span>Contact person</span><input class="input" required></label>
+            <label class="field"><span>Designation</span><input class="input" placeholder="e.g. Hospital administrator"></label>
+            <label class="field"><span>Official email</span><input class="input" type="email" required></label>
+            <label class="field"><span>Mobile</span><input class="input" required></label>
+            <label class="field"><span>Password</span><input class="input" type="password" required></label>
+            <label class="field"><span>Confirm password</span><input class="input" type="password" required></label>
+          </div>
+        </div>
+        <div class="fieldset">
+          <div class="fs-head"><span class="num">04</span><h3>Documents</h3></div>
+          <div class="grid-2">
+            <label class="field"><span>Registration certificate</span><input class="input" type="file"></label>
+            <label class="field"><span>NABH / accreditation <small>(optional)</small></span><input class="input" type="file"></label>
+          </div>
+          <label class="check small" style="margin-top:16px"><input type="checkbox" required> I confirm I’m authorised to list this hospital and agree to the partner terms.</label>
+        </div>
+        <div class="row" style="justify-content:flex-end"><button class="btn lg" type="submit">Submit for verification</button></div>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  (function () {
+    const links = document.querySelectorAll("[data-side]");
+    const views = document.querySelectorAll("[data-view]");
+    function show(v) {
+      if (![...views].some((s) => s.dataset.view === v)) v = "details";
+      views.forEach((s) => (s.hidden = s.dataset.view !== v));
+      links.forEach((a) => a.classList.toggle("active", a.dataset.side === v));
+    }
+    links.forEach((a) => a.addEventListener("click", () => setTimeout(() => show(a.dataset.side))));
+    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+  })();
+</script>
+</body>
+</html>

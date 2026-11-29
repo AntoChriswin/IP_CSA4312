@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedCare — Book a doctor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Emergency? Call <b>108</b> or our 24h desk <b>044 2615 0000</b></span>
+    <span class="hide-sm"><a href="login.html#hospital">For hospitals →</a></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="hospitals.html">Find hospitals</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="patient.html">My appointments</a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" class="btn ghost sm">Log in</a>
+      <a href="login.html#signup" class="btn sm">Sign up</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="label">Chennai · 42 hospitals · 310 doctors</span></div>
+        <h1>See the right doctor,<br>at a time that <em>suits you.</em></h1>
+        <p class="hero-lede">Search by specialty or neighbourhood, compare what other patients said, and pick a slot. No phone queues, no paper forms at the counter.</p>
+      </div>
+      <div class="hero-note">
+        <p>“Booked Dr. Iyer at 8:40 on my way to work. Filled the check-in form in the auto. Was in and out by 9:15.”</p>
+        <div class="small muted">— Karthik S., patient since 2024</div>
+      </div>
+    </div>
+
+    <form class="search-box" action="hospitals.html">
+      <div class="sb-cell">
+        <label for="q">Specialty or doctor</label>
+        <input id="q" name="q" placeholder="e.g. Cardiologist, Dr. Meera Iyer">
+      </div>
+      <div class="sb-cell">
+        <label for="loc">Location</label>
+        <select id="loc" name="loc">
+          <option>Anna Nagar</option><option>T. Nagar</option><option>Adyar</option>
+          <option>Velachery</option><option>Tambaram</option><option>Anywhere in Chennai</option>
+        </select>
+      </div>
+      <div class="sb-cell">
+        <label for="dt">Date</label>
+        <input id="dt" name="dt" type="date" value="2026-11-12">
+      </div>
+      <button class="btn ink" type="submit">Search</button>
+    </form>
+
+    <div class="quick-specs">
+      <span class="small muted">Often searched:</span>
+      <a href="hospitals.html">General physician</a>
+      <a href="hospitals.html">Paediatrics</a>
+      <a href="hospitals.html">Dermatology</a>
+      <a href="hospitals.html">Orthopaedics</a>
+      <a href="hospitals.html">Gynaecology</a>
+      <a href="hospitals.html">Dental</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="numbers">
+    <div><b>12 min</b><span>average wait after check-in</span></div>
+    <div><b>18,400</b><span>appointments booked in October</span></div>
+    <div><b>4.6</b><span>average doctor rating, 9.2k reviews</span></div>
+    <div><b>SMS + email</b><span>reminders 24h and 2h before</span></div>
+  </div>
+</div>
+
+<!-- SPECIALTIES -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">01</span><span class="ln"></span><span class="label">Browse by specialty</span></div>
+        <h2>What do you need help with?</h2>
+      </div>
+      <p>Not sure who to see? Start with a general physician — they can refer you inside the network without a new registration.</p>
+    </div>
+    <div class="spec-grid">
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l2-3 2 5 2-2h5"/></svg>
+        <div><h4>Cardiology</h4><span class="small">38 doctors · from ₹600</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><path d="M7 4a2 2 0 1 0-2 3l9 9a2 2 0 1 0 3 2 2 2 0 1 0 2-3L10 6a2 2 0 1 0-3-2z"/></svg>
+        <div><h4>Orthopaedics</h4><span class="small">26 doctors · from ₹500</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-3 4-2h4l4 2-2 3v6M10 21v-4h4v4"/></svg>
+        <div><h4>Paediatrics</h4><span class="small">31 doctors · from ₹450</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><path d="M9 4a4 4 0 0 0-4 4 3 3 0 0 0 0 6 4 4 0 0 0 4 4h1V4zM15 4a4 4 0 0 1 4 4 3 3 0 0 1 0 6 4 4 0 0 1-4 4h-1V4z"/></svg>
+        <div><h4>Neurology</h4><span class="small">14 doctors · from ₹800</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <div><h4>Ophthalmology</h4><span class="small">19 doctors · from ₹400</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><path d="M6 4c-2 0-3 2-3 4 0 3 2 4 2 8 0 2 1 4 2 4s2-3 3-6h4c1 3 2 6 3 6s2-2 2-4c0-4 2-5 2-8 0-2-1-4-3-4-2 0-3 1-6 1S8 4 6 4z"/></svg>
+        <div><h4>Dental</h4><span class="small">22 doctors · from ₹300</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M8 7h.01M15 9h.01M12 10h.01"/></svg>
+        <div><h4>Dermatology</h4><span class="small">17 doctors · from ₹550</span></div>
+      </a>
+      <a class="spec" href="hospitals.html">
+        <svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
+        <div><h4>General medicine</h4><span class="small">64 doctors · from ₹250</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPITALS -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">02</span><span class="ln"></span><span class="label">Near Anna Nagar</span></div>
+        <h2>Hospitals with slots today</h2>
+      </div>
+      <a href="hospitals.html" class="link">See all 42 hospitals →</a>
+    </div>
+    <div class="hosp-grid">
+      <a class="hosp-card" href="hospital.html">
+        <div class="hosp-img"><div class="ph ph-a"></div><div class="ph-win"></div></div>
+        <div class="body">
+          <div class="spread"><span class="tag green"><span class="dot"></span>14 slots today</span><span class="stars">★★★★★ <span class="small muted">4.7</span></span></div>
+          <h3>MedCare Main Hospital</h3>
+          <p class="small muted">2nd Avenue, Anna Nagar · 0.8 km</p>
+          <p class="small">Cardiology, Orthopaedics, Neurology, General medicine +9</p>
+        </div>
+        <div class="foot"><span class="muted">Open 24 hours</span><span>Book →</span></div>
+      </a>
+      <a class="hosp-card" href="hospital.html">
+        <div class="hosp-img"><div class="ph ph-b"></div><div class="ph-win"></div></div>
+        <div class="body">
+          <div class="spread"><span class="tag green"><span class="dot"></span>6 slots today</span><span class="stars">★★★★<span class="off">★</span> <span class="small muted">4.4</span></span></div>
+          <h3>St. Clare Multispeciality</h3>
+          <p class="small muted">Shanthi Colony, Anna Nagar · 1.6 km</p>
+          <p class="small">Gynaecology, Paediatrics, Dermatology +4</p>
+        </div>
+        <div class="foot"><span class="muted">8:00 – 21:00</span><span>Book →</span></div>
+      </a>
+      <a class="hosp-card" href="hospital.html">
+        <div class="hosp-img"><div class="ph ph-c"></div><div class="ph-win"></div></div>
+        <div class="body">
+          <div class="spread"><span class="tag mustard"><span class="dot"></span>2 slots left</span><span class="stars">★★★★★ <span class="small muted">4.8</span></span></div>
+          <h3>Lakshmi Ortho &amp; Spine Centre</h3>
+          <p class="small muted">Kilpauk Garden Rd · 2.9 km</p>
+          <p class="small">Orthopaedics, Physiotherapy, Sports injury</p>
+        </div>
+        <div class="foot"><span class="muted">9:00 – 19:00</span><span>Book →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">03</span><span class="ln"></span><span class="label">How it works</span></div>
+        <h2>Four steps, about three minutes.</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>Search</h4><p>Filter by specialty, area, fee, language spoken and the earliest available slot.</p></div>
+      <div class="step"><h4>Pick a slot</h4><p>Real-time calendar from the hospital. Taken slots are crossed out, so no double-booking.</p></div>
+      <div class="step"><h4>Check in online</h4><p>Fill symptoms, allergies and insurance before you arrive. Skip the reception form.</p></div>
+      <div class="step"><h4>Get reminded</h4><p>SMS and email 24 hours and 2 hours before. Reschedule from the same message.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">04</span><span class="ln"></span><span class="label">From patients</span></div>
+        <h2>Reviews are from verified visits only.</h2>
+      </div>
+      <p>You can only review a doctor after a completed appointment, so ratings reflect actual consultations.</p>
+    </div>
+    <div class="quote-grid">
+      <div class="quote big dark">
+        <blockquote>My father’s follow-ups used to take half a day. Now we book the 7:30 slot with Dr. Raghavan, the check-in details carry over, and the nurse already has his BP history.</blockquote>
+        <div class="row"><span class="avatar sm c2">PV</span><div class="small">Priya V. <span class="muted">· Cardiology · MedCare Main</span></div></div>
+      </div>
+      <div class="quote">
+        <blockquote>Cancelled and rebooked from the reminder SMS. Took 20 seconds.</blockquote>
+        <div class="row"><span class="avatar sm c3">AR</span><div class="small">Arjun R. <span class="muted">· Dental</span></div></div>
+      </div>
+      <div class="quote">
+        <blockquote>I chose Dr. Fathima because of the reviews about how patient she is with kids. They were right.</blockquote>
+        <div class="row"><span class="avatar sm c4">SN</span><div class="small">Sneha N. <span class="muted">· Paediatrics</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Run a hospital or clinic? List your doctors and open slots on MedCare.</h2>
+    <div class="row">
+      <a href="hospital-portal.html#register" class="btn">Register hospital</a>
+      <a href="login.html#hospital" class="btn ghost">Hospital login</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare</span></a>
+        <p class="small muted" style="margin-top:12px;max-width:300px">Online appointments for MedCare Hospital and partner hospitals. Patient data is encrypted and handled under the DPDP Act, 2023.</p>
+      </div>
+      <div><h5>Patients</h5><ul><li><a href="hospitals.html">Find a hospital</a></li><li><a href="doctor.html">Find a doctor</a></li><li><a href="patient.html">My appointments</a></li><li><a href="checkin.html">Online check-in</a></li></ul></div>
+      <div><h5>Hospitals</h5><ul><li><a href="hospital-portal.html#register">Register</a></li><li><a href="login.html#hospital">Hospital login</a></li><li><a href="admin.html">Admin console</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#">Contact us</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of use</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 MedCare Hospital, Chennai</span><span class="mono">v1.0 · UI prototype</span></div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

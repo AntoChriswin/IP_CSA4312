@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyago — Bus Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">V</span><span>voyago<span class="brand-dot">.</span><small>TRAVEL MADE SIMPLE</small></span></a>
+    <nav id="mainNav">
+      <a href="#" data-page="home" class="active">Find a bus</a>
+      <a href="#" data-page="mybookings" class="user-only hidden">My bookings</a>
+      <a href="#" data-page="comments">Reviews</a>
+      <a href="#" data-page="admin" class="admin-only hidden">Admin panel</a>
+    </nav>
+    <div class="nav-actions" id="authActions"></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section id="page-home" class="page">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT JOURNEY STARTS HERE</div>
+          <h1>Go places.<br><em>Feel the journey.</em></h1>
+          <p>Find your ride, pick your seat, and get there with comfort.</p>
+          <div class="hero-points"><span>✓ Trusted operators</span><span>✓ Easy cancellations</span><span>✓ Instant confirmation</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="road road-back"></div><div class="road road-front"></div>
+          <div class="bus-illustration"><div class="bus-window"></div><div class="bus-window second"></div><div class="bus-front"></div><div class="bus-wheel one"></div><div class="bus-wheel two"></div></div>
+          <span class="art-label label-one">YOUR SEAT IS WAITING</span><span class="art-label label-two">✦ &nbsp; TRAVEL LIGHT</span>
+        </div>
+      </section>
+
+      <section class="search-wrap">
+        <div class="search-heading"><div><span class="section-kicker">PLAN YOUR TRIP</span><h2>Where to next?</h2></div><span class="search-note">Simple booking. Better journeys.</span></div>
+        <form id="searchForm" class="search-form">
+          <label><span>FROM</span><div class="field-icon">↗</div><input id="fromCity" list="cities" placeholder="Departure city" required></label>
+          <label><span>TO</span><div class="field-icon">⌖</div><input id="toCity" list="cities" placeholder="Destination city" required></label>
+          <label><span>JOURNEY DATE</span><div class="field-icon">▦</div><input id="travelDate" type="date" required></label>
+          <label><span>TRAVELLERS</span><div class="field-icon">♙</div><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <button class="btn btn-primary search-btn" type="submit">Search buses <span>→</span></button>
+        </form>
+        <datalist id="cities"><option>Chennai</option><option>Bengaluru</option><option>Coimbatore</option><option>Madurai</option><option>Hyderabad</option><option>Kochi</option><option>Trichy</option><option>Salem</option><option>Pondicherry</option><option>Vellore</option></datalist>
+      </section>
+
+      <section class="results-section" id="resultsSection">
+        <div class="section-head"><div><span class="section-kicker">HANDPICKED FOR YOU</span><h2 id="resultsTitle">Popular bus routes</h2></div><span id="resultsCount" class="muted"></span></div>
+        <div id="busResults" class="bus-grid"></div>
+      </section>
+      <section class="benefits">
+        <div><span class="benefit-icon">✦</span><h3>Comfort, your way</h3><p>Choose from sleeper, seater and premium coaches.</p></div>
+        <div><span class="benefit-icon">◎</span><h3>Your trip, in control</h3><p>Review your bookings and cancel eligible tickets.</p></div>
+        <div><span class="benefit-icon">↗</span><h3>Ready in moments</h3><p>Book in a few steps and keep your ticket close.</p></div>
+      </section>
+    </section>
+
+    <section id="page-mybookings" class="page hidden">
+      <div class="page-banner"><span class="section-kicker">YOUR TRAVEL SPACE</span><h1>My bookings</h1><p>Every journey, all in one place.</p></div>
+      <div class="content-area"><div id="myBookingsList"></div></div>
+    </section>
+
+    <section id="page-comments" class="page hidden">
+      <div class="page-banner"><span class="section-kicker">TRAVELLER STORIES</span><h1>Reviews & comments</h1><p>Share your experience and help fellow travellers choose well.</p></div>
+      <div class="content-area two-col">
+        <div class="panel"><h2>Leave a review</h2><form id="commentForm" class="stack-form"><label>Bus operator<select id="commentBus"></select></label><label>Your rating<select id="commentRating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Good</option><option value="3">★★★ — Average</option><option value="2">★★ — Poor</option><option value="1">★ — Bad</option></select></label><label>Your comment<textarea id="commentText" rows="4" placeholder="How was your journey?" required></textarea></label><button class="btn btn-primary">Post review</button></form></div>
+        <div><h2 class="list-title">Community feedback</h2><div id="commentsList"></div></div>
+      </div>
+    </section>
+
+    <section id="page-admin" class="page hidden">
+      <div class="page-banner admin-banner"><span class="section-kicker">CONTROL CENTRE</span><h1>Admin dashboard</h1><p>Manage services, bookings and traveller feedback.</p></div>
+      <div class="content-area">
+        <div class="admin-tabs" id="adminTabs"><button class="active" data-tab="overview">Overview</button><button data-tab="buses">Bus management</button><button data-tab="bookings">Bookings</button><button data-tab="users">Users</button><button data-tab="reports">Reports</button><button data-tab="news">News</button><button data-tab="comments">Comments</button></div>
+        <div id="adminContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand"><span class="brand-mark">V</span><strong>voyago.</strong></div><span>Made for the miles ahead.</span><span>© <span id="year"></span> Voyago Travel</span></footer>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

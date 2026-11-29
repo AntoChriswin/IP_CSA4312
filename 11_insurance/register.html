@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Registration — InsureEasy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+      <div>
+        <h2>Grow your insurance business with InsureEasy.</h2>
+        <p>Manage customers and policies digitally, send SMS due-date reminders in one click, and see your commission calculated automatically.</p>
+        <ul style="list-style:none;display:grid;gap:12px;margin-top:28px;color:#e2e8f0">
+          <li style="display:flex;gap:10px"><i data-i="check"></i> No more manual registers</li>
+          <li style="display:flex;gap:10px"><i data-i="check"></i> Automated renewal &amp; due-date alerts</li>
+          <li style="display:flex;gap:10px"><i data-i="check"></i> Live commission tracking</li>
+        </ul>
+      </div>
+      <div class="quote"><b>How approval works:</b> after you register, the admin verifies your IRDA licence. You can log in once your account is approved.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box" id="box">
+        <h1>Agent registration</h1>
+        <p class="sub">Create your agent account. An admin will review it.</p>
+        <form id="regForm">
+          <div class="form-row">
+            <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" required /></div>
+            <div class="field"><label for="phone">Mobile number</label><input class="input" id="phone" name="phone" pattern="[0-9]{10}" title="10-digit mobile number" required /></div>
+          </div>
+          <div class="field"><label for="email">Email address</label><input class="input" id="email" name="email" type="email" required /></div>
+          <div class="form-row">
+            <div class="field"><label for="license">IRDA licence no.</label><input class="input" id="license" name="license" placeholder="IRDA-AG-XXXXX" required /></div>
+            <div class="field"><label for="city">City</label><input class="input" id="city" name="city" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="pw">Password</label><input class="input" id="pw" name="password" type="password" minlength="6" required /></div>
+            <div class="field"><label for="pw2">Confirm password</label><input class="input" id="pw2" type="password" minlength="6" required /></div>
+          </div>
+          <p class="form-error" id="err" role="alert"></p>
+          <label class="check" style="margin-bottom:18px"><input type="checkbox" required /> I agree to the Terms &amp; Agent Code of Conduct</label>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Submit for approval</button>
+        </form>
+        <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--ink-500)">Already registered? <a href="login.html?role=agent">Log in</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, err = document.getElementById('err');
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      const d = Object.fromEntries(new FormData(f).entries());
+      if (d.password !== document.getElementById('pw2').value) { err.textContent = 'Passwords do not match.'; err.classList.add('show'); return; }
+      db = Store.load();
+      if (db.agents.some(a => a.email.toLowerCase() === d.email.toLowerCase())) { err.textContent = 'An agent with this email already exists.'; err.classList.add('show'); return; }
+      db.agents.push({ id: uid('AG'), ...d, status: 'pending', joined: isoOffset(0) });
+      commit();
+      document.getElementById('box').innerHTML = `
+        <div style="text-align:center">
+          <div class="role-ico tone-green" style="width:72px;height:72px;margin:0 auto 20px;border-radius:50%">${icon('check')}</div>
+          <h1>Registration submitted</h1>
+          <p class="sub" style="margin-top:8px">Thanks, ${esc(d.name)}. Your account is <b>pending admin approval</b>. You can log in once the admin approves it.</p>
+          <a href="login.html?role=agent" class="btn btn-primary btn-lg btn-block">Go to login</a>
+          <a href="index.html" class="btn btn-ghost btn-block" style="margin-top:8px">Back to home</a>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

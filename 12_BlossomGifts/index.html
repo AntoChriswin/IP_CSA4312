@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlossomGifts — Flowers & Gifts for Every Occasion</title>
+  <meta name="description" content="Order fresh flowers, cakes, hampers and personalised gifts with same-day, fixed-time and midnight delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="img-ph" id="hero-img"></div>
+            <div class="hero-copy">
+              <span class="eyebrow" style="color:#F7C6D6"><i data-i="sparkle"></i> Hand-arranged · Delivered today</span>
+              <h1>Send a little <em>bloom</em> to someone you love.</h1>
+              <p>Fresh flowers, cakes, hampers and personalised gifts — pick a date, choose a time slot, and we'll handle the rest.</p>
+              <div class="hero-cta">
+                <a href="shop.html?cat=flowers" class="btn btn-primary btn-lg">Shop flowers <i data-i="arrowRight"></i></a>
+                <a href="#occasions" class="btn btn-light btn-lg">Shop by occasion</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-side">
+            <a href="shop.html?occ=anniversary" class="hero-tile">
+              <div class="img-ph" id="tile-1"></div>
+              <div><span class="tag">Midnight delivery</span><h3>Anniversary surprises</h3><p>Roses at the stroke of twelve.</p><span class="btn btn-light btn-sm">Explore <i data-i="arrowRight"></i></span></div>
+            </a>
+            <a href="shop.html?cat=personalised" class="hero-tile">
+              <div class="img-ph" id="tile-2"></div>
+              <div><span class="tag" style="background:var(--sage)">Made just for them</span><h3>Personalised gifts</h3><p>Names, notes & engraving.</p><span class="btn btn-light btn-sm">Explore <i data-i="arrowRight"></i></span></div>
+            </a>
+          </div>
+        </div>
+        <div class="trust">
+          <div><i data-i="truck"></i><div><b>Same-day delivery</b><span>Order by 6 PM in 120+ cities</span></div></div>
+          <div><i data-i="clock"></i><div><b>Pick your time slot</b><span>Early morning to midnight</span></div></div>
+          <div><i data-i="shield"></i><div><b>Secure payments</b><span>Cards, UPI, net banking & COD</span></div></div>
+          <div><i data-i="bell"></i><div><b>Live order tracking</b><span>Email & SMS at every step</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow"><i data-i="grid"></i> Shop by category</span><h2>Everything we deliver</h2><p>Sorted by what customers are sending most right now.</p></div>
+          <a href="shop.html" class="link-arrow">View all products <i data-i="arrowRight"></i></a>
+        </div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- OCCASIONS -->
+    <section class="section-sm" id="occasions">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow"><i data-i="calendar"></i> Shop by occasion</span><h2>What are you celebrating?</h2></div></div>
+        <div class="occ-row" id="occ-row"></div>
+      </div>
+    </section>
+
+    <!-- RECIPIENT + PRICE -->
+    <section class="section-sm">
+      <div class="container split">
+        <div class="panel">
+          <span class="eyebrow"><i data-i="users"></i> Shop by recipient</span>
+          <h3>Who's it for?</h3>
+          <p class="muted">Ideas picked for the people in your life.</p>
+          <div class="chip-wrap" id="rec-chips"></div>
+        </div>
+        <div class="panel">
+          <span class="eyebrow"><i data-i="tag"></i> Shop by budget</span>
+          <h3>Gifts at every price</h3>
+          <p class="muted">Thoughtful doesn't have to mean expensive.</p>
+          <div class="price-tiles" id="price-tiles"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow"><i data-i="star"></i> Customer favourites</span><h2>Loved by thousands</h2></div>
+          <div class="chip-wrap" role="tablist" id="prod-tabs">
+            <button class="chip on" data-tab="best">Bestsellers</button>
+            <button class="chip" data-tab="new">New arrivals</button>
+            <button class="chip" data-tab="budget">Under ₹999</button>
+          </div>
+        </div>
+        <div class="pgrid" id="prod-grid"></div>
+      </div>
+    </section>
+
+    <!-- LOYALTY -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="promo">
+          <div class="promo-copy">
+            <span class="eyebrow" style="color:#F7C6D6"><i data-i="crown"></i> BlossomGifts Rewards</span>
+            <h2>The more you give, <em>the more you save.</em></h2>
+            <p>Earn 1 point for every ₹10 you spend. Climb tiers to unlock automatic discounts on every order — no codes needed.</p>
+            <div class="tiers" id="tiers"></div>
+            <div class="codes">
+              <div class="code">Code <b>BLOOM10</b> · 10% off</div>
+              <div class="code">Code <b>FIRSTGIFT</b> · ₹150 off over ₹999</div>
+            </div>
+            <div class="hero-cta"><a href="login.html#register" class="btn btn-primary btn-lg">Join free</a></div>
+          </div>
+          <div class="img-ph" id="promo-img"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow"><i data-i="sparkle"></i> How it works</span><h2>Thoughtful gifting in four steps</h2></div></div>
+        <div class="steps">
+          <div class="step"><div class="ic"><i data-i="search"></i></div><h4>Find the perfect gift</h4><p>Browse by category, occasion, recipient or budget.</p></div>
+          <div class="step"><div class="ic"><i data-i="calendar"></i></div><h4>Pick date & time</h4><p>Same-day, fixed-time, midnight — or schedule weeks ahead.</p></div>
+          <div class="step"><div class="ic"><i data-i="lock"></i></div><h4>Pay securely</h4><p>Cards, UPI, net banking or cash on delivery.</p></div>
+          <div class="step"><div class="ic"><i data-i="truck"></i></div><h4>Track it live</h4><p>Email & SMS updates from arranging to doorstep.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.getElementById('hero-img').innerHTML = imgTag('blush', 'Blush rose bouquet', 1400);
+    document.getElementById('tile-1').innerHTML = imgTag('redRoses', 'Red roses', 900);
+    document.getElementById('tile-2').innerHTML = imgTag('kraft', 'Personalised gift box', 900);
+    document.getElementById('promo-img').innerHTML = imgTag('giftPink', 'Gift box', 900);
+
+    // Categories — most popular first, each with ALL of its subcategories
+    const cats = categoriesByPopularity();
+    document.getElementById('cat-grid').innerHTML = cats.map((c, i) => {
+      const n = liveProducts().filter(p => p.cat === c.id).length;
+      return `<article class="cat-card">
+        <a href="shop.html?cat=${c.id}" class="img-ph">${imgTag(c.img, c.name, 600)}
+          ${i < 3 ? `<span class="rank">${icon('trend')} #${i + 1} most popular</span>` : ''}</a>
+        <div class="cat-card-body">
+          <h3>${icon(CAT_ICONS[c.id] || 'gift')}<a href="shop.html?cat=${c.id}">${esc(c.name)}</a></h3>
+          <div class="meta">${n} gifts · ${catPopularity(c.id).toLocaleString('en-IN')} sent</div>
+          <div class="subchips">${subsByPopularity(c).map(s => `<a href="shop.html?cat=${c.id}&sub=${s.id}">${esc(s.name)}</a>`).join('')}</div>
+          <a href="shop.html?cat=${c.id}" class="link-arrow">Shop ${esc(c.name)} ${icon('arrowRight')}</a>
+        </div></article>`;
+    }).join('');
+
+    document.getElementById('occ-row').innerHTML = OCCASIONS.map(o =>
+      `<a class="occ" href="shop.html?occ=${o.id}"><span class="ic">${icon(o.icon)}</span>${o.name}</a>`).join('');
+    document.getElementById('rec-chips').innerHTML = RECIPIENTS.map(r =>
+      `<a class="chip" href="shop.html?rec=${r.id}">${r.name} <span>${liveProducts().filter(p => p.recipients.includes(r.id)).length}</span></a>`).join('');
+    document.getElementById('price-tiles').innerHTML = PRICE_BANDS.map(b =>
+      `<a class="price-tile" href="shop.html?price=${b.id}"><b>${b.name}</b><span>${liveProducts().filter(p => p.price >= b.min && p.price <= b.max).length} gifts</span></a>`).join('');
+    document.getElementById('tiers').innerHTML = TIERS.map(t =>
+      `<div><b>${t.name}</b><span>${t.min ? t.min.toLocaleString('en-IN') + '+ points' : 'On sign-up'}</span><strong>${t.off ? t.off + '% off always' : 'Earn points'}</strong></div>`).join('');
+
+    // Product tabs
+    const lists = {
+      best: () => [...liveProducts()].sort((a, b) => b.sold - a.sold).slice(0, 8),
+      new: () => liveProducts().filter(p => p.badge === 'New').concat([...liveProducts()].sort((a, b) => b.created.localeCompare(a.created))).filter((p, i, a) => a.indexOf(p) === i).slice(0, 8),
+      budget: () => liveProducts().filter(p => p.price < 1000).sort((a, b) => b.sold - a.sold).slice(0, 8),
+    };
+    const showTab = t => {
+      document.querySelectorAll('#prod-tabs .chip').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+      document.getElementById('prod-grid').innerHTML = lists[t]().map(productCard).join('');
+    };
+    document.querySelectorAll('#prod-tabs .chip').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+    showTab('best');
+  </script>
+</body>
+</html>

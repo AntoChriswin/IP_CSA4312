@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — MedCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth">
+  <div class="auth-art">
+    <div class="cross"></div>
+    <a href="index.html" class="logo"><span class="logo-mark"></span><span>MedCare<small>Hospital network</small></span></a>
+    <div>
+      <h2>Your appointments, reports and reminders — <em>in one place.</em></h2>
+      <ul>
+        <li>Book with 310 doctors across 42 hospitals</li>
+        <li>Check in online and skip the reception queue</li>
+        <li>Every past visit and prescription, kept on record</li>
+      </ul>
+    </div>
+    <p class="small" style="color:#a9c3b4">Need help signing in? Call 044 2615 0000, 8:00–20:00.</p>
+  </div>
+
+  <div class="auth-form">
+    <div class="inner">
+
+      <!-- LOGIN -->
+      <div data-auth-view="login">
+        <h1 style="font-size:34px">Welcome back</h1>
+        <p class="muted" style="margin-top:6px">Log in to manage your appointments.</p>
+
+        <div class="role-pick" id="roles" data-pick>
+          <button type="button" class="on" data-role="patient">Patient</button>
+          <button type="button" data-role="hospital">Hospital</button>
+          <button type="button" data-role="admin">Admin</button>
+        </div>
+
+        <form class="stack" data-demo data-go="patient.html">
+          <label class="field"><span>Email or mobile number</span><input class="input" placeholder="you@example.com" required></label>
+          <label class="field">
+            <span class="spread" style="width:100%"><span>Password</span><a href="#" class="link small" style="font-weight:400">Forgot?</a></span>
+            <input class="input" type="password" placeholder="••••••••" required>
+          </label>
+          <label class="check small"><input type="checkbox" checked> Keep me signed in on this device</label>
+          <button class="btn block lg" type="submit">Log in</button>
+        </form>
+
+        <div class="or">or</div>
+        <button class="btn ghost block" type="button" data-toast="OTP sent to your mobile">Log in with OTP instead</button>
+
+        <p class="small" style="margin-top:28px;text-align:center">New to MedCare? <a href="#" class="link" data-auth="signup">Create an account</a></p>
+      </div>
+
+      <!-- SIGNUP -->
+      <div data-auth-view="signup" hidden>
+        <h1 style="font-size:34px">Create your account</h1>
+        <p class="muted" style="margin-top:6px">For patients. Hospitals, <a href="hospital-portal.html#register" class="link">register here</a>.</p>
+
+        <form class="stack" style="margin-top:24px" data-demo data-go="patient.html">
+          <div class="grid-2">
+            <label class="field"><span>First name</span><input class="input" required></label>
+            <label class="field"><span>Last name</span><input class="input"></label>
+          </div>
+          <label class="field"><span>Mobile number</span><input class="input" placeholder="+91" required><small>We’ll send appointment reminders here.</small></label>
+          <label class="field"><span>Email</span><input class="input" type="email"></label>
+          <div class="grid-2">
+            <label class="field"><span>Date of birth</span><input class="input" type="date"></label>
+            <label class="field"><span>Gender</span><select class="select"><option></option><option>Female</option><option>Male</option><option>Other</option></select></label>
+          </div>
+          <label class="field"><span>Password</span><input class="input" type="password" required><small>At least 8 characters, with a number.</small></label>
+          <label class="check small"><input type="checkbox" required> I agree to the <a href="#" class="link">terms</a> and <a href="#" class="link">privacy policy</a>.</label>
+          <button class="btn block lg" type="submit">Create account</button>
+        </form>
+        <p class="small" style="margin-top:24px;text-align:center">Already registered? <a href="#" class="link" data-auth="login">Log in</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — InsureEasy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a href="index.html" class="logo"><span class="logo-mark"><i data-i="shield"></i></span><span>Insure<b>Easy</b></span></a>
+      <div class="side-label">Admin</div>
+      <ul class="side-nav">
+        <li><a href="#" data-view="overview" data-title="Dashboard"><i data-i="grid"></i> Dashboard</a></li>
+        <li><a href="#" data-view="approvals" data-title="Agent Approvals"><i data-i="userCheck"></i> Approve Agents <span class="count" id="pendingCount">0</span></a></li>
+        <li><a href="#" data-view="agents" data-title="All Agents"><i data-i="users"></i> All Agents</a></li>
+      </ul>
+      <div class="side-foot">
+        <div class="user-chip"><div class="avatar">SA</div><div><b>System Admin</b><small>admin</small></div></div>
+        <a href="#" class="btn btn-light btn-block" data-logout style="margin-top:10px"><i data-i="logout"></i> Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="icon-btn menu-btn" aria-label="Open menu"><i data-i="menu"></i></button>
+          <div><h1 id="pageTitle">Dashboard</h1><div class="crumb">Admin portal</div></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Notifications" data-goto="approvals"><i data-i="bell"></i><span class="pip" id="pip"></span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="view" id="view-overview">
+          <div class="stats" id="adminStats"></div>
+          <div class="cols-2">
+            <div class="card">
+              <div class="card-head"><div><h3>Pending approvals</h3><p>New agents waiting for verification</p></div><button class="btn btn-outline btn-sm" data-goto="approvals">View all</button></div>
+              <ul class="list" id="pendingMini"></ul>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><h3>Top agents</h3><p>By annual premium managed</p></div></div>
+              <div class="card-body stack" id="topAgents"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPROVALS -->
+        <section class="view" id="view-approvals">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Agent login requests</h3><p>Verify the licence details, then approve or reject each request.</p></div>
+            </div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Agent</th><th>Licence</th><th>City</th><th>Phone</th><th>Applied</th><th style="text-align:right">Action</th></tr></thead>
+              <tbody id="approvalRows"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ALL AGENTS -->
+        <section class="view" id="view-agents">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>All agents</h3><p id="agentSummary"></p></div>
+              <div class="toolbar">
+                <div class="search"><i data-i="search"></i><input id="agentSearch" placeholder="Search name, email, city…" aria-label="Search agents" /></div>
+                <select id="agentFilter" aria-label="Filter by status">
+                  <option value="">All statuses</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th>Agent</th><th>ID</th><th>City</th><th>Customers</th><th>Policies</th><th>Commission</th><th>Status</th><th></th></tr></thead>
+              <tbody id="agentRows"></tbody>
+            </table></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script>
+    Session.require('admin');
+    const COMMISSION_RATE = 0.10;
+    const PER_YEAR = { Monthly: 12, Quarterly: 4, 'Half-Yearly': 2, Yearly: 1 };
+    const annual = p => p.premium * (PER_YEAR[p.frequency] || 1);
+
+    function agentStats(a) {
+      const custs = db.customers.filter(c => c.agentId === a.id);
+      const pols = db.policies.filter(p => p.agentId === a.id);
+      const prem = pols.filter(p => p.status !== 'Lapsed').reduce((s, p) => s + annual(p), 0);
+      return { custs: custs.length, pols: pols.length, prem, comm: Math.round(prem * COMMISSION_RATE) };
+    }
+
+    function render() {
+      const pending = db.agents.filter(a => a.status === 'pending');
+      const approved = db.agents.filter(a => a.status === 'approved');
+      document.getElementById('pendingCount').textContent = pending.length;
+      document.getElementById('pendingCount').style.display = pending.length ? '' : 'none';
+      document.getElementById('pip').style.display = pending.length ? '' : 'none';
+
+      const totalPrem = db.policies.filter(p => p.status !== 'Lapsed').reduce((s, p) => s + annual(p), 0);
+      document.getElementById('adminStats').innerHTML = [
+        ['Total agents', db.agents.length, 'users', 'tone-blue', approved.length + ' approved'],
+        ['Pending approval', pending.length, 'clock', 'tone-amber', 'Needs your review'],
+        ['Customers', db.customers.length, 'user', 'tone-teal', 'Across all agents'],
+        ['Annual premium', money(totalPrem), 'rupee', 'tone-green', db.policies.length + ' policies'],
+      ].map(([l, v, i, t, s]) => `<div class="stat"><div class="si ${t}">${icon(i)}</div><div><div class="label">${l}</div><div class="value">${v}</div><div class="trend" style="color:var(--ink-500);font-weight:500">${s}</div></div></div>`).join('');
+
+      // pending mini list
+      document.getElementById('pendingMini').innerHTML = pending.length ? pending.map(a => `
+        <li><div class="avatar">${initials(a.name)}</div>
+          <div class="grow"><b>${esc(a.name)}</b><p>${esc(a.license)} · ${esc(a.city)}</p></div>
+          <div class="row-actions">
+            <button class="btn btn-success btn-sm" data-approve="${a.id}">${icon('check')} Approve</button>
+            <button class="btn btn-danger btn-sm" data-reject="${a.id}" aria-label="Reject ${esc(a.name)}">${icon('x')}</button>
+          </div></li>`).join('')
+        : `<li class="empty" style="display:block">${icon('userCheck')}All caught up. No pending requests.</li>`;
+
+      // top agents
+      const ranked = approved.map(a => ({ a, s: agentStats(a) })).sort((x, y) => y.s.prem - x.s.prem);
+      const max = Math.max(1, ...ranked.map(r => r.s.prem));
+      document.getElementById('topAgents').innerHTML = ranked.map(({ a, s }) => `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><b>${esc(a.name)}</b><span>${money(s.prem)}</span></div>
+          <div class="progress"><span style="width:${(s.prem / max) * 100}%"></span></div>
+          <small style="color:var(--ink-500)">${s.custs} customers · ${s.pols} policies · commission ${money(s.comm)}</small>
+        </div>`).join('') || '<p class="empty">No approved agents yet.</p>';
+
+      // approvals table
+      const reqs = db.agents.filter(a => a.status === 'pending');
+      document.getElementById('approvalRows').innerHTML = reqs.length ? reqs.map(a => `
+        <tr>
+          <td><div class="person"><div class="avatar">${initials(a.name)}</div><div><b>${esc(a.name)}</b><small>${esc(a.email)}</small></div></div></td>
+          <td><code>${esc(a.license)}</code></td><td>${esc(a.city)}</td><td>${esc(a.phone)}</td><td>${fmtDate(a.joined)}</td>
+          <td><div class="row-actions">
+            <button class="btn btn-success btn-sm" data-approve="${a.id}">${icon('check')} Approve</button>
+            <button class="btn btn-danger btn-sm" data-reject="${a.id}">${icon('x')} Reject</button>
+          </div></td>
+        </tr>`).join('')
+        : `<tr><td colspan="6"><div class="empty">${icon('userCheck')}No pending agent requests.</div></td></tr>`;
+
+      renderAgents();
+    }
+
+    function renderAgents() {
+      const q = document.getElementById('agentSearch').value.toLowerCase();
+      const st = document.getElementById('agentFilter').value;
+      const list = db.agents.filter(a => (!st || a.status === st) && [a.name, a.email, a.city, a.id].join(' ').toLowerCase().includes(q));
+      document.getElementById('agentSummary').textContent = `${list.length} of ${db.agents.length} agents shown`;
+      document.getElementById('agentRows').innerHTML = list.length ? list.map(a => {
+        const s = agentStats(a);
+        return `<tr>
+          <td><div class="person"><div class="avatar">${initials(a.name)}</div><div><b>${esc(a.name)}</b><small>${esc(a.email)}</small></div></div></td>
+          <td>${a.id}</td><td>${esc(a.city)}</td><td>${s.custs}</td><td>${s.pols}</td><td>${money(s.comm)}</td><td>${statusBadge(a.status)}</td>
+          <td><div class="row-actions"><button class="btn btn-outline btn-sm" data-view-agent="${a.id}">${icon('eye')} View</button></div></td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="8"><div class="empty">${icon('search')}No agents match your search.</div></td></tr>`;
+    }
+
+    function setStatus(id, status) {
+      const a = db.agents.find(x => x.id === id); if (!a) return;
+      a.status = status; commit(); render();
+      toast(`${a.name} ${status === 'approved' ? 'approved. They can now log in.' : 'rejected.'}`);
+    }
+
+    function viewAgent(id) {
+      const a = db.agents.find(x => x.id === id), s = agentStats(a);
+      const custs = db.customers.filter(c => c.agentId === id);
+      openModal({
+        title: 'Agent details', wide: true,
+        body: `
+          <div class="profile-head" style="margin-bottom:20px"><div class="avatar lg">${initials(a.name)}</div>
+            <div><h3>${esc(a.name)}</h3><div style="color:var(--ink-500);font-size:14px">${a.id} · ${statusBadge(a.status)}</div></div></div>
+          <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:20px">
+            ${[['Customers', s.custs], ['Policies', s.pols], ['Premium/yr', money(s.prem)], ['Commission', money(s.comm)]].map(([l, v]) => `<div class="stat" style="padding:14px"><div><div class="label">${l}</div><div class="value" style="font-size:18px">${v}</div></div></div>`).join('')}
+          </div>
+          <dl class="kv">
+            <dt>Email</dt><dd>${esc(a.email)}</dd><dt>Phone</dt><dd>${esc(a.phone)}</dd>
+            <dt>IRDA licence</dt><dd>${esc(a.license)}</dd><dt>City</dt><dd>${esc(a.city)}</dd>
+            <dt>Registered on</dt><dd>${fmtDate(a.joined)}</dd>
+            <dt>Customers</dt><dd>${custs.map(c => esc(c.name)).join(', ') || '—'}</dd>
+          </dl>
+          ${a.status !== 'approved' ? `<button type="button" class="btn btn-success" style="margin-top:20px" onclick="setStatus('${a.id}','approved');closeModal()">${icon('check')} Approve agent</button>` : `<button type="button" class="btn btn-danger" style="margin-top:20px" onclick="setStatus('${a.id}','rejected');closeModal()">${icon('x')} Revoke access</button>`}
+        `,
+      });
+    }
+
+    document.addEventListener('click', e => {
+      const ap = e.target.closest('[data-approve]'); if (ap) return setStatus(ap.dataset.approve, 'approved');
+      const rj = e.target.closest('[data-reject]'); if (rj) return setStatus(rj.dataset.reject, 'rejected');
+      const va = e.target.closest('[data-view-agent]'); if (va) return viewAgent(va.dataset.viewAgent);
+    });
+    document.getElementById('agentSearch').addEventListener('input', renderAgents);
+    document.getElementById('agentFilter').addEventListener('change', renderAgents);
+
+    render();
+    initShell();
+  </script>
+</body>
+</html>
