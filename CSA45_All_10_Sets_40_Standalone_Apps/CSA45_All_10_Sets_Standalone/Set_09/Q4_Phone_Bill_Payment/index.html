@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeleConnect Postpaid Phone Bill Portal | SET 9 – Q4</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>TeleConnect Postpaid Phone Bill Portal <span class="tag">SET 9 – Q4</span></h1>
+        <p>Monthly Billing Cycle Duration, ₹10/Day Late Fine Calculation, Full or Custom Amount Payment, Recurring Auto-Pay & Admin Config</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('pbCust',this)">Customer Phone Bill Dashboard</button>
+       <button onclick="switchTab('pbAdmin',this)">Admin Monthly Cycle & Late Fine Rule</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="pbCust" class="section active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Monthly Postpaid Account Statement</h2></div>
+          <p><strong>Subscriber Number:</strong> +91 98400-77665 | <strong>Plan:</strong> Infinity 5G Postpaid</p>
+          <p><strong>Monthly Billing Cycle:</strong> <span id="pbDurLbl">2026-11-01 to 2026-11-30</span></p>
+          <p><strong>Last Date of Payment:</strong> <span id="pbLastLbl">2026-12-05</span></p>
+          <div class="form-row" style="margin-top:0.85rem;">
+            <div class="fg"><label>Current Monthly Bill (₹)</label><input type="number" id="pbBaseAmt" value="799" oninput="computePhoneBill()"></div>
+            <div class="fg"><label>Payment Date</label><input type="date" id="pbPayDate" value="2026-12-07" onchange="computePhoneBill()"></div>
+          </div>
+          <div class="receipt-box" id="pbCalcBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Pay Full or Custom Bill Amount</h2></div>
+          <div class="fg"><label>Amount to Pay Now (Full or Custom ₹)</label><input type="number" id="pbPayCustom"></div>
+          <div class="fg"><label>Payment Method</label><select id="pbPayMode"><option>Credit / Debit Card</option><option>Net Banking</option><option>Mobile Wallet (UPI / GPay)</option></select></div>
+          <label style="margin-bottom:0.85rem;"><input type="checkbox" checked style="width:auto;" onchange="toast('Recurring auto-pay & due date SMS reminders updated!')"> Enable Recurring Auto-Pay & Upcoming Due Date Notifications</label>
+          <button class="btn btn-success" style="width:100%;" onclick="payMonthlyPhoneBill()">Confirm & Pay Phone Bill</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Detailed Billing & Payment History</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Txn ID</th><th>Billing Cycle</th><th>Amount Paid</th><th>Late Fine Included</th><th>Payment Option</th></tr></thead><tbody id="tblPbHist"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="pbAdmin" class="section">
+      <div class="card" style="max-width:560px;margin:auto;">
+        <div class="card-header"><h2>Admin: Monthly Billing Cycle & Late Fine Rule</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Cycle Start Date</label><input type="date" id="apStart" value="2026-11-01"></div>
+          <div class="fg"><label>Cycle End Date</label><input type="date" id="apEnd" value="2026-11-30"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Last Date of Payment</label><input type="date" id="apDue" value="2026-12-05"></div>
+          <div class="fg"><label>Late Fine per Day After Due Date (₹)</label><input type="number" id="apFine" value="10"></div>
+        </div>
+        <button class="btn btn-success" onclick="savePhoneAdminRule()">Update Monthly Billing Cycle</button>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let pbHist = dbGet('s9q4_v2_hist', [
+      {id:'PH-4410', cycle:'2026-10-01 to 2026-10-31', paid:'799.00', fine:'0.00', mode:'Mobile Wallet'}
+    ]);
+    let pbLateFine = 0;
+
+    function computePhoneBill() {
+      const base = Number(document.getElementById('pbBaseAmt').value) || 0;
+      const due = new Date(document.getElementById('apDue').value);
+      const pay = new Date(document.getElementById('pbPayDate').value);
+      const lateDays = Math.max(0, Math.ceil((pay - due)/(1000*60*60*24)));
+      const fineRate = Number(document.getElementById('apFine').value);
+      pbLateFine = lateDays * fineRate;
+      const total = base + pbLateFine;
+      document.getElementById('pbPayCustom').value = total;
+      document.getElementById('pbCalcBox').innerHTML = `<strong>Monthly Plan Charges:</strong> ₹${base.toFixed(2)}<br><strong>Late Fine:</strong> ${lateDays} day(s) × ₹${fineRate} = <strong>₹${pbLateFine.toFixed(2)}</strong><br><span style="font-size:1.1rem;color:var(--primary);font-weight:800;">Total Outstanding: ₹${total.toFixed(2)}</span>`;
+    }
+    function savePhoneAdminRule() {
+      document.getElementById('pbDurLbl').textContent = `${document.getElementById('apStart').value} to ${document.getElementById('apEnd').value}`;
+      document.getElementById('pbLastLbl').textContent = document.getElementById('apDue').value;
+      computePhoneBill(); toast('Monthly billing cycle updated!');
+    }
+    function payMonthlyPhoneBill() {
+      const amt = Number(document.getElementById('pbPayCustom').value).toFixed(2);
+      pbHist.unshift({id:'PH-'+Math.floor(1000+Math.random()*9000), cycle:document.getElementById('pbDurLbl').textContent, paid:amt, fine:pbLateFine.toFixed(2), mode:document.getElementById('pbPayMode').value});
+      dbSet('s9q4_v2_hist', pbHist); renderPbTable(); toast(`Phone bill payment of ₹${amt} processed!`);
+    }
+    function renderPbTable() {
+      document.getElementById('tblPbHist').innerHTML = pbHist.map(h=>`<tr><td><strong>${h.id}</strong></td><td>${h.cycle}</td><td><strong>₹${h.paid}</strong></td><td>₹${h.fine}</td><td>${h.mode}</td></tr>`).join('');
+    }
+    computePhoneBill(); renderPbTable();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri Mart Farmers & Agro-Input Portal | SET 6 – Q2</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Agri Mart Farmers & Agro-Input Portal <span class="tag">SET 6 – Q2</span></h1>
+        <p>OTP Login Verification, Seeds/Fertilizers/Tools Catalog, AgriPay Wallet, Cart Edit/Delete, Shipment Tracking & Farmer Sales Portal</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('amStore',this)">Public Store (Seeds, Fertilizers & Tools)</button>
+       <button onclick="switchTab('amCart',this)">My Wallet, Cart & Shipment Tracking</button>
+       <button onclick="switchTab('amFarmer',this)">Farmer Seller Portal (Products, Sales & Shipping)</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="amStore" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Agri Mart Storefront</h2><span class="badge green">OTP Verified Buyer Session Active</span></div>
+        <div class="form-row">
+          <div class="fg"><label>Search Agricultural Supplies</label><input id="amQ" oninput="renderAm()" placeholder="Paddy Seeds, Neem Oil, Sprayer, NPK..."></div>
+          <div class="fg"><label>Category</label><select id="amCat" onchange="renderAm()"><option value="">All Categories</option><option>Seeds</option><option>Fertilizers</option><option>Pesticides</option><option>Equipment & Tools</option></select></div>
+        </div>
+      </div>
+      <div id="amGrid" class="grid-3"></div>
+    </div>
+
+    <div id="amCart" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>My AgriPay Wallet & Cart</h2><button class="btn btn-sm btn-success" onclick="amBal+=2500;dbSet('s6q2_v2_bal',amBal);renderAm();toast('Added ₹2,500 to wallet!');">+ Top-Up ₹2,500</button></div>
+          <div class="kpi" style="border:none;box-shadow:none;"><div class="val">₹<span id="amBal">6500</span></div><div class="lbl">Available Wallet Balance</div></div>
+          <div class="table-wrap"><table><thead><tr><th>Agro Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Remove</th></tr></thead><tbody id="tblAmCart"></tbody></table></div>
+          <h3 style="margin-top:0.85rem;">Cart Total: ₹<span id="amTot">0</span></h3>
+          <button class="btn btn-success" style="width:100%;margin-top:0.6rem;" onclick="placeAmOrder()">Pay via Wallet & Place Order</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>My Orders & Live Shipment Tracking</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Products</th><th>Paid</th><th>Shipping Status</th></tr></thead><tbody id="tblAmOrders"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="amFarmer" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Farmer: Add New Agricultural Product</h3></div>
+          <div class="fg"><label>Product Title</label><input id="fmName" placeholder="Organic Vermicompost Manure (25kg)"></div>
+          <div class="form-row">
+            <div class="fg"><label>Category</label><select id="fmCat"><option>Seeds</option><option>Fertilizers</option><option>Pesticides</option><option>Equipment & Tools</option></select></div>
+            <div class="fg"><label>Price (₹)</label><input type="number" id="fmPrice" value="520"></div>
+          </div>
+          <div class="fg"><label>Crop Suitability & Description</label><textarea id="fmDesc" rows="2">Enriches soil microbial activity for paddy, sugarcane, and vegetables.</textarea></div>
+          <button class="btn btn-success" onclick="addFarmerProd()">Publish Product</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>My Sales & Update Shipping Status</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Items</th><th>Amount</th><th>Status</th><th>Update Shipping</th></tr></thead><tbody id="tblFmSales"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let amProds = dbGet('s6q2_v2_prods', [
+      {id:1, name:'ADT-45 High-Yield Paddy Seeds (10kg)', cat:'Seeds', price:680, desc:'110-day short duration drought-tolerant paddy seed variety.'},
+      {id:2, name:'Cold-Pressed Pure Neem Oil (1L)', cat:'Pesticides', price:390, desc:'1500 PPM Azadirachtin organic pest control for horticultural crops.'},
+      {id:3, name:'16L Dual Battery Knapsack Sprayer', cat:'Equipment & Tools', price:2950, desc:'12V 8Ah heavy-duty agricultural sprayer with 4 brass nozzles.'},
+      {id:4, name:'NPK 19:19:19 Water Soluble Fertilizer (5kg)', cat:'Fertilizers', price:620, desc:'Balanced foliar nutrition for rapid vegetative growth.'}
+    ]);
+    let amBal = dbGet('s6q2_v2_bal', 6500);
+    let amCart = dbGet('s6q2_v2_cart', []);
+    let amOrders = dbGet('s6q2_v2_orders', [
+      {id:'AG-701', items:'ADT-45 Paddy Seeds (x2)', total:1360, status:'In Transit'}
+    ]);
+
+    function renderAm() {
+      const q = document.getElementById('amQ').value.toLowerCase();
+      const c = document.getElementById('amCat').value;
+      const list = amProds.filter(p => (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)) && (!c || p.cat===c));
+      document.getElementById('amGrid').innerHTML = list.map(p => `
+        <div class="card">
+          <div class="card-header"><h3>${p.name}</h3><span class="badge blue">${p.cat}</span></div>
+          <p style="font-size:1.1rem;font-weight:800;color:var(--primary);">₹${p.price}</p>
+          <p style="font-size:0.84rem;color:var(--slate);margin:0.5rem 0 0.75rem;">${p.desc}</p>
+          <button class="btn btn-sm btn-success" style="width:100%;" onclick="addAmBag(${p.id})">Add to Cart</button>
+        </div>`).join('');
+      document.getElementById('amBal').textContent = amBal.toLocaleString();
+      let tot = 0;
+      document.getElementById('tblAmCart').innerHTML = amCart.map((item, i) => {
+        tot += item.price * item.qty;
+        return `<tr><td>${item.name}</td><td>₹${item.price}</td>
+          <td><input type="number" min="1" value="${item.qty}" style="width:65px;" onchange="amCart[${i}].qty=Math.max(1,Number(this.value));dbSet('s6q2_v2_cart',amCart);renderAm();"></td>
+          <td>₹${item.price*item.qty}</td><td><button class="btn btn-sm btn-danger" onclick="amCart.splice(${i},1);dbSet('s6q2_v2_cart',amCart);renderAm();">X</button></td></tr>`;
+      }).join('');
+      document.getElementById('amTot').textContent = tot.toLocaleString();
+      document.getElementById('tblAmOrders').innerHTML = amOrders.map(o=>`<tr><td><strong>${o.id}</strong></td><td>${o.items}</td><td>₹${o.total.toLocaleString()}</td><td><span class="badge green">${o.status}</span></td></tr>`).join('');
+      document.getElementById('tblFmSales').innerHTML = amOrders.map((o, i)=>`
+        <tr><td>${o.id}</td><td>${o.items}</td><td>₹${o.total.toLocaleString()}</td><td>${o.status}</td>
+        <td><select onchange="amOrders[${i}].status=this.value;dbSet('s6q2_v2_orders',amOrders);renderAm();toast('Shipping status updated!');">
+          <option ${o.status==='Dispatched'?'selected':''}>Dispatched</option>
+          <option ${o.status==='In Transit'?'selected':''}>In Transit</option>
+          <option ${o.status==='Delivered'?'selected':''}>Delivered</option>
+        </select></td></tr>`).join('');
+    }
+    function addAmBag(id) {
+      const p = amProds.find(x=>x.id===id);
+      const ex = amCart.find(x=>x.id===id);
+      if(ex) ex.qty++; else amCart.push({id:p.id, name:p.name, price:p.price, qty:1});
+      dbSet('s6q2_v2_cart', amCart); renderAm(); toast('Added to cart!');
+    }
+    function placeAmOrder() {
+      const tot = amCart.reduce((s,x)=>s+x.price*x.qty, 0);
+      if(tot===0) return toast('Cart is empty!', 'error');
+      if(amBal < tot) return toast('Insufficient wallet balance!', 'error');
+      amBal -= tot;
+      amOrders.unshift({id:'AG-'+Math.floor(100+Math.random()*900), items:amCart.map(x=>`${x.name} (x${x.qty})`).join(', '), total:tot, status:'Dispatched'});
+      amCart = []; dbSet('s6q2_v2_bal', amBal); dbSet('s6q2_v2_cart', amCart); dbSet('s6q2_v2_orders', amOrders);
+      renderAm(); toast('Order placed & paid via AgriPay Wallet!');
+    }
+    function addFarmerProd() {
+      amProds.unshift({id:Date.now(), name:document.getElementById('fmName').value, cat:document.getElementById('fmCat').value, price:Number(document.getElementById('fmPrice').value), desc:document.getElementById('fmDesc').value});
+      dbSet('s6q2_v2_prods', amProds); renderAm(); toast('Product listed!');
+    }
+    renderAm();
+    
+  </script>
+</body>
+</html>

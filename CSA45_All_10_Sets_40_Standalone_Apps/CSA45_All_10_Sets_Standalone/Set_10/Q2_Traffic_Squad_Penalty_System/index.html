@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Squad Penalty Collection & Online FIR System | SET 10 – Q2</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Traffic Squad Penalty Collection & Online FIR System <span class="tag">SET 10 – Q2</span></h1>
+        <p>Vehicle Owner Penalty & FIR Receipt Viewer, Police Online FIR Filing with Photo Proof, Live Traffic Updates & Daily Admin Report</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('s10u',this)">User: View Challan & FIR Receipt</button>
+       <button onclick="switchTab('s10p',this)">Police: Create Case, Proof Photo & Live Traffic</button>
+       <button onclick="switchTab('s10a',this)">Admin: Manage Police Logins & Daily Report</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="s10u" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Check Imposed Penalty & Download FIR Receipt</h2></div>
+        <div class="form-row" style="max-width:440px;">
+          <div class="fg"><label>Search Vehicle Registration No</label><input id="s10Q" oninput="renderS10Tsq()" placeholder="TN-05-CK-4411"></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>FIR ID</th><th>Vehicle & Owner</th><th>Violation</th><th>Proof Photo</th><th>Fine (₹)</th><th>Status</th><th>Action</th></tr></thead><tbody id="tblS10Ch"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="s10p" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Police: Create Online FIR with Vehicle Proof</h2></div>
+          <div class="form-row">
+            <div class="fg"><label>Vehicle No</label><input id="p10Veh" value="TN-05-CK-4411"></div>
+            <div class="fg"><label>Owner Name</label><input id="p10Own" value="D. Pradeep"></div>
+          </div>
+          <div class="fg"><label>Traffic Violation Rule</label><select id="p10Rule"><option value="1500">No Entry Violation (₹1,500)</option><option value="1000">Signal Jumping (₹1,000)</option><option value="2000">Over Speeding (₹2,000)</option></select></div>
+          <div class="fg"><label>Upload Proof Photo</label><input id="p10Img" value="traffic_squad_proof_2026.jpg"></div>
+          <button class="btn btn-danger" onclick="createS10Fir()">File FIR & Send Fine Receipt</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Live Traffic Report & Google Map Traffic Link</h2></div>
+          <div class="banner"><strong>Live Update:</strong> Smooth traffic flow along ECR; moderate congestion near Koyambedu & Guindy Junction.</div>
+          <iframe width="100%" height="190" style="border:0;border-radius:8px;" src="https://maps.google.com/maps?q=Chennai&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+          <p style="margin-top:0.5rem;"><a class="btn btn-sm btn-outline" href="https://maps.google.com/?layer=t" target="_blank">Open Google Maps Live Traffic ↗</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="s10a" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Admin: Manage Police Logins & Daily Penalty Report</h2></div>
+        <div class="receipt-box" id="s10AdminStat"></div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let s10Firs = dbGet('s10q2_v2_firs', [
+      {id:'FIR-910', veh:'TN-05-CK-4411', owner:'D. Pradeep', rule:'Signal Jumping', proof:'cam_910.jpg', fine:1000, status:'Unpaid'}
+    ]);
+    function renderS10Tsq() {
+      const q = document.getElementById('s10Q').value.toLowerCase();
+      const list = s10Firs.filter(c => !q || c.veh.toLowerCase().includes(q));
+      document.getElementById('tblS10Ch').innerHTML = list.map((c, i) => `
+        <tr><td><strong>${c.id}</strong></td><td>${c.veh} (${c.owner})</td><td>${c.rule}</td><td><span class="badge blue">${c.proof}</span></td><td>₹${c.fine}</td>
+        <td><span class="badge ${c.status==='Paid'?'green':'red'}">${c.status}</span></td>
+        <td>${c.status==='Unpaid'?`<button class="btn btn-sm btn-success" onclick="s10Firs[${i}].status='Paid';dbSet('s10q2_v2_firs',s10Firs);renderS10Tsq();toast('Penalty paid!');">Pay Fine</button>`:`<button class="btn btn-sm btn-outline" onclick="window.print()">Print Receipt</button>`}</td></tr>`).join('');
+      const totFine = s10Firs.reduce((s,x)=>s+x.fine, 0);
+      document.getElementById('s10AdminStat').innerHTML = `<strong>Daily Penalty Collection Report:</strong> Total Cases Filed: ${s10Firs.length} | Total Fine Imposed: ₹${totFine.toLocaleString()}`;
+    }
+    function createS10Fir() {
+      const sel = document.getElementById('p10Rule');
+      s10Firs.unshift({id:'FIR-'+Math.floor(100+Math.random()*900), veh:document.getElementById('p10Veh').value, owner:document.getElementById('p10Own').value, rule:sel.options[sel.selectedIndex].text.split(' (')[0], proof:document.getElementById('p10Img').value, fine:Number(sel.value), status:'Unpaid'});
+      dbSet('s10q2_v2_firs', s10Firs); renderS10Tsq(); toast('Online FIR created!');
+    }
+    renderS10Tsq();
+    
+  </script>
+</body>
+</html>

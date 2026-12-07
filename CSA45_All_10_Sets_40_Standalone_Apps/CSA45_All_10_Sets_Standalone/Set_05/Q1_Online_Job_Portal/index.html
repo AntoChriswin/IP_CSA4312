@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerBridge Recruitment & Job Portal | SET 5 – Q1</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>CareerBridge Recruitment & Job Portal <span class="tag">SET 5 – Q1</span></h1>
+        <p>Location/Category Job Filter, Save & Apply with Resume, Company Privacy Settings, Director Shortlisting & Admin Approval</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('jpBrowse',this)">Search & Apply Vacancies</button>
+       <button onclick="switchTab('jpDash',this)">Applicant Dashboard, Saved Jobs & Privacy</button>
+       <button onclick="switchTab('jpDir',this)">Company Director (Post & Select Resumes)</button>
+       <button onclick="switchTab('jpAdmin',this)">Admin (Approve Directors & View Users)</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="jpBrowse" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Browse Vacancies (Filter by Location & Category)</h2><span class="badge green">Daily Job Alerts Active</span></div>
+        <div class="form-row">
+          <div class="fg"><label>Role / Skill Keyword</label><input id="jpQ" oninput="renderJp()" placeholder="Full Stack, AI Engineer, Cloud..."></div>
+          <div class="fg"><label>Location</label><select id="jpLoc" onchange="renderJp()"><option value="">All Locations</option><option>Chennai</option><option>Bengaluru</option><option>Hyderabad</option><option>Remote</option></select></div>
+          <div class="fg"><label>Category</label><select id="jpCat" onchange="renderJp()"><option value="">All Categories</option><option>Software Engineering</option><option>Data Science & AI</option><option>Cloud & DevOps</option></select></div>
+        </div>
+      </div>
+      <div id="jpGrid" class="grid-3"></div>
+    </div>
+
+    <div id="jpDash" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Applicant Profile & Company Privacy Level</h2></div>
+          <div class="fg"><label>Applicant Full Name</label><input id="apName" value="Anto Chriswin G"></div>
+          <div class="fg"><label>Uploaded Resume File</label><input id="apRes" value="Anto_Chriswin_AI_FullStack_2026.pdf"></div>
+          <div class="fg"><label>Resume Privacy Level for Companies</label><select id="apPriv" onchange="toast('Resume privacy level updated!')">
+            <option>Public – Visible to All Approved Directors</option>
+            <option>Restricted – Visible Only to Applied Companies</option>
+            <option>Confidential – Hide Contact Info Until Shortlisted</option>
+          </select></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Saved Jobs & Application Status</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Vacancy & Company</th><th>Action Type</th><th>Status</th></tr></thead><tbody id="tblMyApps"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="jpDir" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Director: Post New Vacancy</h3></div>
+          <div class="fg"><label>Job Role Title</label><input id="djTitle" placeholder="Senior Backend Engineer (FastAPI)"></div>
+          <div class="form-row">
+            <div class="fg"><label>Company</label><input id="djComp" value="AMD India R&D"></div>
+            <div class="fg"><label>Location</label><select id="djLoc"><option>Bengaluru</option><option>Chennai</option><option>Hyderabad</option><option>Remote</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Category</label><select id="djCat"><option>Software Engineering</option><option>Data Science & AI</option><option>Cloud & DevOps</option></select></div>
+            <div class="fg"><label>CTC Package</label><input id="djCtc" value="18.5 LPA"></div>
+          </div>
+          <button class="btn btn-success" onclick="postDirectorJob()">Publish Vacancy</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Browse Posted Resumes & Select Candidates</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Role</th><th>Resume</th><th>Privacy</th><th>Select</th></tr></thead><tbody id="tblDirResumes"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="jpAdmin" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Admin Portal: Approve Company Directors & View Registered Users</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Director Name</th><th>Company</th><th>Approval Status</th><th>Admin Action</th></tr></thead><tbody id="tblAdmDirs"></tbody></table></div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let jpJobs = dbGet('s5q1_v2_jobs', [
+      {id:1, title:'Full Stack Web Developer', comp:'Zoho Corporation', loc:'Chennai', cat:'Software Engineering', ctc:'12.0 LPA', desc:'Build scalable enterprise web apps using React, Node.js, and PostgreSQL.'},
+      {id:2, title:'Applied AI & ML Engineer', comp:'AMD India R&D', loc:'Bengaluru', cat:'Data Science & AI', ctc:'19.5 LPA', desc:'Optimize PyTorch & ONNX inference pipelines on heterogeneous compute.'},
+      {id:3, title:'Site Reliability & Cloud Architect', comp:'Freshworks', loc:'Chennai', cat:'Cloud & DevOps', ctc:'16.0 LPA', desc:'Manage multi-region Kubernetes clusters and automated CI/CD.'}
+    ]);
+    let jpApps = dbGet('s5q1_v2_apps', [
+      {applicant:'Anto Chriswin G', role:'Applied AI & ML Engineer (AMD India R&D)', type:'Applied', resume:'Anto_Chriswin_AI_2026.pdf', priv:'Public', status:'Shortlisted'}
+    ]);
+    let jpDirs = dbGet('s5q1_v2_dirs', [
+      {name:'Raghavan Subramanian', comp:'Zoho Corporation', status:'Approved'},
+      {name:'Meenakshi Iyer', comp:'AMD India R&D', status:'Approved'},
+      {name:'Vikram Sethi', comp:'CloudScale Labs', status:'Pending'}
+    ]);
+
+    function renderJp() {
+      const q = document.getElementById('jpQ').value.toLowerCase();
+      const l = document.getElementById('jpLoc').value;
+      const c = document.getElementById('jpCat').value;
+      const list = jpJobs.filter(j => (!q || j.title.toLowerCase().includes(q) || j.comp.toLowerCase().includes(q)) && (!l || j.loc===l) && (!c || j.cat===c));
+      document.getElementById('jpGrid').innerHTML = list.map(j => `
+        <div class="card">
+          <div class="card-header"><h3>${j.title}</h3><span class="badge blue">${j.loc}</span></div>
+          <p><strong>${j.comp}</strong> • <span class="badge">${j.cat}</span></p>
+          <p style="font-size:1.05rem;font-weight:800;color:var(--success);margin:0.4rem 0;">${j.ctc}</p>
+          <p style="font-size:0.84rem;color:var(--slate);margin-bottom:0.75rem;">${j.desc}</p>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn btn-sm btn-success" onclick="applyOrSaveJob(${j.id},'Applied')">Apply Online</button>
+            <button class="btn btn-sm btn-outline" onclick="applyOrSaveJob(${j.id},'Saved')">Save Job</button>
+          </div>
+        </div>`).join('');
+      renderJpTables();
+    }
+    function applyOrSaveJob(id, mode) {
+      const j = jpJobs.find(x=>x.id===id);
+      jpApps.unshift({
+        applicant:document.getElementById('apName').value,
+        role:`${j.title} (${j.comp})`, type:mode,
+        resume:document.getElementById('apRes').value,
+        priv:document.getElementById('apPriv').value.split(' –')[0],
+        status: mode==='Applied' ? 'Resume Sent' : 'Bookmarked'
+      });
+      dbSet('s5q1_v2_apps', jpApps); renderJpTables();
+      toast(mode==='Applied' ? 'Resume dispatched & instant notification sent!' : 'Vacancy saved to dashboard!');
+    }
+    function renderJpTables() {
+      document.getElementById('tblMyApps').innerHTML = jpApps.map(a=>`<tr><td><strong>${a.role}</strong></td><td>${a.type}</td><td><span class="badge green">${a.status}</span></td></tr>`).join('');
+      document.getElementById('tblDirResumes').innerHTML = jpApps.filter(a=>a.type==='Applied').map((a, i)=>`
+        <tr><td>${a.applicant}</td><td>${a.role}</td><td><code>${a.resume}</code></td><td>${a.priv}</td>
+        <td><button class="btn btn-sm btn-success" onclick="a.status='Selected for Final Round';dbSet('s5q1_v2_apps',jpApps);renderJpTables();toast('Candidate selected!');">Select</button></td></tr>`).join('');
+      document.getElementById('tblAdmDirs').innerHTML = jpDirs.map((d, i)=>`
+        <tr><td><strong>${d.name}</strong></td><td>${d.comp}</td><td><span class="badge ${d.status==='Approved'?'green':'yellow'}">${d.status}</span></td>
+        <td>${d.status!=='Approved'?`<button class="btn btn-sm btn-success" onclick="jpDirs[${i}].status='Approved';dbSet('s5q1_v2_dirs',jpDirs);renderJpTables();toast('Director approved!');">Approve Director</button>`:'Verified'}</td></tr>`).join('');
+    }
+    function postDirectorJob() {
+      jpJobs.unshift({id:Date.now(), title:document.getElementById('djTitle').value, comp:document.getElementById('djComp').value, loc:document.getElementById('djLoc').value, cat:document.getElementById('djCat').value, ctc:document.getElementById('djCtc').value, desc:'Newly published corporate opening.'});
+      dbSet('s5q1_v2_jobs', jpJobs); renderJp(); toast('Vacancy published!');
+    }
+    renderJp();
+    
+  </script>
+</body>
+</html>

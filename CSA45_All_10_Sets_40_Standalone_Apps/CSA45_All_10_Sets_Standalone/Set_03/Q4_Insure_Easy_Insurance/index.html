@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insure Easy Digital Insurance Portal | SET 3 – Q4</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Insure Easy Digital Insurance Portal <span class="tag">SET 3 – Q4</span></h1>
+        <p>Side-by-Side Policy Comparison, Personalized Recommendations, Premium & Claim Management, Agent Portal & Admin Approval</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('inCompare',this)">Compare & Buy Insurance Policies</button>
+       <button onclick="switchTab('inUser',this)">User Policies, Claims & SMS Alerts</button>
+       <button onclick="switchTab('inAgent',this)">Agent Portal (Customers, Policies & SMS)</button>
+       <button onclick="switchTab('inAdmin',this)">Admin (Approve Agent Logins)</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="inCompare" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Policy Comparison & Personalized Recommendation Engine</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Filter Category</label><select id="inCat" onchange="renderIns()"><option value="">All Categories</option><option>Health Insurance</option><option>Auto Insurance</option><option>Home Insurance</option></select></div>
+          <div class="fg"><label>Customer Profile for Recommendation</label><select id="inProf" onchange="recommendIns()">
+            <option value="Health Insurance">Family with Parents / Kids</option>
+            <option value="Auto Insurance">Daily Car / Two-Wheeler Commuter</option>
+            <option value="Home Insurance">Independent House / Villa Owner</option>
+          </select></div>
+        </div>
+        <div id="inRecBanner" class="banner"></div>
+        <div class="table-wrap"><table><thead><tr><th>Plan Name</th><th>Category</th><th>Sum Insured</th><th>Annual Premium</th><th>Coverage Highlights</th><th>Action</th></tr></thead><tbody id="tblPolicies"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="inUser" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>My Active Policies & Premium Renewal</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Policy No</th><th>Plan</th><th>Premium</th><th>Status</th><th>Action</th></tr></thead><tbody id="tblUserPols"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>File Insurance Claim & Automated SMS Alerts</h2></div>
+          <div class="form-row">
+            <div class="fg"><label>Policy Number</label><input id="clPol" value="POL-1001"></div>
+            <div class="fg"><label>Claim Amount (₹)</label><input type="number" id="clAmt" value="35000"></div>
+          </div>
+          <div class="fg"><label>Incident / Hospitalization Details</label><input id="clDesc" placeholder="Cashless surgery claim / Windshield replacement"></div>
+          <button class="btn btn-warning" onclick="submitInsClaim()">Submit Claim & Trigger SMS Alert</button>
+          <hr style="margin:1rem 0;border:0;border-top:1px solid var(--border);">
+          <h4>SMS Notification Inbox</h4>
+          <div id="smsBox" style="margin-top:0.5rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="inAgent" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Agent Self-Registration</h3></div>
+          <div class="fg"><label>Agent Full Name</label><input id="agName" placeholder="Vikram Malhotra"></div>
+          <div class="fg"><label>IRDAI License Number</label><input id="agLic" placeholder="IRDAI-2026-8841"></div>
+          <div class="fg"><label>Branch City</label><input id="agCity" value="Chennai"></div>
+          <button class="btn btn-success" onclick="regNewAgent()">Register Agent (Requires Admin Approval)</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Agent Operations: Create Customer & Send SMS Alert</h3></div>
+          <div class="form-row">
+            <div class="fg"><label>Customer Name</label><input id="acCust" placeholder="Meena Sundaram"></div>
+            <div class="fg"><label>Assign Policy</label><select id="acPlan"><option>Family Floater Health Gold (₹14,500)</option><option>Zero-Dep Auto Shield (₹7,200)</option><option>Complete Home Secure (₹4,800)</option></select></div>
+          </div>
+          <button class="btn" onclick="agentEnrollCustomer()">Enroll Customer Policy</button>
+          <hr style="margin:1rem 0;border:0;border-top:1px solid var(--border);">
+          <div class="form-row">
+            <div class="fg"><label>Broadcast SMS Reminder to Policyholders</label><input id="agSmsTxt" value="Alert: Your policy renewal is due next week. Pay online to retain No-Claim Bonus."></div>
+            <div><button class="btn btn-warning" onclick="dispatchAgentSms()">Send SMS Alert</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="inAdmin" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Admin Portal – Approve Agent Logins & View Agent Directory</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Agent Name</th><th>IRDAI License</th><th>City</th><th>Login Status</th><th>Admin Action</th></tr></thead><tbody id="tblAdmAgents"></tbody></table></div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    
+    let insPlans = [
+      {id:'P1', name:'Family Floater Health Gold', cat:'Health Insurance', cover:'₹15 Lakhs', prem:14500, desc:'Cashless network across 10,000+ hospitals, zero co-pay, annual health checkup.'},
+      {id:'P2', name:'Zero-Dep Bumper-to-Bumper Auto Shield', cat:'Auto Insurance', cover:'₹9.5 Lakhs IDV', prem:7200, desc:'100% fiber/metal parts cover, engine protector, 24x7 roadside towing.'},
+      {id:'P3', name:'Complete Home Secure Cover', cat:'Home Insurance', cover:'₹60 Lakhs', prem:4800, desc:'Structure + contents protection against fire, flood, cyclone, and burglary.'}
+    ];
+    let myPols = dbGet('s3q4_v2_upols', [
+      {no:'POL-1001', plan:'Family Floater Health Gold', holder:'Self', prem:14500, status:'Active (Paid)'}
+    ]);
+    let insAgents = dbGet('s3q4_v2_agents', [
+      {name:'Arjun Das', lic:'IRDAI-2024-5521', city:'Chennai', status:'Approved'},
+      {name:'Neha Verma', lic:'IRDAI-2026-7740', city:'Bengaluru', status:'Pending'}
+    ]);
+    let smsLogs = dbGet('s3q4_v2_sms', ['[InsureEasy] Policy POL-1001 is active. Next renewal: Dec 2027.']);
+
+    function recommendIns() {
+      const p = document.getElementById('inProf').value;
+      const plan = insPlans.find(x=>x.cat===p);
+      document.getElementById('inRecBanner').innerHTML = `Personalized Recommendation: <strong>${plan.name}</strong> (${plan.cover} cover @ ₹${plan.prem.toLocaleString()}/yr) – ${plan.desc}`;
+    }
+    function renderIns() {
+      const c = document.getElementById('inCat').value;
+      const list = insPlans.filter(p => !c || p.cat===c);
+      document.getElementById('tblPolicies').innerHTML = list.map(p => `
+        <tr><td><strong>${p.name}</strong></td><td><span class="badge blue">${p.cat}</span></td><td>${p.cover}</td><td>₹${p.prem.toLocaleString()}/yr</td>
+        <td>${p.desc}</td><td><button class="btn btn-sm btn-success" onclick="purchasePolicy('${p.id}')">Buy Online</button></td></tr>`).join('');
+      document.getElementById('tblUserPols').innerHTML = myPols.map(u => `
+        <tr><td><strong>${u.no}</strong></td><td>${u.plan} (${u.holder})</td><td>₹${u.prem.toLocaleString()}</td><td><span class="badge green">${u.status}</span></td>
+        <td><button class="btn btn-sm btn-outline" onclick="toast('Renewal premium paid for ${u.no}!')">Pay Premium</button></td></tr>`).join('');
+      document.getElementById('smsBox').innerHTML = smsLogs.map(s=>`<div class="banner" style="padding:0.5rem 0.75rem;margin-bottom:0.4rem;">${s}</div>`).join('');
+      document.getElementById('tblAdmAgents').innerHTML = insAgents.map((a, i) => `
+        <tr><td><strong>${a.name}</strong></td><td>${a.lic}</td><td>${a.city}</td>
+        <td><span class="badge ${a.status==='Approved'?'green':'yellow'}">${a.status}</span></td>
+        <td>${a.status!=='Approved'?`<button class="btn btn-sm btn-success" onclick="insAgents[${i}].status='Approved';dbSet('s3q4_v2_agents',insAgents);renderIns();toast('Agent login approved!');">Approve Login</button>`:'Verified Agent'}</td></tr>`).join('');
+    }
+    function purchasePolicy(id) {
+      const p = insPlans.find(x=>x.id===id);
+      const no = 'POL-' + Math.floor(1000+Math.random()*9000);
+      myPols.unshift({no, plan:p.name, holder:'Self', prem:p.prem, status:'Active (Paid)'});
+      smsLogs.unshift(`[InsureEasy] Welcome! New policy ${no} (${p.name}) issued.`);
+      dbSet('s3q4_v2_upols', myPols); dbSet('s3q4_v2_sms', smsLogs); renderIns(); toast('Policy purchased & SMS confirmation sent!');
+    }
+    function submitInsClaim() {
+      const msg = `[Claim Alert] Claim for ₹${document.getElementById('clAmt').value} registered under ${document.getElementById('clPol').value}: ${document.getElementById('clDesc').value}`;
+      smsLogs.unshift(msg); dbSet('s3q4_v2_sms', smsLogs); renderIns(); toast('Claim filed & SMS alert received!');
+    }
+    function regNewAgent() {
+      insAgents.push({name:document.getElementById('agName').value, lic:document.getElementById('agLic').value, city:document.getElementById('agCity').value, status:'Pending'});
+      dbSet('s3q4_v2_agents', insAgents); renderIns(); toast('Agent registered! Awaiting Admin approval.');
+    }
+    function agentEnrollCustomer() {
+      const no = 'POL-' + Math.floor(1000+Math.random()*9000);
+      myPols.unshift({no, plan:document.getElementById('acPlan').value, holder:document.getElementById('acCust').value, prem:9500, status:'Agent Enrolled'});
+      dbSet('s3q4_v2_upols', myPols); renderIns(); toast('Customer enrolled by Agent!');
+    }
+    function dispatchAgentSms() {
+      smsLogs.unshift('[Agent SMS] ' + document.getElementById('agSmsTxt').value);
+      dbSet('s3q4_v2_sms', smsLogs); renderIns(); toast('SMS alert sent to policyholder!');
+    }
+    recommendIns(); renderIns();
+    
+  </script>
+</body>
+</html>

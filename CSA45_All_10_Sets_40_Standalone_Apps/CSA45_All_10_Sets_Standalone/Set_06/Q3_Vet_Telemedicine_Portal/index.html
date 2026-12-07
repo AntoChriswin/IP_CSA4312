@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCare Livestock Tele-Consultation Portal | SET 6 – Q3</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>VetCare Livestock Tele-Consultation Portal <span class="tag">SET 6 – Q3</span></h1>
+        <p>Free Govt CVH vs Paid Private Vet Subscription (Bank Transfer / EasyPaisa), Multimedia Animal Symptoms, Prescriptions & Cures</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('vtFarmer',this)">Farmer: Subscribe, Send Symptoms & Reports</button>
+       <button onclick="switchTab('vtDoctor',this)">Vet Doctor: Diagnose, Bank Profile & Payments</button>
+       <button onclick="switchTab('vtCures',this)">Veterinary Cure Library & Livestock News</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="vtFarmer" class="section active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>1. Subscribe to Veterinary Clinic (Govt Free / Private Paid)</h2></div>
+          <div class="fg"><label>Select Veterinary Doctor</label><select id="vtDocSel" onchange="updateVetSub()"></select></div>
+          <div id="vtBankBanner" class="banner"></div>
+          <div class="fg"><label>Payment Gateway (For Private Clinics)</label><select id="vtPayGw"><option>Free Govt CVH Subscription (₹0)</option><option>Direct Bank Transfer (Doctor A/C & IFSC)</option><option>EasyPaisa Mobile Wallet</option></select></div>
+          <button class="btn btn-success" onclick="toast('Subscription & payment verified!')">Activate Veterinary Subscription</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>2. Submit Animal Signs & Symptoms (Video / Audio / Image / Text)</h2></div>
+          <div class="form-row">
+            <div class="fg"><label>Farmer Name</label><input id="vtFName" value="K. Murugesan"></div>
+            <div class="fg"><label>Animal Species & Age</label><input id="vtAnim" value="HF Crossbred Cow (3.5 Yrs)"></div>
+          </div>
+          <div class="fg"><label>Clinical Signs & Symptoms</label><textarea id="vtSymp" rows="2">High fever (104.5°F), nasal discharge, sudden drop in milk yield.</textarea></div>
+          <div class="fg"><label>Attach Media File (Video / Audio / Image)</label><input id="vtMedia" value="cow_breathing_video.mp4"></div>
+          <button class="btn" onclick="submitVetRequest()">Send Symptoms to Doctor</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>My Complaint Status, Vet Reports & Feedback</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Case ID</th><th>Animal</th><th>Symptoms & Media</th><th>Doctor Solution / Cure</th><th>Feedback</th></tr></thead><tbody id="tblVtFarmer"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="vtDoctor" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Doctor Profile & Bank Account Details</h3></div>
+          <div class="fg"><label>Doctor Name</label><input id="vdName" value="Dr. M. Velmurugan (BVSc & AH)"></div>
+          <div class="fg"><label>Clinic Type & Consultation Fee</label><input id="vdFee" value="Private Veterinary Polyclinic – ₹350"></div>
+          <div class="fg"><label>Bank Transfer Information (For Farmer Payments)</label><input id="vdBank" value="SBI A/C: 30991122334 | IFSC: SBIN0001234 | EasyPaisa: 0300-8899112"></div>
+          <button class="btn btn-success" onclick="toast('Doctor profile & bank payment details saved!')">Save Bank Profile</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Farmer Requests & Payment Log</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Case</th><th>Farmer & Animal</th><th>Media & Symptoms</th><th>Post Cure / Solution</th></tr></thead><tbody id="tblVtDoc"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vtCures" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Veterinary Cure & First-Aid Guides</h3></div>
+          <p><strong>1. Foot & Mouth Disease (FMD):</strong> Quarantine affected cattle, wash oral/hoof lesions with 1% potassium permanganate, provide soft green fodder.</p>
+          <p style="margin-top:0.5rem;"><strong>2. Bovine Mastitis:</strong> Frequent udder stripping, warm saline compress, intramammary cephalosporin infusion as prescribed.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Livestock Health Bulletins & News</h3></div>
+          <p><strong>Govt CVH Immunization Camp:</strong> Free Lumpy Skin Disease (LSD) & FMD booster vaccination drive across all block veterinary dispensaries this week.</p>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let vtDocs = [
+      {id:1, name:'Dr. S. Lakshmi – Govt CVH Dispensary (Free)', fee:0, bank:'Government Veterinary Hospital – Zero Consultation Fee'},
+      {id:2, name:'Dr. M. Velmurugan – Private Vet Polyclinic (₹350)', fee:350, bank:'SBI A/C: 30991122334 | IFSC: SBIN0001234 | EasyPaisa: 0300-8899112'}
+    ];
+    let vtCases = dbGet('s6q3_v2_cases', [
+      {id:'VET-301', farmer:'K. Murugesan', animal:'Murrah Buffalo (5 Yrs)', symp:'Hind limb stiffness & reduced feed intake', media:'buffalo_gait.mp4', sol:'Administer Meloxicam 15ml IM once daily for 3 days + mineral mixture.', fb:'5 ★ Recovered fully!'}
+    ]);
+
+    function initVet() {
+      document.getElementById('vtDocSel').innerHTML = vtDocs.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+      updateVetSub(); renderVetTables();
+    }
+    function updateVetSub() {
+      const d = vtDocs.find(x=>x.id===Number(document.getElementById('vtDocSel').value));
+      document.getElementById('vtBankBanner').innerHTML = `<strong>Payment Info:</strong> ${d.bank}`;
+    }
+    function submitVetRequest() {
+      vtCases.unshift({
+        id:'VET-'+Math.floor(100+Math.random()*900),
+        farmer:document.getElementById('vtFName').value,
+        animal:document.getElementById('vtAnim').value,
+        symp:document.getElementById('vtSymp').value,
+        media:document.getElementById('vtMedia').value,
+        sol:'Awaiting veterinary doctor review...', fb:'-'
+      });
+      dbSet('s6q3_v2_cases', vtCases); renderVetTables(); toast('Animal symptoms & media sent to Veterinarian!');
+    }
+    function renderVetTables() {
+      document.getElementById('tblVtFarmer').innerHTML = vtCases.map((c, i) => `
+        <tr><td><strong>${c.id}</strong></td><td>${c.animal}</td><td>${c.symp} <span class="badge blue">${c.media}</span></td><td><strong>${c.sol}</strong></td>
+        <td><button class="btn btn-sm btn-outline" onclick="vtCases[${i}].fb='5 ★ Effective Cure';dbSet('s6q3_v2_cases',vtCases);renderVetTables();">Feedback</button> <small>(${c.fb})</small></td></tr>`).join('');
+      document.getElementById('tblVtDoc').innerHTML = vtCases.map((c, i) => `
+        <tr><td>${c.id}</td><td>${c.farmer}<br><small>${c.animal}</small></td><td>${c.symp} (${c.media})</td>
+        <td><button class="btn btn-sm btn-success" onclick="const s=prompt('Enter veterinary prescription & cure:');if(s){vtCases[${i}].sol=s;dbSet('s6q3_v2_cases',vtCases);renderVetTables();toast('Prescription sent to farmer!');}">Post Solution</button></td></tr>`).join('');
+    }
+    initVet();
+    
+  </script>
+</body>
+</html>

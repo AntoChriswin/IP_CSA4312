@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TANGEDCO Online Electricity Bill Portal | SET 9 – Q1</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>TANGEDCO Online Electricity Bill Portal <span class="tag">SET 9 – Q1</span></h1>
+        <p>Domestic vs Commercial Slab Calculator, Bi-Monthly Billing Duration, ₹10/Day Late Fine Engine, Receipt Download & Auto-Pay</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('ebCust',this)">Customer Dashboard & Payment</button>
+       <button onclick="switchTab('ebAdmin',this)">Admin Tariff Formula & Bi-Monthly Cycle</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="ebCust" class="section active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Current Bi-Monthly Electricity Statement</h2></div>
+          <p><strong>Consumer Service No:</strong> 04-229-019-884 | <strong>Consumer:</strong> S. Venkatesh</p>
+          <p><strong>Bi-Monthly Duration:</strong> <span id="ebCycleLbl">2026-10-01 to 2026-11-30</span></p>
+          <p><strong>Last Date of Payment:</strong> <span id="ebDueLbl">2026-12-05</span></p>
+          <div class="form-row" style="margin-top:0.85rem;">
+            <div class="fg"><label>EB Connection Type</label><select id="ebConn" onchange="computeEbBill()"><option value="domestic">Domestic Tariff</option><option value="commercial">Commercial Tariff</option></select></div>
+            <div class="fg"><label>Units Consumed (kWh)</label><input type="number" id="ebUnits" value="185" oninput="computeEbBill()"></div>
+            <div class="fg"><label>Payment Date</label><input type="date" id="ebPayDt" value="2026-12-07" onchange="computeEbBill()"></div>
+          </div>
+          <div class="receipt-box" id="ebFormulaBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Pay Electricity Bill & Download Receipt</h2></div>
+          <div class="fg"><label>Select Payment Method</label><select id="ebMode"><option>Credit Card</option><option>Debit Card</option><option>Net Banking</option><option>Digital Wallet / UPI</option></select></div>
+          <div class="fg"><label>Payment Reference / UPI ID</label><input value="venkatesh@okicici"></div>
+          <label style="margin-bottom:0.85rem;"><input type="checkbox" checked style="width:auto;" onchange="toast('Auto-pay & SMS/Email bill reminder preference saved!')"> Enable Automatic Payments & SMS/Email Due Reminders</label>
+          <div style="display:flex;gap:0.6rem;">
+            <button class="btn btn-success" onclick="processEbPayment()">Confirm Payment & Email Receipt</button>
+            <button class="btn btn-outline" onclick="window.print()">Download / Print Receipt</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Payment History & Receipts</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Receipt No</th><th>Billing Cycle</th><th>Connection</th><th>Units</th><th>Late Fine</th><th>Total Paid</th><th>Method</th></tr></thead><tbody id="tblEbHist"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="ebAdmin" class="section">
+      <div class="card" style="max-width:720px;margin:auto;">
+        <div class="card-header"><h2>Admin: Update Tariff Slabs, Bi-Monthly Duration & Late Fine Rule</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Domestic 0–100 Units (₹/unit)</label><input type="number" id="dR1" value="1.00" step="0.1"></div>
+          <div class="fg"><label>Domestic 101–200 Units (₹/unit)</label><input type="number" id="dR2" value="2.50" step="0.1"></div>
+          <div class="fg"><label>Domestic >200 Units (₹/unit)</label><input type="number" id="dR3" value="4.00" step="0.1"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Commercial 0–100 Units (₹/unit)</label><input type="number" id="cR1" value="2.00" step="0.1"></div>
+          <div class="fg"><label>Commercial >100 Units (₹/unit)</label><input type="number" id="cR2" value="4.50" step="0.1"></div>
+          <div class="fg"><label>Late Fine per Day After Due Date (₹)</label><input type="number" id="fRate" value="10"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Bi-Monthly Start Date</label><input type="date" id="cStart" value="2026-10-01"></div>
+          <div class="fg"><label>Bi-Monthly End Date</label><input type="date" id="cEnd" value="2026-11-30"></div>
+          <div class="fg"><label>Last Date of Payment</label><input type="date" id="cDue" value="2026-12-05"></div>
+        </div>
+        <button class="btn btn-success" onclick="saveEbAdminConfig()">Apply Tariff Formula & Billing Cycle</button>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let ebHist = dbGet('s9q1_v2_hist', [
+      {id:'EB-9901', cycle:'2026-08-01 to 2026-09-30', conn:'Domestic', units:160, fine:0, total:'250.00', mode:'Net Banking'}
+    ]);
+    let ebEnergy = 0, ebFine = 0, ebGrand = 0;
+
+    function computeEbBill() {
+      const conn = document.getElementById('ebConn').value;
+      const u = Number(document.getElementById('ebUnits').value) || 0;
+      if(conn === 'domestic') {
+        const r1 = Number(document.getElementById('dR1').value);
+        const r2 = Number(document.getElementById('dR2').value);
+        const r3 = Number(document.getElementById('dR3').value);
+        if(u <= 100) ebEnergy = u * r1;
+        else if(u <= 200) ebEnergy = (100 * r1) + ((u - 100) * r2);
+        else ebEnergy = (100 * r1) + (100 * r2) + ((u - 200) * r3);
+      } else {
+        const c1 = Number(document.getElementById('cR1').value);
+        const c2 = Number(document.getElementById('cR2').value);
+        if(u <= 100) ebEnergy = u * c1;
+        else ebEnergy = (100 * c1) + ((u - 100) * c2);
+      }
+      const due = new Date(document.getElementById('cDue').value);
+      const pay = new Date(document.getElementById('ebPayDt').value);
+      const lateDays = Math.max(0, Math.ceil((pay - due)/(1000*60*60*24)));
+      const finePerDay = Number(document.getElementById('fRate').value);
+      ebFine = lateDays * finePerDay;
+      ebGrand = ebEnergy + ebFine;
+      document.getElementById('ebFormulaBox').innerHTML = `<strong>Slab Energy Charge (${conn.toUpperCase()}):</strong> ₹${ebEnergy.toFixed(2)}<br><strong>Late Penalty:</strong> ${lateDays} day(s) × ₹${finePerDay} = <strong>₹${ebFine.toFixed(2)}</strong><br><span style="font-size:1.1rem;color:var(--primary);font-weight:800;">Total Payable Amount: ₹${ebGrand.toFixed(2)}</span>`;
+    }
+    function saveEbAdminConfig() {
+      document.getElementById('ebCycleLbl').textContent = `${document.getElementById('cStart').value} to ${document.getElementById('cEnd').value}`;
+      document.getElementById('ebDueLbl').textContent = document.getElementById('cDue').value;
+      computeEbBill(); toast('Billing formula & bi-monthly schedule updated!');
+    }
+    function processEbPayment() {
+      ebHist.unshift({
+        id:'EB-'+Math.floor(1000+Math.random()*9000),
+        cycle:document.getElementById('ebCycleLbl').textContent,
+        conn:document.getElementById('ebConn').value.toUpperCase(),
+        units:document.getElementById('ebUnits').value,
+        fine:ebFine.toFixed(2), total:ebGrand.toFixed(2),
+        mode:document.getElementById('ebMode').value
+      });
+      dbSet('s9q1_v2_hist', ebHist); renderEbTable(); toast('Payment successful! Receipt emailed & ready for download.');
+    }
+    function renderEbTable() {
+      document.getElementById('tblEbHist').innerHTML = ebHist.map(h=>`<tr><td><strong>${h.id}</strong></td><td>${h.cycle}</td><td>${h.conn}</td><td>${h.units} kWh</td><td>₹${h.fine}</td><td><strong>₹${h.total}</strong></td><td>${h.mode}</td></tr>`).join('');
+    }
+    computeEbBill(); renderEbTable();
+    
+  </script>
+</body>
+</html>

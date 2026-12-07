@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Savvy Gadgets & Electronics Store | SET 3 – Q1</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Tech Savvy Gadgets & Electronics Store <span class="tag">SET 3 – Q1</span></h1>
+        <p>Categorized Gadget Search, Item Details & Reviews Modal, Stock Check, Cart Edit/Remove, Promo Checkout & Order Lifecycle</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('tsShop',this)">Gadget Catalogue & Search</button>
+       <button onclick="switchTab('tsCart',this)">Shopping Cart & Checkout</button>
+       <button onclick="switchTab('tsOrders',this)">Order Status & History</button>
+       <button onclick="switchTab('tsAuth',this)">Account Login / Logout</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="tsShop" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Explore Electronic Gadgets</h2><span class="badge green">Exclusive Promo: Use TECH15 for 15% OFF</span></div>
+        <div class="form-row">
+          <div class="fg"><label>Search Products</label><input id="tsQ" oninput="renderTs()" placeholder="Smartphone, Laptop, Tablet, Buds..."></div>
+          <div class="fg"><label>Category</label><select id="tsCat" onchange="renderTs()"><option value="">All Categories</option><option>Smartphones</option><option>Laptops</option><option>Tablets</option><option>Accessories</option></select></div>
+          <div class="fg"><label>Sort By</label><select id="tsSort" onchange="renderTs()"><option value="def">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+        </div>
+      </div>
+      <div id="tsGrid" class="grid-3"></div>
+    </div>
+
+    <div id="tsCart" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Shopping Cart (Edit Qty / Remove)</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Gadget</th><th>Unit Price</th><th>Qty</th><th>Subtotal</th><th>Remove</th></tr></thead><tbody id="tblTsCart"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Checkout & Seller Transaction Dispatch</h2></div>
+          <div class="fg"><label>Promo Code (TECH15)</label><input id="tsCode" value="TECH15" oninput="renderTsCart()"></div>
+          <div class="fg"><label>Shipping Address</label><textarea id="tsShip" rows="2">No. 42, Velachery Main Road, Chennai - 600042</textarea></div>
+          <div class="fg"><label>Payment Method</label><select><option>Credit / Debit Card</option><option>UPI Instant</option><option>No-Cost EMI</option></select></div>
+          <div class="banner" id="tsBillBox">Total Payable: ₹0</div>
+          <button class="btn btn-success" style="width:100%;" onclick="checkoutTsOrder()">Checkout & Send Order to Seller</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tsOrders" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Order History & Real-Time Fulfillment Pipeline</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Paid Amount</th><th>Order Status</th><th>Simulate Pipeline</th></tr></thead><tbody id="tblTsOrders"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="tsAuth" class="section">
+      <div class="card" style="max-width:440px;margin:auto;">
+        <div class="card-header"><h2>Customer Session</h2></div>
+        <div class="fg"><label>Customer Email</label><input id="tsMail" value="buyer@techsavvy.in"></div>
+        <div class="fg"><label>Password</label><input type="password" value="Tech2026"></div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn" onclick="setSession('Customer: '+document.getElementById('tsMail').value);toast('Logged in!');">Login</button>
+          <button class="btn btn-danger" onclick="setSession('Role: Guest');toast('Logged out!');">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tsModal" class="modal-bg">
+      <div class="modal-box">
+        <div class="card-header"><h3 id="tsMTitle">Product Specifications & Reviews</h3><button class="btn btn-sm btn-danger" onclick="closeModal('tsModal')">Close</button></div>
+        <div id="tsMBody"></div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    
+    let tsProds = [
+      {id:1, name:'ProBook X16 Creator Laptop', cat:'Laptops', price:84999, stock:5, specs:'Intel Core Ultra 7, 16GB LPDDR5X, 1TB Gen4 SSD, 16" 120Hz OLED', reviews:['4.9 ★ – Incredible display and all-day battery!','4.7 ★ – Runs heavy compilation effortlessly.']},
+      {id:2, name:'Apex 5G Pro Smartphone', cat:'Smartphones', price:46999, stock:9, specs:'Snapdragon 8 Gen 3, 256GB UFS 4.0, 50MP Triple OIS Camera, 100W Charge', reviews:['4.8 ★ – Flagship camera performance.']},
+      {id:3, name:'CanvasTab Ultra 12.4"', cat:'Tablets', price:34500, stock:4, specs:'2.8K 144Hz Display, Magnetic Stylus Included, Quad Dolby Speakers', reviews:['4.6 ★ – Best tablet for notes and sketching.']},
+      {id:4, name:'SonicPulse ANC Studio Headphones', cat:'Accessories', price:7999, stock:0, specs:'45dB Hybrid ANC, LDAC Hi-Res Audio, 40-Hour Battery', reviews:['4.7 ★ – Deep bass and super comfortable earcups.']}
+    ];
+    let tsCart = dbGet('s3q1_v2_cart', []);
+    let tsOrders = dbGet('s3q1_v2_orders', [
+      {id:'TS-701', date:'2026-12-03', items:'Apex 5G Pro Smartphone (x1)', total:39949, status:'Shipped'}
+    ]);
+
+    function renderTs() {
+      const q = document.getElementById('tsQ').value.toLowerCase();
+      const cat = document.getElementById('tsCat').value;
+      const sort = document.getElementById('tsSort').value;
+      let list = tsProds.filter(p => (!q || p.name.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q)) && (!cat || p.cat===cat));
+      if(sort==='low') list.sort((a,b)=>a.price-b.price);
+      if(sort==='high') list.sort((a,b)=>b.price-a.price);
+      document.getElementById('tsGrid').innerHTML = list.map(p => `
+        <div class="card">
+          <div class="card-header"><h3>${p.name}</h3><span class="badge blue">${p.cat}</span></div>
+          <p style="font-size:1.15rem;font-weight:800;color:var(--primary);">₹${p.price.toLocaleString()}</p>
+          <p style="margin:0.4rem 0;"><span class="badge ${p.stock>0?'green':'red'}">${p.stock>0?'In Stock ('+p.stock+' units)':'Out of Stock'}</span></p>
+          <p style="font-size:0.84rem;color:var(--slate);margin-bottom:0.75rem;">${p.specs}</p>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn btn-sm btn-outline" onclick="viewTsModal(${p.id})">Details & Reviews</button>
+            <button class="btn btn-sm btn-success" onclick="addTsToCart(${p.id})" ${p.stock<=0?'disabled':''}>Add to Cart</button>
+          </div>
+        </div>`).join('');
+      renderTsCart(); renderTsOrders();
+    }
+    function viewTsModal(id) {
+      const p = tsProds.find(x=>x.id===id);
+      document.getElementById('tsMTitle').textContent = p.name;
+      document.getElementById('tsMBody').innerHTML = `<p><strong>Price:</strong> ₹${p.price.toLocaleString()} | <strong>Availability:</strong> ${p.stock} units</p><p style="margin:0.6rem 0;"><strong>Full Specifications:</strong> ${p.specs}</p><h4>Verified Buyer Reviews:</h4>${p.reviews.map(r=>`<p style="margin-top:0.3rem;">• ${r}</p>`).join('')}`;
+      openModal('tsModal');
+    }
+    function addTsToCart(id) {
+      const p = tsProds.find(x=>x.id===id);
+      const ex = tsCart.find(x=>x.id===id);
+      if(ex) { if(ex.qty < p.stock) ex.qty++; else return toast('Max available stock reached!', 'warn'); }
+      else tsCart.push({id:p.id, name:p.name, price:p.price, qty:1, max:p.stock});
+      dbSet('s3q1_v2_cart', tsCart); renderTsCart(); toast('Added to cart!');
+    }
+    function renderTsCart() {
+      let sub = 0;
+      document.getElementById('tblTsCart').innerHTML = tsCart.map((c, i) => {
+        sub += c.price * c.qty;
+        return `<tr><td><strong>${c.name}</strong></td><td>₹${c.price.toLocaleString()}</td>
+          <td><input type="number" min="1" max="${c.max}" value="${c.qty}" style="width:65px;" onchange="tsCart[${i}].qty=Math.min(${c.max},Math.max(1,Number(this.value)));dbSet('s3q1_v2_cart',tsCart);renderTsCart();"></td>
+          <td>₹${(c.price*c.qty).toLocaleString()}</td><td><button class="btn btn-sm btn-danger" onclick="tsCart.splice(${i},1);dbSet('s3q1_v2_cart',tsCart);renderTsCart();">Remove</button></td></tr>`;
+      }).join('');
+      const hasPromo = document.getElementById('tsCode').value.trim().toUpperCase()==='TECH15';
+      const disc = hasPromo ? Math.round(sub*0.15) : 0;
+      const finalAmt = sub - disc;
+      document.getElementById('tsBillBox').innerHTML = `Subtotal: ₹${sub.toLocaleString()} | Discount: -₹${disc.toLocaleString()} | <strong>Final Total: ₹${finalAmt.toLocaleString()}</strong>`;
+    }
+    function checkoutTsOrder() {
+      if(tsCart.length===0) return toast('Cart is empty!', 'error');
+      let sub = tsCart.reduce((s,x)=>s+x.price*x.qty, 0);
+      const hasPromo = document.getElementById('tsCode').value.trim().toUpperCase()==='TECH15';
+      const finalAmt = hasPromo ? Math.round(sub*0.85) : sub;
+      tsOrders.unshift({id:'TS-'+Math.floor(100+Math.random()*900), date:'2026-12-07', items:tsCart.map(x=>`${x.name} (x${x.qty})`).join(', '), total:finalAmt, status:'Order Sent to Seller'});
+      tsCart = []; dbSet('s3q1_v2_cart', tsCart); dbSet('s3q1_v2_orders', tsOrders);
+      renderTsCart(); renderTsOrders(); toast('Order checked out & emailed to seller!');
+    }
+    function renderTsOrders() {
+      const stages = ['Order Sent to Seller', 'Confirmed & Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+      document.getElementById('tblTsOrders').innerHTML = tsOrders.map((o, i) => `
+        <tr><td><strong>${o.id}</strong></td><td>${o.date}</td><td>${o.items}</td><td>₹${o.total.toLocaleString()}</td>
+        <td><span class="badge green">${o.status}</span></td>
+        <td><button class="btn btn-sm btn-outline" onclick="const idx=stages.indexOf(tsOrders[${i}].status);tsOrders[${i}].status=stages[Math.min(stages.length-1,idx+1)];dbSet('s3q1_v2_orders',tsOrders);renderTsOrders();">Next Status</button></td></tr>`).join('');
+    }
+    renderTs();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artistry Hub – Emily Harris Official Portfolio | SET 7 – Q4</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Artistry Hub – Emily Harris Official Portfolio <span class="tag">SET 7 – Q4</span></h1>
+        <p>Curated Visual Art, Music & Writings Portfolio, Biography & Exhibitions, Discography/Bibliography, Media Gallery & Print Store</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('ahPort',this)">Interactive Portfolio (Art, Music & Writings)</button>
+       <button onclick="switchTab('ahBio',this)">About Emily, Discography & Bibliography</button>
+       <button onclick="switchTab('ahMedia',this)">Media Gallery & Artist Blog</button>
+       <button onclick="switchTab('ahStore',this)">Prints Store & Booking Inquiries</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="ahPort" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Emily Harris – Multidisciplinary Works</h2></div>
+        <div class="form-row" style="max-width:420px;">
+          <div class="fg"><label>Filter Artistic Medium</label><select id="ahMed" onchange="renderArt()"><option value="">All Creative Works</option><option>Oil & Canvas Painting</option><option>Sculpture & Installation</option><option>Ambient Music Composition</option><option>Poetry & Literary Excerpts</option></select></div>
+        </div>
+      </div>
+      <div id="artCardsGrid" class="grid-2"></div>
+    </div>
+
+    <div id="ahBio" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Biography, Influences & Exhibitions</h2></div>
+          <p><strong>Emily Harris</strong> (b. 1988, St Ives) is a contemporary visual artist, electro-acoustic composer, and essayist whose work explores coastal light, memory, and ecological resonance.</p>
+          <p style="margin-top:0.5rem;"><strong>Artistic Influences:</strong> J.M.W. Turner, Hilma af Klint, Claude Debussy, Brian Eno.</p>
+          <p style="margin-top:0.5rem;"><strong>Major Exhibitions:</strong> Tate Modern London (2023), Palais de Tokyo Paris (2024), Mori Art Museum Tokyo (2025).</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Discography & Bibliography Catalog</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Format</th><th>Release Year</th><th>Catalog Identifier</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Chromatic Echoes</strong></td><td>Hardcover Art Monograph</td><td>2024</td><td><code>ISBN 978-1-84994-812-3</code></td></tr>
+            <tr><td><strong>Nocturnes in Glass</strong></td><td>Vinyl & Digital Studio Album</td><td>2025</td><td><code>ISRC US-AH1-25-00412</code></td></tr>
+            <tr><td><strong>Letters from the Tide</strong></td><td>Illustrated Essay Anthology</td><td>2026</td><td><code>ISBN 978-0-500-02619-9</code></td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ahMedia" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Studio Documentary & Live Audio/Video Session</h3></div>
+          <div style="background:var(--dark);color:#fff;padding:2.2rem 1.5rem;border-radius:10px;text-align:center;">
+            <p style="font-size:1.1rem;font-weight:700;">▶ Documentary Feature: "Pigment & Resonance"</p>
+            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:0.4rem;">Recorded live at Porthmeor Studio, Cornwall (22:15 HD)</p>
+            <button class="btn btn-sm btn-success" style="margin-top:0.85rem;" onclick="toast('Playing studio session audio/video stream...')">Play Studio Session</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Artist Blog & Upcoming Exhibitions</h3></div>
+          <div class="banner"><strong>Dec 20, 2026 – Winter Solstice Solo Show:</strong> Opening night at Serpentine Gallery Pavilion, London.</div>
+          <p style="font-size:0.88rem;color:var(--slate);"><strong>Studio Journal Entry:</strong> "Working with natural ultramarine and raw linen this autumn has reshaped how I score accompanying cello harmonics."</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="ahStore" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Signed Archival Prints & Publications Store</h3></div>
+          <div class="banner" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><strong>"Solstice Over Cornwall" Giclée Print (24×36 in)</strong> – ₹4,800</span>
+            <button class="btn btn-sm btn-success" onclick="toast('Signed archival print ordered!')">Buy Print</button>
+          </div>
+          <div class="banner" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><strong>"Chromatic Echoes" Signed Monograph</strong> – ₹2,900</span>
+            <button class="btn btn-sm btn-success" onclick="toast('Signed monograph ordered!')">Buy Book</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Commission, Exhibition & Fan Contact Form</h3></div>
+          <div class="fg"><label>Name / Gallery</label><input placeholder="Curator / Collector Name"></div>
+          <div class="fg"><label>Inquiry Subject</label><select><option>Exhibition & Curatorial Booking</option><option>Private Commission Inquiry</option><option>Collector / Fan Message</option></select></div>
+          <div class="fg"><label>Message</label><textarea rows="2"></textarea></div>
+          <button class="btn" onclick="toast('Message dispatched to Emily Harris Studio!')">Send Message</button>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    const artWorks = [
+      {title:'Solstice Over Cornwall', med:'Oil & Canvas Painting', year:'2025', idCode:'CAT-2025-01', desc:'Oil and cold wax on Belgian linen capturing twilight reflections across Atlantic tidal pools.'},
+      {title:'Resonance VII (Light & Bronze)', med:'Sculpture & Installation', year:'2026', idCode:'CAT-2026-04', desc:'Interactive spatial sound-and-bronze sculpture exhibited at Mori Art Museum, Tokyo.'},
+      {title:'Rain on Cedar (Acoustic Excerpt)', med:'Ambient Music Composition', year:'2025', idCode:'ISRC US-AH1-25-09', desc:'4-minute felt piano, solo cello, and coastal field recording composition.'},
+      {title:'Notes on Silence (Literary Excerpt)', med:'Poetry & Literary Excerpts', year:'2026', idCode:'ISBN 978-0-500-02619', desc:'Excerpt: "Every brushstroke is a quiet negotiation between memory and the horizon line."'}
+    ];
+    function renderArt() {
+      const m = document.getElementById('ahMed').value;
+      const list = artWorks.filter(a => !m || a.med===m);
+      document.getElementById('artCardsGrid').innerHTML = list.map(a => `
+        <div class="card">
+          <div class="card-header"><h3>${a.title}</h3><span class="badge blue">${a.med}</span></div>
+          <p><span class="badge">${a.year}</span> • <code>${a.idCode}</code></p>
+          <p style="font-size:0.88rem;color:var(--slate);margin:0.65rem 0 0.85rem;">${a.desc}</p>
+          <button class="btn btn-sm btn-outline" onclick="toast('Opening high-resolution gallery & audio excerpt for ${a.title}')">Inspect High-Res / Play Excerpt</button>
+        </div>`).join('');
+    }
+    renderArt();
+    
+  </script>
+</body>
+</html>

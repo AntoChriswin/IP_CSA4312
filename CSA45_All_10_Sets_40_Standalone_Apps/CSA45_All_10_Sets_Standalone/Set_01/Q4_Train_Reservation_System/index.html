@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Railways E-Ticketing & PNR Portal | SET 1 – Q4</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .seat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 0.75rem 0; }
+    .seat-btn { padding: 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 700; font-size: 0.78rem; cursor: pointer; text-align: center; background: #f8fafc; }
+    .seat-btn.selected { background: var(--success); color: #fff; border-color: var(--success); }
+    .seat-btn.booked { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; cursor: not-allowed; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Indian Railways E-Ticketing & PNR Portal <span class="tag">SET 1 – Q4</span></h1>
+        <p>Validated Passenger Login, Train Search, Unique PNR Generator, Confirmed/RAC/WL Checker, Print Ticket & Rule-Based Cancellation</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('tSearch',this)">Train Search & Reservation</button>
+       <button onclick="switchTab('tPnr',this)">PNR Status & My Tickets (Print / Cancel)</button>
+       <button onclick="switchTab('tAuth',this)">Passenger Login (Validated)</button>
+       <button onclick="switchTab('tAdmin',this)">Railway Admin Panel</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="tSearch" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Search Trains by Origin, Destination, Date & Class</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Origin Station</label><input id="trFrom" value="Chennai Central (MAS)"></div>
+          <div class="fg"><label>Destination Station</label><input id="trTo" value="Bengaluru (SBC)"></div>
+          <div class="fg"><label>Journey Date</label><input type="date" id="trDate" value="2026-12-16"></div>
+          <div class="fg"><label>Travel Class</label><select id="trClass"><option value="1">SL – Sleeper (1.0x)</option><option value="1.6">CC – AC Chair Car (1.6x)</option><option value="2.2">3A – AC 3 Tier (2.2x)</option><option value="3.1">2A – AC 2 Tier (3.1x)</option></select></div>
+          <div><button class="btn" onclick="renderTrains()">Search Trains</button></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Train No & Name</th><th>Route</th><th>Dep / Arr</th><th>Live Quota Status</th><th>Base Fare</th><th>Action</th></tr></thead><tbody id="tblTrains"></tbody></table></div>
+      </div>
+
+      <div class="card" id="trBookBox" style="display:none;">
+        <div class="card-header"><h2>Passenger Details & Payment Gateway</h2></div>
+        <div id="trSelInfo" class="banner"></div>
+        <div class="form-row">
+          <div class="fg"><label>Passenger Full Name</label><input id="tpName" value="Deepak Narayanan"></div>
+          <div class="fg"><label>Age</label><input type="number" id="tpAge" value="31"></div>
+          <div class="fg"><label>Berth / Seat Preference</label><select id="tpBerth"><option>Lower Berth / Window</option><option>Middle Berth</option><option>Upper Berth</option><option>Side Lower</option></select></div>
+          <div class="fg"><label>Payment Gateway</label><select><option>IRCTC iPay UPI</option><option>Debit / Credit Card</option><option>Net Banking</option></select></div>
+        </div>
+        <button class="btn btn-success" onclick="bookTrainTicket()">Pay & Generate 10-Digit PNR</button>
+      </div>
+    </div>
+
+    <div id="tPnr" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Live PNR Status Enquiry (Confirmed / RAC / Waiting List)</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Enter 10-Digit PNR Number</label><input id="pnrInput" placeholder="e.g. 4628190432"></div>
+          <div><button class="btn" onclick="lookupPnr()">Get PNR Status</button></div>
+        </div>
+        <div id="pnrOutput"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>My Booked Tickets & Rule-Based Refund Cancellation</h2><span class="badge blue">Rules: CNF = 80% Refund | RAC = 90% Refund | WL = 95% Refund</span></div>
+        <div class="table-wrap"><table><thead><tr><th>PNR</th><th>Train</th><th>Date</th><th>Passenger</th><th>Class</th><th>Status</th><th>Fare</th><th>Actions</th></tr></thead><tbody id="tblTrainTix"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="tAuth" class="section">
+      <div class="card" style="max-width:460px;margin:auto;">
+        <div class="card-header"><h2>Passenger Login (Strict Validation)</h2></div>
+        <div class="fg"><label>Username (Alphanumeric, min 4 chars)</label><input id="trUser" placeholder="deepak_99"></div>
+        <div class="fg"><label>Password (Min 6 chars + 1 number)</label><input type="password" id="trPass" placeholder="Train2026"></div>
+        <button class="btn" onclick="validatePassengerLogin()">Authenticate Passenger</button>
+      </div>
+    </div>
+
+    <div id="tAdmin" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Railway Admin – Manage Train Schedules & Seat Inventory</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Train No</label><input id="atNo" value="12607"></div>
+          <div class="fg"><label>Train Name</label><input id="atName" value="Lalbagh Superfast Express"></div>
+          <div class="fg"><label>Origin</label><input id="atFrom" value="Chennai Central (MAS)"></div>
+          <div class="fg"><label>Destination</label><input id="atTo" value="Bengaluru (SBC)"></div>
+          <div class="fg"><label>Quota Seats (+CNF / 0..-4 RAC / <-4 WL)</label><input type="number" id="atQuota" value="10"></div>
+          <div class="fg"><label>Base Fare (₹)</label><input type="number" id="atFare" value="420"></div>
+          <div><button class="btn btn-success" onclick="addTrainSchedule()">Add Train</button></div>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    
+    let trains = dbGet('s1q4_v2_trains', [
+      {no:'12007', name:'MGR Chennai Central – Mysuru Shatabdi', from:'Chennai Central (MAS)', to:'Bengaluru (SBC)', time:'06:00 / 10:50', quota:14, fare:650},
+      {no:'12639', name:'Brindavan Superfast Express', from:'Chennai Central (MAS)', to:'Bengaluru (SBC)', time:'07:50 / 13:40', quota:-2, fare:380},
+      {no:'12657', name:'Chennai – Bengaluru Mail', from:'Chennai Central (MAS)', to:'Bengaluru (SBC)', time:'22:50 / 04:35', quota:-7, fare:450}
+    ]);
+    let trBookings = dbGet('s1q4_v2_tix', [
+      {pnr:'4628190432', train:'12007 Shatabdi Express', date:'2026-12-16', passenger:'Deepak Narayanan (31)', cls:'CC – AC Chair Car', status:'Confirmed (C4 / 22)', fare:1040}
+    ]);
+    let curTrain = null;
+
+    function formatQuota(q) {
+      if(q > 0) return `<span class="badge green">AVAILABLE ${q}</span>`;
+      if(q >= -4) return `<span class="badge yellow">RAC ${Math.abs(q)+1}</span>`;
+      return `<span class="badge red">GNWL ${Math.abs(q)-4}</span>`;
+    }
+    function renderTrains() {
+      const f = document.getElementById('trFrom').value.toLowerCase();
+      const t = document.getElementById('trTo').value.toLowerCase();
+      const list = trains.filter(x => (!f || x.from.toLowerCase().includes(f)) && (!t || x.to.toLowerCase().includes(t)));
+      document.getElementById('tblTrains').innerHTML = list.map(tr => `
+        <tr><td><strong>${tr.no}</strong> – ${tr.name}</td><td>${tr.from} → ${tr.to}</td><td>${tr.time}</td>
+        <td>${formatQuota(tr.quota)}</td><td>₹${tr.fare}</td>
+        <td><button class="btn btn-sm" onclick="startTrainReserve('${tr.no}')">Book Ticket</button></td></tr>`).join('');
+      renderTrainTickets();
+    }
+    function startTrainReserve(no) {
+      curTrain = trains.find(x=>x.no===no);
+      const sel = document.getElementById('trClass');
+      const total = Math.round(curTrain.fare * Number(sel.value));
+      document.getElementById('trBookBox').style.display='block';
+      document.getElementById('trSelInfo').innerHTML = `Reserving: <strong>${curTrain.no} ${curTrain.name}</strong> | Class: ${sel.options[sel.selectedIndex].text} | Total Fare: <strong>₹${total}</strong>`;
+    }
+    function bookTrainTicket() {
+      if(!curTrain) return;
+      const sel = document.getElementById('trClass');
+      const clsLabel = sel.options[sel.selectedIndex].text.split(' (')[0];
+      const total = Math.round(curTrain.fare * Number(sel.value));
+      let statusStr = curTrain.quota > 0 ? `Confirmed (B2 / ${10 + curTrain.quota})` : (curTrain.quota >= -4 ? `RAC ${Math.abs(curTrain.quota)+1}` : `Waiting List WL/${Math.abs(curTrain.quota)-4}`);
+      curTrain.quota--;
+      const pnr = String(Math.floor(4100000000 + Math.random()*5800000000));
+      trBookings.unshift({
+        pnr, train:`${curTrain.no} ${curTrain.name}`, date:document.getElementById('trDate').value,
+        passenger:`${document.getElementById('tpName').value} (${document.getElementById('tpAge').value})`,
+        cls:clsLabel, status:statusStr, fare:total
+      });
+      dbSet('s1q4_v2_trains', trains); dbSet('s1q4_v2_tix', trBookings);
+      document.getElementById('trBookBox').style.display='none';
+      renderTrains(); toast(`Ticket Reserved! PNR: ${pnr} | Status: ${statusStr}`);
+    }
+    function lookupPnr() {
+      const q = document.getElementById('pnrInput').value.trim();
+      const b = trBookings.find(x=>x.pnr===q);
+      document.getElementById('pnrOutput').innerHTML = b ? `<div class="receipt-box"><strong>PNR:</strong> ${b.pnr} | <strong>Train:</strong> ${b.train} (${b.date})<br><strong>Passenger:</strong> ${b.passenger} | <strong>Class:</strong> ${b.cls}<br><strong>Current Chart Status:</strong> <span class="badge green">${b.status}</span></div>` : `<div class="banner" style="background:var(--danger-bg);color:var(--danger);border-color:var(--danger);">PNR Number not found in Indian Railways database.</div>`;
+    }
+    function renderTrainTickets() {
+      document.getElementById('tblTrainTix').innerHTML = trBookings.map(b => `
+        <tr><td><strong>${b.pnr}</strong></td><td>${b.train}</td><td>${b.date}</td><td>${b.passenger}</td><td>${b.cls}</td>
+        <td><span class="badge ${b.status.startsWith('Confirmed')?'green':(b.status.startsWith('Cancelled')?'red':'yellow')}">${b.status}</span></td><td>₹${b.fare}</td>
+        <td><button class="btn btn-sm btn-outline" onclick="window.print()">Print</button>
+        ${!b.status.startsWith('Cancelled')?`<button class="btn btn-sm btn-danger" onclick="cancelTrainTix('${b.pnr}')">Cancel</button>`:''}</td></tr>`).join('');
+    }
+    function cancelTrainTix(pnr) {
+      const b = trBookings.find(x=>x.pnr===pnr);
+      if(!b) return;
+      let pct = b.status.startsWith('Confirmed') ? 0.80 : (b.status.startsWith('RAC') ? 0.90 : 0.95);
+      const refund = Math.round(b.fare * pct);
+      b.status = `Cancelled (Refund ₹${refund})`;
+      dbSet('s1q4_v2_tix', trBookings); renderTrainTickets();
+      toast(`Ticket Cancelled! Refund (${pct*100}% rule): ₹${refund}`);
+    }
+    function validatePassengerLogin() {
+      const u = document.getElementById('trUser').value.trim();
+      const p = document.getElementById('trPass').value;
+      if(!/^[a-zA-Z0-9_]{4,}$/.test(u)) return toast('Username must be at least 4 alphanumeric characters!', 'error');
+      if(p.length < 6 || !/\d/.test(p)) return toast('Password must be >=6 chars and include at least 1 digit!', 'error');
+      setSession('Passenger: ' + u);
+      toast('Passenger credentials verified!');
+    }
+    function addTrainSchedule() {
+      trains.push({no:document.getElementById('atNo').value, name:document.getElementById('atName').value, from:document.getElementById('atFrom').value, to:document.getElementById('atTo').value, time:'15:30 / 21:15', quota:Number(document.getElementById('atQuota').value), fare:Number(document.getElementById('atFare').value)});
+      dbSet('s1q4_v2_trains', trains); renderTrains(); toast('Train schedule added!');
+    }
+    renderTrains();
+    
+  </script>
+</body>
+</html>

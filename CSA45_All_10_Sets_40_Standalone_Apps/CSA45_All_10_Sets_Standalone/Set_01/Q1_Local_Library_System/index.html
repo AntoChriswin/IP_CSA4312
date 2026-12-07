@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Academic Library System | SET 1 – Q1</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .seat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 0.75rem 0; }
+    .seat-btn { padding: 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 700; font-size: 0.78rem; cursor: pointer; text-align: center; background: #f8fafc; }
+    .seat-btn.selected { background: var(--success); color: #fff; border-color: var(--success); }
+    .seat-btn.booked { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; cursor: not-allowed; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Central Academic Library System <span class="tag">SET 1 – Q1</span></h1>
+        <p>Catalog Search, Book Details Modal, Student Borrow History, Fine Calculator, Study Materials & Librarian Admin</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('cat',this)">Book Catalog & Study Materials</button>
+       <button onclick="switchTab('student',this)">Student Dashboard (Borrow, Fines & Profile)</button>
+       <button onclick="switchTab('auth',this)">Student Login / Register</button>
+       <button onclick="switchTab('admin',this)">Librarian Admin Panel</button>
+       <button onclick="switchTab('contact',this)">Contact & Book Request</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="cat" class="section active">
+      <div class="grid-4">
+        <div class="kpi"><div class="val" id="kpiBooks">0</div><div class="lbl">Total Titles</div></div>
+        <div class="kpi"><div class="val" id="kpiCopies">0</div><div class="lbl">Available Copies</div></div>
+        <div class="kpi"><div class="val" id="kpiMats">0</div><div class="lbl">Study Materials</div></div>
+        <div class="kpi"><div class="val" id="kpiActiveIss">0</div><div class="lbl">Active Loans</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Library Book Catalog Search</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Search Title / Author / ISBN</label><input id="qBook" oninput="renderLib()" placeholder="Search by title, author, or ISBN..."></div>
+          <div class="fg"><label>Department / Category</label><select id="qCat" onchange="renderLib()"><option value="">All Categories</option><option>Computer Science</option><option>Electronics</option><option>Mechanical</option><option>Mathematics</option></select></div>
+          <div class="fg"><label>Availability</label><select id="qAvail" onchange="renderLib()"><option value="">All</option><option value="yes">Available Now</option></select></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>ISBN</th><th>Title & Author</th><th>Category</th><th>Shelf</th><th>Copies</th><th>Actions</th></tr></thead><tbody id="tblBooks"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Academic Study Materials (Year & Semester Wise)</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Filter Year</label><select id="fYear" onchange="renderLib()"><option value="">All Years</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+          <div class="fg"><label>Filter Semester</label><select id="fSem" onchange="renderLib()"><option value="">All Semesters</option><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select></div>
+          <div class="fg"><label>Subject Keyword</label><input id="fSub" oninput="renderLib()" placeholder="e.g. Internet Programming"></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Subject Name</th><th>Year</th><th>Semester</th><th>Format</th><th>Download</th></tr></thead><tbody id="tblMats"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="student" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Student Profile</h2><button class="btn btn-sm btn-outline" onclick="editProfile()">Edit Profile</button></div>
+          <div id="stuProfileBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Library Fine & Dues Summary</h2></div>
+          <div class="kpi" style="border:none;box-shadow:none;"><div class="val" style="color:var(--danger);" id="stuFineTotal">₹0</div><div class="lbl">Total Unpaid Fine (₹10/day overdue)</div></div>
+          <button class="btn btn-success" style="width:100%;" onclick="payStudentFines()">Pay All Pending Fines Online</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>My Borrow History (Issue Date, Expiry Date & Overdue Fine)</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Loan ID</th><th>Book Title</th><th>Issue Date</th><th>Expiry Date</th><th>Return Status</th><th>Fine (₹)</th></tr></thead><tbody id="tblMyBorrows"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="auth" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Student Login</h2></div>
+          <div class="fg"><label>Register No or Email</label><input id="lUser" value="192324093"></div>
+          <div class="fg"><label>Password</label><input type="password" id="lPass" value="pass123"></div>
+          <button class="btn" onclick="doStuLogin()">Login to Student Portal</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>New Student Registration</h2></div>
+          <div class="fg"><label>Full Name</label><input id="rName" placeholder="Anto Chriswin G"></div>
+          <div class="form-row">
+            <div class="fg"><label>Register No</label><input id="rReg" placeholder="192324093"></div>
+            <div class="fg"><label>Department</label><input id="rDept" value="AI & DS"></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>College Email</label><input id="rEmail" placeholder="student@simats.edu"></div>
+            <div class="fg"><label>Password</label><input type="password" id="rPass" value="pass123"></div>
+          </div>
+          <button class="btn btn-success" onclick="doStuRegister()">Create Student Account</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin" class="section">
+      <div class="card" id="admLockCard">
+        <div class="card-header"><h2>Librarian Admin Authentication</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Librarian Username</label><input id="admU" value="librarian"></div>
+          <div class="fg"><label>Password</label><input type="password" id="admP" value="admin123"></div>
+          <div><button class="btn" onclick="unlockLibAdmin()">Login as Librarian</button></div>
+        </div>
+      </div>
+      <div id="admWorkArea" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Add / Update Book Inventory</h3></div>
+            <input type="hidden" id="editIsbn">
+            <div class="form-row">
+              <div class="fg"><label>ISBN</label><input id="bIsbn" placeholder="978-81-203-4512"></div>
+              <div class="fg"><label>Book Title</label><input id="bTitle" placeholder="Web Technologies"></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Author</label><input id="bAuth" placeholder="Uttam K. Roy"></div>
+              <div class="fg"><label>Category</label><select id="bCat"><option>Computer Science</option><option>Electronics</option><option>Mechanical</option><option>Mathematics</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Shelf No</label><input id="bShelf" value="CS-R4"></div>
+              <div class="fg"><label>Total Copies</label><input type="number" id="bCop" value="5"></div>
+            </div>
+            <div class="fg"><label>Synopsis / Book Details</label><textarea id="bDesc" rows="2"></textarea></div>
+            <button class="btn btn-success" onclick="saveBookRecord()">Save Book</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Issue Book to Student & Upload Study Material</h3></div>
+            <div class="form-row">
+              <div class="fg"><label>Student Reg No</label><input id="issReg" value="192324093"></div>
+              <div class="fg"><label>Select Book</label><select id="issBookSel"></select></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Issue Date</label><input type="date" id="issDt" value="2026-12-07"></div>
+              <div class="fg"><label>Expiry Date</label><input type="date" id="expDt" value="2026-12-21"></div>
+              <div><button class="btn" onclick="issueBookToStu()">Issue Book</button></div>
+            </div>
+            <hr style="margin:1rem 0;border:0;border-top:1px solid var(--border);">
+            <div class="form-row">
+              <div class="fg"><label>Sub Code & Name</label><input id="mName" placeholder="CSA45 Internet Programming"></div>
+              <div class="fg"><label>Year</label><select id="mYr"><option>1st Year</option><option>2nd Year</option><option selected>3rd Year</option><option>4th Year</option></select></div>
+              <div class="fg"><label>Semester</label><select id="mSm"><option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option><option selected>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option></select></div>
+              <div><button class="btn btn-success" onclick="uploadStudyMat()">Upload Material</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Manage Books (Update / Delete)</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>ISBN</th><th>Title</th><th>Author</th><th>Copies</th><th>Actions</th></tr></thead><tbody id="admBooksTbl"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Manage Issued Loans, Return Status & Make Fine</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Loan ID</th><th>Reg No</th><th>Book</th><th>Issue Date</th><th>Exp Date</th><th>Status</th><th>Fine (₹)</th><th>Actions</th></tr></thead><tbody id="admLoansTbl"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="contact" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Contact Librarian / Request New Book</h2></div>
+          <div class="fg"><label>Your Name</label><input id="cNm" value="Anto Chriswin G"></div>
+          <div class="fg"><label>Email</label><input id="cEm" value="student@simats.edu"></div>
+          <div class="fg"><label>Subject</label><select><option>New Book Procurement Request</option><option>Fine Dispute / Renewal</option><option>Digital Material Access</option></select></div>
+          <div class="fg"><label>Message</label><textarea id="cTx" rows="3" placeholder="Enter details..."></textarea></div>
+          <button class="btn" onclick="submitContact()">Submit Inquiry</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Submitted Inquiries Log</h2></div>
+          <div id="contactLogBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bookModal" class="modal-bg">
+      <div class="modal-box">
+        <div class="card-header"><h3 id="bmTitle">Book Details</h3><button class="btn btn-sm btn-danger" onclick="closeModal('bookModal')">Close</button></div>
+        <div id="bmBody"></div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    
+    let books = dbGet('s1q1_v2_books', [
+      {isbn:'978-0134685991', title:'Effective Java (3rd Edition)', author:'Joshua Bloch', cat:'Computer Science', shelf:'CS-A1', copies:4, desc:'Definitive guide to Java best practices, concurrency, lambdas, and generics.'},
+      {isbn:'978-8120345126', title:'Internet & Web Technologies', author:'Uttam K. Roy', cat:'Computer Science', shelf:'CS-B3', copies:6, desc:'Covers HTML5, CSS3, JavaScript, XML, Servlets, JSP, PHP, and AJAX.'},
+      {isbn:'978-0262046305', title:'Introduction to Algorithms (CLRS)', author:'Thomas H. Cormen', cat:'Computer Science', shelf:'CS-A4', copies:2, desc:'Comprehensive textbook on algorithm design, graph theory, and dynamic programming.'},
+      {isbn:'978-0071072724', title:'Digital Signal Processing', author:'John G. Proakis', cat:'Electronics', shelf:'EC-C2', copies:3, desc:'Discrete-time signals, Z-transforms, DFT/FFT, and digital filter design.'}
+    ]);
+    let mats = dbGet('s1q1_v2_mats', [
+      {code:'CSA45', name:'Internet Programming Complete Lab & Notes', year:'3rd Year', sem:'Sem 5', fmt:'PDF (4.2 MB)'},
+      {code:'CS3301', name:'Data Structures & Algorithms Question Bank', year:'2nd Year', sem:'Sem 3', fmt:'PDF (2.8 MB)'},
+      {code:'AI4701', name:'Deep Learning & Neural Networks Lecture Slides', year:'4th Year', sem:'Sem 7', fmt:'ZIP (11.5 MB)'}
+    ]);
+    let students = dbGet('s1q1_v2_stus', [
+      {reg:'192324093', name:'Anto Chriswin G', dept:'AI & DS', email:'anto@simats.edu', pass:'pass123'}
+    ]);
+    let curStu = students[0];
+    let loans = dbGet('s1q1_v2_loans', [
+      {id:'LN-1001', reg:'192324093', isbn:'978-8120345126', title:'Internet & Web Technologies', issue:'2026-11-18', exp:'2026-12-02', status:'Overdue', fine:50}
+    ]);
+    let inquiries = dbGet('s1q1_v2_inq', ['[192324093] Requested latest edition of Designing Data-Intensive Applications.']);
+
+    function renderLib() {
+      const q = document.getElementById('qBook').value.toLowerCase();
+      const cat = document.getElementById('qCat').value;
+      const av = document.getElementById('qAvail').value;
+      const fBooks = books.filter(b => (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.isbn.includes(q)) && (!cat || b.cat===cat) && (!av || b.copies>0));
+      document.getElementById('tblBooks').innerHTML = fBooks.map(b => `
+        <tr><td><code>${b.isbn}</code></td><td><strong>${b.title}</strong><br><small style="color:var(--muted)">by ${b.author}</small></td>
+        <td><span class="badge blue">${b.cat}</span></td><td>${b.shelf}</td>
+        <td><span class="badge ${b.copies>0?'green':'red'}">${b.copies} avail</span></td>
+        <td><button class="btn btn-sm" onclick="openBookDetail('${b.isbn}')">Details</button>
+        <button class="btn btn-sm btn-success" onclick="quickBorrow('${b.isbn}')" ${b.copies<=0?'disabled':''}>Borrow</button></td></tr>`).join('');
+
+      const fy = document.getElementById('fYear').value;
+      const fs = document.getElementById('fSem').value;
+      const fsub = document.getElementById('fSub').value.toLowerCase();
+      const fMats = mats.filter(m => (!fy || m.year===fy) && (!fs || m.sem===fs) && (!fsub || m.name.toLowerCase().includes(fsub) || m.code.toLowerCase().includes(fsub)));
+      document.getElementById('tblMats').innerHTML = fMats.map(m => `
+        <tr><td><strong>${m.code}</strong></td><td>${m.name}</td><td>${m.year}</td><td>${m.sem}</td><td>${m.fmt}</td>
+        <td><button class="btn btn-sm btn-success" onclick="downloadMat('${m.code}','${m.name}')">Download</button></td></tr>`).join('');
+
+      document.getElementById('kpiBooks').textContent = books.length;
+      document.getElementById('kpiCopies').textContent = books.reduce((s,b)=>s+b.copies, 0);
+      document.getElementById('kpiMats').textContent = mats.length;
+      document.getElementById('kpiActiveIss').textContent = loans.filter(l=>l.status!=='Returned').length;
+
+      document.getElementById('admBooksTbl').innerHTML = books.map(b => `
+        <tr><td>${b.isbn}</td><td>${b.title}</td><td>${b.author}</td><td>${b.copies}</td>
+        <td><button class="btn btn-sm btn-warning" onclick="loadEditBook('${b.isbn}')">Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="delBook('${b.isbn}')">Delete</button></td></tr>`).join('');
+      document.getElementById('issBookSel').innerHTML = books.filter(b=>b.copies>0).map(b=>`<option value="${b.isbn}">${b.title} (${b.copies} left)</option>`).join('');
+      renderLoansAndStudent();
+    }
+
+    function openBookDetail(isbn) {
+      const b = books.find(x=>x.isbn===isbn);
+      document.getElementById('bmTitle').textContent = b.title;
+      document.getElementById('bmBody').innerHTML = `<p><strong>ISBN:</strong> ${b.isbn}</p><p><strong>Author:</strong> ${b.author}</p><p><strong>Category:</strong> ${b.cat} | <strong>Shelf:</strong> ${b.shelf}</p><p style="margin-top:0.75rem;">${b.desc}</p>`;
+      openModal('bookModal');
+    }
+    function quickBorrow(isbn) {
+      if(!curStu) return toast('Please login as student first!', 'error');
+      const b = books.find(x=>x.isbn===isbn);
+      if(!b || b.copies<=0) return toast('No copies available!', 'error');
+      b.copies--;
+      loans.unshift({id:'LN-'+Math.floor(1000+Math.random()*9000), reg:curStu.reg, isbn:b.isbn, title:b.title, issue:'2026-12-07', exp:'2026-12-21', status:'Issued', fine:0});
+      dbSet('s1q1_v2_books', books); dbSet('s1q1_v2_loans', loans);
+      renderLib(); toast(`Borrowed "${b.title}"! Due Date: 2026-12-21`);
+    }
+    function downloadMat(code, name) {
+      const blob = new Blob([`CSA45 Study Material: ${code} - ${name}\nGenerated from Library Digital Repository.`], {type:'text/plain'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${code}_Material.txt`; a.click();
+      toast(`Downloaded ${code} material!`);
+    }
+    function renderLoansAndStudent() {
+      if(curStu) {
+        setSession(`Student: ${curStu.name} (${curStu.reg})`);
+        document.getElementById('stuProfileBox').innerHTML = `<p><strong>Name:</strong> ${curStu.name}</p><p><strong>Register No:</strong> ${curStu.reg}</p><p><strong>Department:</strong> ${curStu.dept}</p><p><strong>Email:</strong> ${curStu.email}</p>`;
+        const myL = loans.filter(l=>l.reg===curStu.reg);
+        let fineSum = 0;
+        document.getElementById('tblMyBorrows').innerHTML = myL.map(l => {
+          if(l.status!=='Returned') fineSum += Number(l.fine);
+          return `<tr><td>${l.id}</td><td>${l.title}</td><td>${l.issue}</td><td>${l.exp}</td>
+            <td><span class="badge ${l.status==='Returned'?'green':(l.status==='Overdue'?'red':'yellow')}">${l.status}</span></td><td>₹${l.fine}</td></tr>`;
+        }).join('');
+        document.getElementById('stuFineTotal').textContent = '₹' + fineSum;
+      }
+      document.getElementById('admLoansTbl').innerHTML = loans.map(l => `
+        <tr><td>${l.id}</td><td>${l.reg}</td><td>${l.title}</td><td>${l.issue}</td><td>${l.exp}</td>
+        <td><span class="badge ${l.status==='Returned'?'green':'yellow'}">${l.status}</span></td><td>₹${l.fine}</td>
+        <td><button class="btn btn-sm btn-success" onclick="returnBook('${l.id}')">Mark Returned</button>
+        <button class="btn btn-sm btn-danger" onclick="imposeFine('${l.id}')">+₹25 Fine</button></td></tr>`).join('');
+      document.getElementById('contactLogBox').innerHTML = inquiries.map(x=>`<div class="banner">${x}</div>`).join('');
+    }
+    function doStuLogin() {
+      const u = document.getElementById('lUser').value.trim();
+      const p = document.getElementById('lPass').value;
+      const found = students.find(s=>(s.reg===u || s.email===u) && s.pass===p);
+      if(!found) return toast('Invalid student credentials!', 'error');
+      curStu = found; renderLoansAndStudent(); toast('Logged in as ' + found.name);
+    }
+    function doStuRegister() {
+      const st = {name:document.getElementById('rName').value, reg:document.getElementById('rReg').value, dept:document.getElementById('rDept').value, email:document.getElementById('rEmail').value, pass:document.getElementById('rPass').value};
+      if(!st.name || !st.reg) return toast('Name & Register No required!', 'error');
+      students.push(st); dbSet('s1q1_v2_stus', students); curStu = st; renderLoansAndStudent(); toast('Student registered & logged in!');
+    }
+    function editProfile() {
+      const n = prompt('Update Full Name:', curStu.name);
+      if(n) { curStu.name = n; dbSet('s1q1_v2_stus', students); renderLoansAndStudent(); toast('Profile updated!'); }
+    }
+    function payStudentFines() {
+      loans.forEach(l => { if(l.reg===curStu.reg) l.fine = 0; });
+      dbSet('s1q1_v2_loans', loans); renderLoansAndStudent(); toast('All pending fines paid!');
+    }
+    function unlockLibAdmin() {
+      if(document.getElementById('admU').value==='librarian' && document.getElementById('admP').value==='admin123') {
+        document.getElementById('admLockCard').style.display='none';
+        document.getElementById('admWorkArea').style.display='block';
+        setSession('Role: Librarian Administrator');
+        toast('Librarian Admin Panel Unlocked!');
+      } else toast('Invalid Librarian credentials!', 'error');
+    }
+    function saveBookRecord() {
+      const oldIsbn = document.getElementById('editIsbn').value;
+      const obj = {isbn:document.getElementById('bIsbn').value, title:document.getElementById('bTitle').value, author:document.getElementById('bAuth').value, cat:document.getElementById('bCat').value, shelf:document.getElementById('bShelf').value, copies:Number(document.getElementById('bCop').value), desc:document.getElementById('bDesc').value};
+      if(!obj.isbn || !obj.title) return toast('ISBN & Title required!', 'error');
+      if(oldIsbn) { const i = books.findIndex(x=>x.isbn===oldIsbn); books[i]=obj; }
+      else books.push(obj);
+      document.getElementById('editIsbn').value='';
+      dbSet('s1q1_v2_books', books); renderLib(); toast('Book inventory updated!');
+    }
+    function loadEditBook(isbn) {
+      const b = books.find(x=>x.isbn===isbn);
+      document.getElementById('editIsbn').value=b.isbn; document.getElementById('bIsbn').value=b.isbn; document.getElementById('bTitle').value=b.title; document.getElementById('bAuth').value=b.author; document.getElementById('bCat').value=b.cat; document.getElementById('bShelf').value=b.shelf; document.getElementById('bCop').value=b.copies; document.getElementById('bDesc').value=b.desc;
+    }
+    function delBook(isbn) { books = books.filter(x=>x.isbn!==isbn); dbSet('s1q1_v2_books', books); renderLib(); toast('Book removed'); }
+    function issueBookToStu() {
+      const isbn = document.getElementById('issBookSel').value;
+      const b = books.find(x=>x.isbn===isbn);
+      if(!b || b.copies<=0) return toast('Unavailable!', 'error');
+      b.copies--;
+      loans.unshift({id:'LN-'+Math.floor(1000+Math.random()*9000), reg:document.getElementById('issReg').value, isbn, title:b.title, issue:document.getElementById('issDt').value, exp:document.getElementById('expDt').value, status:'Issued', fine:0});
+      dbSet('s1q1_v2_books', books); dbSet('s1q1_v2_loans', loans); renderLib(); toast('Book issued!');
+    }
+    function returnBook(id) {
+      const l = loans.find(x=>x.id===id);
+      if(l && l.status!=='Returned') {
+        l.status='Returned';
+        const b = books.find(x=>x.isbn===l.isbn); if(b) b.copies++;
+        dbSet('s1q1_v2_books', books); dbSet('s1q1_v2_loans', loans); renderLib(); toast('Return recorded!');
+      }
+    }
+    function imposeFine(id) {
+      const l = loans.find(x=>x.id===id);
+      if(l) { l.fine += 25; l.status='Overdue'; dbSet('s1q1_v2_loans', loans); renderLib(); toast('Fine updated!'); }
+    }
+    function uploadStudyMat() {
+      const raw = document.getElementById('mName').value.trim();
+      if(!raw) return toast('Enter subject code & name', 'error');
+      const parts = raw.split(' ');
+      mats.unshift({code:parts[0], name:parts.slice(1).join(' ')||raw, year:document.getElementById('mYr').value, sem:document.getElementById('mSm').value, fmt:'PDF (3.1 MB)'});
+      dbSet('s1q1_v2_mats', mats); renderLib(); toast('Study material published!');
+    }
+    function submitContact() {
+      inquiries.unshift(`[${document.getElementById('cNm').value}] ${document.getElementById('cTx').value}`);
+      dbSet('s1q1_v2_inq', inquiries); renderLoansAndStudent(); toast('Inquiry sent!');
+    }
+    renderLib();
+    
+  </script>
+</body>
+</html>

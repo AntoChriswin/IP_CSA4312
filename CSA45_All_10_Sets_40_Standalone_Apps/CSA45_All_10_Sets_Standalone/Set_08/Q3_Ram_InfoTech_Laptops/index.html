@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ram InfoTech Laptop Sales, Service & Rentals | SET 8 – Q3</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Ram InfoTech Laptop Sales, Service & Rentals <span class="tag">SET 8 – Q3</span></h1>
+        <p>Laptop Online Store & Live Stock, Service Center Repair Scheduler & Troubleshooting Guides, Rental Agreement & Customer Logs</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('riStore',this)">Online Laptop Store & Shop Stock</button>
+       <button onclick="switchTab('riServ',this)">Service Center, Tracking & Guides</button>
+       <button onclick="switchTab('riRent',this)">Laptop Rental Agreement</button>
+       <button onclick="switchTab('riAdmin',this)">Admin Stock & Customer Logs</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="riStore" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Ram InfoTech – Laptops & Workstations Catalogue</h2><span class="badge blue">Live Shop Inventory Synced</span></div>
+      </div>
+      <div id="riGrid" class="grid-3"></div>
+    </div>
+
+    <div id="riServ" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Schedule Laptop Repair / Service</h2></div>
+          <div class="fg"><label>Customer Name</label><input id="rsName" value="Arjun Krishnan"></div>
+          <div class="fg"><label>Laptop Brand & Model</label><input id="rsMod" value="Dell Latitude 5430"></div>
+          <div class="fg"><label>Hardware / Software Issue</label><input id="rsIss" value="Battery replacement & thermal paste servicing"></div>
+          <button class="btn btn-success" onclick="scheduleLaptopRepair()">Book Service Appointment</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Troubleshooting Guides & Live Service Status</h2></div>
+          <div class="banner"><strong>Quick Guide:</strong> Thermal throttling? Clean intake vents and switch Windows Power Mode to Balanced. Boot failure? Run BIOS hardware diagnostics (F12).</div>
+          <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Customer & Model</th><th>Issue</th><th>Status</th></tr></thead><tbody id="tblRiServ"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="riRent" class="section">
+      <div class="card" style="max-width:620px;margin:auto;">
+        <div class="card-header"><h2>Generate Corporate / Student Laptop Rental Agreement</h2></div>
+        <div class="fg"><label>Lessee Name / Organization</label><input id="rrLessee" value="NextGen Cloud Labs Pvt Ltd"></div>
+        <div class="form-row">
+          <div class="fg"><label>Laptop Configuration</label><select id="rrCfg"><option value="2500">Core i7 / 16GB RAM / 512GB NVMe (₹2,500/mo)</option><option value="4500">MacBook Air M3 / 16GB / 512GB (₹4,500/mo)</option></select></div>
+          <div class="fg"><label>Quantity</label><input type="number" id="rrQty" value="2" min="1"></div>
+          <div class="fg"><label>Tenure (Months)</label><input type="number" id="rrMos" value="6" min="1"></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.8rem;">Agreement Terms: Zero-downtime swap warranty included. Refundable security deposit returned upon hardware inspection.</p>
+        <button class="btn" onclick="createRentalAgreement()">Sign & Generate Rental Agreement</button>
+      </div>
+    </div>
+
+    <div id="riAdmin" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Admin: Customer Purchase, Service & Rental Master Log</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Transaction Type</th><th>Configuration / Details</th><th>Amount / Status</th></tr></thead><tbody id="tblRiLogs"></tbody></table></div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    
+    let riLaptops = dbGet('s8q3_v2_laps', [
+      {id:1, model:'Lenovo ThinkPad T14 Gen 4', cfg:'Intel Core i7-1355U • 16GB LPDDR5 • 512GB Gen4 SSD • 14" IPS', price:88500, stock:5, rev:'4.9 ★'},
+      {id:2, model:'HP Victus 15 RTX Gaming Laptop', cfg:'AMD Ryzen 7 7840HS • 16GB DDR5 • RTX 4050 6GB • 144Hz', price:76900, stock:7, rev:'4.7 ★'},
+      {id:3, model:'Apple MacBook Air 13" M3', cfg:'Apple M3 8-Core • 16GB Unified Memory • 512GB SSD', price:114900, stock:4, rev:'4.9 ★'}
+    ]);
+    let riLogs = dbGet('s8q3_v2_logs', [
+      {cust:'R. Karthik', type:'Sales Purchase', detail:'Lenovo ThinkPad T14 Gen 4', status:'₹88,500 (Paid)'},
+      {cust:'Arjun Krishnan', type:'Service Center', detail:'Dell Latitude 5430 – Battery & Thermal Service', status:'Diagnostics Complete'}
+    ]);
+
+    function renderRi() {
+      document.getElementById('riGrid').innerHTML = riLaptops.map((l, i) => `
+        <div class="card">
+          <div class="card-header"><h3>${l.model}</h3><span class="badge green">${l.rev}</span></div>
+          <p style="font-size:0.84rem;color:var(--slate);">${l.cfg}</p>
+          <p style="font-size:1.1rem;font-weight:800;color:var(--primary);margin:0.5rem 0;">₹${l.price.toLocaleString()} <small style="font-weight:400;color:var(--success)">(${l.stock} in shop stock)</small></p>
+          <button class="btn btn-sm btn-success" style="width:100%;" onclick="buyRiLaptop(${i})" ${l.stock<=0?'disabled':''}>Purchase Laptop</button>
+        </div>`).join('');
+      document.getElementById('tblRiServ').innerHTML = riLogs.filter(x=>x.type==='Service Center').map((s, i)=>`<tr><td>SRV-${201+i}</td><td><strong>${s.cust}</strong></td><td>${s.detail}</td><td><span class="badge yellow">${s.status}</span></td></tr>`).join('');
+      document.getElementById('tblRiLogs').innerHTML = riLogs.map(l=>`<tr><td><strong>${l.cust}</strong></td><td><span class="badge blue">${l.type}</span></td><td>${l.detail}</td><td>${l.status}</td></tr>`).join('');
+    }
+    function buyRiLaptop(i) {
+      riLaptops[i].stock--;
+      riLogs.unshift({cust:'Store Customer', type:'Sales Purchase', detail:riLaptops[i].model, status:`₹${riLaptops[i].price.toLocaleString()} (Paid)`});
+      dbSet('s8q3_v2_laps', riLaptops); dbSet('s8q3_v2_logs', riLogs); renderRi(); toast('Laptop purchased & stock updated!');
+    }
+    function scheduleLaptopRepair() {
+      riLogs.unshift({cust:document.getElementById('rsName').value, type:'Service Center', detail:`${document.getElementById('rsMod').value} – ${document.getElementById('rsIss').value}`, status:'Scheduled'});
+      dbSet('s8q3_v2_logs', riLogs); renderRi(); toast('Service ticket created!');
+    }
+    function createRentalAgreement() {
+      const sel = document.getElementById('rrCfg');
+      const rate = Number(sel.value);
+      const qty = Number(document.getElementById('rrQty').value);
+      const mos = Number(document.getElementById('rrMos').value);
+      const tot = rate * qty * mos;
+      riLogs.unshift({cust:document.getElementById('rrLessee').value, type:'Rental Agreement', detail:`${sel.options[sel.selectedIndex].text.split(' (')[0]} (x${qty} for ${mos} mos)`, status:`₹${tot.toLocaleString()} Active`});
+      dbSet('s8q3_v2_logs', riLogs); renderRi(); toast('Rental agreement signed & archived!');
+    }
+    renderRi();
+    
+  </script>
+</body>
+</html>

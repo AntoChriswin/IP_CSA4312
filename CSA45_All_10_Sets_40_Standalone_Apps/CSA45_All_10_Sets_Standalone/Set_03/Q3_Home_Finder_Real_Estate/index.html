@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Finder Real Estate & Land Portal | SET 3 – Q3</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Home Finder Real Estate & Land Portal <span class="tag">SET 3 – Q3</span></h1>
+        <p>Property & Land Search, Interactive Neighborhood Map, Favorites, Viewing/Booking Scheduler, Mortgage & Valuation Calculators</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('hfExplore',this)">Search Properties & Map</button>
+       <button onclick="switchTab('hfSaved',this)">Saved Favorites & Property Bookings</button>
+       <button onclick="switchTab('hfCalc',this)">Mortgage EMI & Valuation Tools</button>
+       <button onclick="switchTab('hfList',this)">Post Property Listing</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="hfExplore" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Search Houses, Apartments & Approved Lands</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Locality / Area</label><input id="hfArea" oninput="renderHf()" placeholder="OMR, ECR, Anna Nagar, Tambaram..."></div>
+          <div class="fg"><label>Property Type</label><select id="hfType" onchange="renderHf()"><option value="">All Types</option><option>Luxury Villa / House</option><option>Apartment</option><option>Residential Land / Plot</option><option>Commercial Space</option></select></div>
+          <div class="fg"><label>Max Budget (₹ Lakhs)</label><input type="number" id="hfMax" value="250" oninput="renderHf()"></div>
+        </div>
+      </div>
+      <div id="hfGrid" class="grid-3"></div>
+      <div class="card">
+        <div class="card-header"><h3>Interactive Neighborhood & Connectivity Map</h3><span class="badge blue" id="mapFocusLbl">Focused: Chennai Metro</span></div>
+        <iframe id="hfMapFrame" width="100%" height="260" style="border:0;border-radius:8px;" src="https://maps.google.com/maps?q=Chennai&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+
+    <div id="hfSaved" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>My Saved Favorite Listings</h2></div>
+          <div id="hfFavBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Scheduled Property Viewings & Plot Bookings</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Property</th><th>Visit / Booking Date</th><th>Agent</th><th>Status</th></tr></thead><tbody id="tblHfViews"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hfCalc" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Home Loan Mortgage EMI Calculator</h2></div>
+          <div class="fg"><label>Principal Loan Amount (₹)</label><input type="number" id="mLoan" value="6000000" oninput="calcMortgage()"></div>
+          <div class="form-row">
+            <div class="fg"><label>Interest Rate (% p.a.)</label><input type="number" id="mRate" value="8.5" step="0.1" oninput="calcMortgage()"></div>
+            <div class="fg"><label>Tenure (Years)</label><input type="number" id="mYears" value="20" oninput="calcMortgage()"></div>
+          </div>
+          <div class="receipt-box" id="emiBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Instant Property Valuation Estimator</h2></div>
+          <div class="fg"><label>Built-up / Plot Area (Sq. Ft.)</label><input type="number" id="vArea" value="1650" oninput="calcValuation()"></div>
+          <div class="fg"><label>Micro-Market Zone</label><select id="vZone" onchange="calcValuation()">
+            <option value="11500">Prime City Center – Anna Nagar / Adyar (₹11,500/sqft)</option>
+            <option value="6800" selected>IT Corridor – OMR / Sholinganallur (₹6,800/sqft)</option>
+            <option value="3600">Suburban DTCP Plot – Tambaram / Guduvanchery (₹3,600/sqft)</option>
+          </select></div>
+          <div class="receipt-box" id="valBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hfList" class="section">
+      <div class="card" style="max-width:600px;margin:auto;">
+        <div class="card-header"><h2>List a New House or Land Parcel</h2></div>
+        <div class="fg"><label>Listing Title</label><input id="npTitle" placeholder="4BHK Independent Duplex House"></div>
+        <div class="form-row">
+          <div class="fg"><label>Locality</label><input id="npLoc" value="Porur, Chennai"></div>
+          <div class="fg"><label>Type</label><select id="npType"><option>Luxury Villa / House</option><option>Apartment</option><option>Residential Land / Plot</option><option>Commercial Space</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Price (₹ Lakhs)</label><input type="number" id="npPrice" value="110"></div>
+          <div class="fg"><label>Area (Sq. Ft.)</label><input id="npArea" value="2100 sqft"></div>
+        </div>
+        <div class="fg"><label>Amenities & Highlights</label><input id="npAmen" value="Gated Community, Borewell, Covered Parking, Vasthu Compliant"></div>
+        <button class="btn btn-success" onclick="publishProperty()">Publish Property Listing</button>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    
+    let properties = dbGet('s3q3_v2_props', [
+      {id:1, title:'4BHK Coastal Breeze Villa', loc:'ECR Neelankarai, Chennai', type:'Luxury Villa / House', price:185, area:'3100 sqft', amen:'Private Lawn, 2 Covered Parks, Solar Power, 24/7 Security', agent:'Suresh (+91 98401 11223)'},
+      {id:2, title:'Skyline Tech Corridor 3BHK Flat', loc:'OMR Sholinganallur, Chennai', type:'Apartment', price:88, area:'1480 sqft', amen:'Clubhouse, Infinity Pool, EV Charging, Gym', agent:'Kavitha (+91 98401 44556)'},
+      {id:3, title:'CMDA & RERA Approved Corner Plot', loc:'Tambaram East, Chennai', type:'Residential Land / Plot', price:52, area:'1800 sqft', amen:'40ft Blacktop Road, Avenue Trees, Ready for Construction', agent:'Rajesh (+91 98401 77889)'}
+    ]);
+    let favList = dbGet('s3q3_v2_favs', ['4BHK Coastal Breeze Villa (ECR Neelankarai, Chennai)']);
+    let propBookings = dbGet('s3q3_v2_books', [
+      {id:'HF-301', prop:'Skyline Tech Corridor 3BHK Flat', date:'2026-12-14', agent:'Kavitha (+91 98401 44556)', status:'Site Visit Confirmed'}
+    ]);
+
+    function renderHf() {
+      const a = document.getElementById('hfArea').value.toLowerCase();
+      const t = document.getElementById('hfType').value;
+      const m = Number(document.getElementById('hfMax').value) || 9999;
+      const list = properties.filter(p => (!a || p.loc.toLowerCase().includes(a) || p.title.toLowerCase().includes(a)) && (!t || p.type===t) && p.price<=m);
+      document.getElementById('hfGrid').innerHTML = list.map(p => `
+        <div class="card">
+          <div class="card-header"><h3>${p.title}</h3><span class="badge blue">${p.type}</span></div>
+          <p style="font-size:1.15rem;font-weight:800;color:var(--primary);">₹${p.price} Lakhs <small style="font-weight:400;color:var(--muted)">(${p.area})</small></p>
+          <p style="margin:0.35rem 0;"><strong>Location:</strong> ${p.loc}</p>
+          <p style="font-size:0.84rem;color:var(--slate);margin-bottom:0.4rem;">Amenities: ${p.amen}</p>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Agent: ${p.agent}</p>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-success" onclick="bookPropViewing(${p.id})">Book / Schedule Visit</button>
+            <button class="btn btn-sm btn-warning" onclick="addPropFav('${p.title} (${p.loc})')">♥ Save</button>
+            <button class="btn btn-sm btn-outline" onclick="centerPropMap('${p.loc}')">Explore Map</button>
+          </div>
+        </div>`).join('');
+      renderFavsAndViews();
+    }
+    function centerPropMap(loc) {
+      document.getElementById('mapFocusLbl').textContent = 'Focused: ' + loc;
+      document.getElementById('hfMapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(loc)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      toast('Map centered on ' + loc);
+    }
+    function addPropFav(lbl) {
+      if(!favList.includes(lbl)) { favList.push(lbl); dbSet('s3q3_v2_favs', favList); renderFavsAndViews(); }
+      toast('Saved to favorites!');
+    }
+    function bookPropViewing(id) {
+      const p = properties.find(x=>x.id===id);
+      const dt = prompt('Enter preferred visit / token booking date (YYYY-MM-DD):', '2026-12-18');
+      if(dt) {
+        propBookings.unshift({id:'HF-'+Math.floor(100+Math.random()*900), prop:p.title, date:dt, agent:p.agent, status:'Scheduled & Agent Notified'});
+        dbSet('s3q3_v2_books', propBookings); renderFavsAndViews(); toast('Property viewing booked!');
+      }
+    }
+    function renderFavsAndViews() {
+      document.getElementById('hfFavBox').innerHTML = favList.map((f, i)=>`<div class="banner" style="display:flex;justify-content:space-between;align-items:center;"><span>${f}</span><button class="btn btn-sm btn-danger" onclick="favList.splice(${i},1);dbSet('s3q3_v2_favs',favList);renderFavsAndViews();">Remove</button></div>`).join('');
+      document.getElementById('tblHfViews').innerHTML = propBookings.map(v=>`<tr><td><strong>${v.id}</strong></td><td>${v.prop}</td><td>${v.date}</td><td>${v.agent}</td><td><span class="badge green">${v.status}</span></td></tr>`).join('');
+    }
+    function calcMortgage() {
+      const P = Number(document.getElementById('mLoan').value);
+      const r = Number(document.getElementById('mRate').value) / 12 / 100;
+      const n = Number(document.getElementById('mYears').value) * 12;
+      const emi = Math.round((P * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1));
+      const totalPay = emi * n;
+      document.getElementById('emiBox').innerHTML = `<strong>Monthly EMI:</strong> ₹${emi.toLocaleString()}<br><strong>Total Interest Payable:</strong> ₹${(totalPay - P).toLocaleString()}<br><strong>Total Repayment:</strong> ₹${totalPay.toLocaleString()}`;
+    }
+    function calcValuation() {
+      const area = Number(document.getElementById('vArea').value);
+      const rate = Number(document.getElementById('vZone').value);
+      const val = area * rate;
+      document.getElementById('valBox').innerHTML = `<strong>Estimated Fair Market Value:</strong> ₹${val.toLocaleString()} (₹${(val/100000).toFixed(2)} Lakhs)<br><small>Includes guideline registration & locality appreciation index.</small>`;
+    }
+    function publishProperty() {
+      properties.unshift({id:Date.now(), title:document.getElementById('npTitle').value, loc:document.getElementById('npLoc').value, type:document.getElementById('npType').value, price:Number(document.getElementById('npPrice').value), area:document.getElementById('npArea').value, amen:document.getElementById('npAmen').value, agent:'Direct Owner (+91 98400 00111)'});
+      dbSet('s3q3_v2_props', properties); renderHf(); toast('Property published!');
+    }
+    renderHf(); calcMortgage(); calcValuation();
+    
+  </script>
+</body>
+</html>

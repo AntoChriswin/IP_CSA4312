@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Horizon Hotel & Resort Booking | SET 1 – Q2</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1320px; margin: 0 auto; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.6rem; }
+    .brand .tag { background: rgba(255,255,255,0.2); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .session-bar { display: flex; align-items: center; gap: 0.75rem; background: rgba(15,23,42,0.45); padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.15); }
+    nav { max-width: 1320px; margin: 0.9rem auto 0; display: flex; flex-wrap: wrap; gap: 0.45rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.85rem; }
+    nav button { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    nav button:hover { background: rgba(255,255,255,0.22); }
+    nav button.active { background: #ffffff; color: var(--primary); border-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .section { display: none; animation: fadeUp 0.25s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem; gap: 0.5rem; flex-wrap: wrap; }
+    .card-header h2, .card-header h3 { font-size: 1.08rem; color: var(--dark); font-weight: 700; }
+    .kpi { text-align: center; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi .val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.2rem; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; margin-bottom: 0.85rem; }
+    .form-row > .fg { flex: 1; min-width: 160px; margin-bottom: 0; }
+    .fg { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--slate); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; color: var(--dark); background: #fff; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    input[readonly] { background: #f8fafc; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-success { background: var(--success); } .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; } .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); } .btn-danger:hover { background: #b91c1c; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); } .btn-outline:hover { background: var(--primary-bg); }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--slate); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover { background: #f8fafc; }
+    .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: var(--slate); }
+    .badge.green { background: var(--success-bg); color: #065f46; }
+    .badge.red { background: var(--danger-bg); color: #991b1b; }
+    .badge.yellow { background: var(--warning-bg); color: #92400e; }
+    .badge.blue { background: var(--primary-bg); color: var(--primary); }
+    .banner { padding: 0.8rem 1rem; border-radius: 8px; background: var(--primary-bg); color: var(--primary); border-left: 4px solid var(--primary); font-size: 0.88rem; margin-bottom: 1rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: none; max-width: 420px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .seat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 0.75rem 0; }
+    .seat-btn { padding: 0.45rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 700; font-size: 0.78rem; cursor: pointer; text-align: center; background: #f8fafc; }
+    .seat-btn.selected { background: var(--success); color: #fff; border-color: var(--success); }
+    .seat-btn.booked { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; cursor: not-allowed; }
+    .receipt-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 1.25rem; background: #f8fafc; margin-top: 0.75rem; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+    @media print { header, nav, .no-print, footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #000; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Grand Horizon Hotel & Resort Booking <span class="tag">SET 1 – Q2</span></h1>
+        <p>Availability Checker, Payment Gateway, 3-Day Pre-Arrival Change/Cancel Policy, Reviews, Room Guide, Q&A & Privacy Policy</p>
+      </div>
+      <div class="session-bar" id="sessionBar">Role: Guest / Demo Active</div>
+    </div>
+    <nav id="mainNav"><button class="active" onclick="switchTab('hSearch',this)">Search & Book Rooms</button>
+       <button onclick="switchTab('hMyBook',this)">My Bookings (3-Day Rule) & Reviews</button>
+       <button onclick="switchTab('hProf',this)">Guest Registration & Profile</button>
+       <button onclick="switchTab('hGuide',this)">Room Types, Q&A, Travel Guide & Policy</button>
+       <button onclick="switchTab('hAdmin',this)">Hotel Administrator</button></nav>
+  </header>
+  <main>
+    <div id="toast" class="toast"></div>
+    
+    <div id="hSearch" class="section active">
+      <div class="card">
+        <div class="card-header"><h2>Check Room Availability & Rates</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Destination</label><input id="sCity" oninput="renderHotelApp()" placeholder="Chennai, Ooty, Kodaikanal..."></div>
+          <div class="fg"><label>Check-In Date</label><input type="date" id="sIn" value="2026-12-18" onchange="renderHotelApp()"></div>
+          <div class="fg"><label>Check-Out Date</label><input type="date" id="sOut" value="2026-12-21" onchange="renderHotelApp()"></div>
+          <div class="fg"><label>Guests</label><input type="number" id="sGst" value="2" min="1"></div>
+        </div>
+      </div>
+      <div id="hotelCards" class="grid-3"></div>
+      <div class="card" id="payCard" style="display:none;">
+        <div class="card-header"><h2>Booking Form & Secure Payment Gateway</h2></div>
+        <div id="selHotelBanner" class="banner"></div>
+        <div class="form-row">
+          <div class="fg"><label>Guest Full Name</label><input id="bkName" value="Priya Sharma"></div>
+          <div class="fg"><label>Email for Confirmation</label><input id="bkEmail" value="priya@example.com"></div>
+          <div class="fg"><label>Payment Gateway</label><select id="bkMethod"><option>Razorpay UPI / QR</option><option>Visa / Mastercard Credit</option><option>Net Banking</option></select></div>
+          <div class="fg"><label>Card / UPI Ref</label><input value="priya@okaxis"></div>
+        </div>
+        <button class="btn btn-success" onclick="completeHotelPayment()">Complete Payment & Send Confirmation</button>
+      </div>
+    </div>
+
+    <div id="hMyBook" class="section">
+      <div class="card">
+        <div class="card-header"><h2>My Booking History</h2><span class="badge yellow">Policy: Modify or Cancel allowed >= 3 days before arrival</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Hotel & Room</th><th>Arrival</th><th>Departure</th><th>Nights</th><th>Total Paid</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tblHBookings"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Post Verified Stay Review & Rating</h3></div>
+        <div class="form-row">
+          <div class="fg"><label>Select Hotel</label><select id="revHotelSel"></select></div>
+          <div class="fg"><label>Rating</label><select id="revRating"><option>5 ★ Excellent</option><option>4 ★ Very Good</option><option>3 ★ Average</option></select></div>
+          <div class="fg"><label>Review Comment</label><input id="revComment" placeholder="Clean rooms, prompt room service, great breakfast!"></div>
+          <div><button class="btn" onclick="addHotelRev()">Submit Review</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hProf" class="section">
+      <div class="card" style="max-width:560px;margin:auto;">
+        <div class="card-header"><h2>Guest Registration & Profile Management</h2></div>
+        <div class="fg"><label>Full Name</label><input id="gpName" value="Priya Sharma"></div>
+        <div class="fg"><label>Email Address</label><input id="gpEmail" value="priya@example.com"></div>
+        <div class="fg"><label>Mobile Number</label><input id="gpPhone" value="+91 98400 11223"></div>
+        <div class="fg"><label>ID Proof (Aadhaar / Passport)</label><input id="gpId" value="XXXX-XXXX-8912"></div>
+        <button class="btn btn-success" onclick="saveGuestProf()">Register / Update Profile</button>
+      </div>
+    </div>
+
+    <div id="hGuide" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Basic Room Type Introduction</h3></div>
+          <p><strong>1. Standard Deluxe Room (₹2,800/night):</strong> Queen-sized orthopedic bed, high-speed Wi-Fi, 43" Smart TV, rainfall shower.</p>
+          <p style="margin-top:0.5rem;"><strong>2. Executive Sea/Valley View (₹4,500/night):</strong> Private balcony, complimentary buffet breakfast, mini-bar, workspace.</p>
+          <p style="margin-top:0.5rem;"><strong>3. Presidential Royal Suite (₹8,200/night):</strong> Separate living lounge, jacuzzi tub, butler service, airport transfer.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Customer Service Q&A</h3></div>
+          <p><strong>Q: How does the 3-day change/cancellation policy work?</strong><br>A: Guests can freely change arrival dates or cancel bookings with 100% refund up to 3 full days before check-in.</p>
+          <p style="margin-top:0.5rem;"><strong>Q: Are early check-ins available?</strong><br>A: Standard check-in is 14:00 and check-out is 11:00. Early check-in is subject to room availability.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Local Travel & Luggage Shipping Guide</h3></div>
+          <p>Complimentary shuttle runs every 2 hours between Central Railway Station, Airport Terminal, and the resort. Parcel & souvenir courier shipping is available 24/7 at the Front Desk.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Contact Information & Privacy Policy</h3></div>
+          <p><strong>Reservations Desk:</strong> +91-44-2899-4400 | reservations@grandhorizon.in</p>
+          <p style="margin-top:0.5rem;"><strong>Privacy Policy:</strong> Guest identity records and PCI-DSS payment tokens are encrypted end-to-end and never shared with external marketers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="hAdmin" class="section">
+      <div class="card">
+        <div class="card-header"><h2>Hotel Administrator – Room Inventory & Bookings</h2></div>
+        <div class="form-row">
+          <div class="fg"><label>Property Name</label><input id="ahName" placeholder="Grand Horizon Bay"></div>
+          <div class="fg"><label>City</label><input id="ahCity" placeholder="Chennai"></div>
+          <div class="fg"><label>Room Category</label><input id="ahRoom" placeholder="Executive Suite"></div>
+          <div class="fg"><label>Tariff/Night (₹)</label><input type="number" id="ahPrice" value="4500"></div>
+          <div class="fg"><label>Rooms Available</label><input type="number" id="ahAvail" value="5"></div>
+          <div><button class="btn btn-success" onclick="addHotelInventory()">Add Room</button></div>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+  <footer>CSA45 – Internet Programming Practical Examination | Standalone Full-Stack Simulation (HTML5 + Internal CSS3 + ES6 LocalStorage)</footer>
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function toast(msg, type='success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      t.style.background = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#065f46');
+      t.style.color = '#ffffff';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+    function dbGet(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+    }
+    function dbSet(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setSession(txt) { document.getElementById('sessionBar').textContent = txt; }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    
+    let hotels = dbGet('s1q2_v2_hotels', [
+      {id:1, name:'Grand Horizon Marina', city:'Chennai', room:'Executive Sea View', price:4500, avail:4, amenities:'Pool, Spa, Free Breakfast, Wi-Fi', reviews:['5 ★ - Stunning sunrise over Marina Beach!']},
+      {id:2, name:'Emerald Mist Retreat', city:'Ooty', room:'Presidential Valley Suite', price:7200, avail:2, amenities:'Fireplace, Valley Deck, Heater, Parking', reviews:['4.9 ★ - Peaceful mountain getaway.']},
+      {id:3, name:'Urban Comfort Suites', city:'Chennai', room:'Standard Deluxe Room', price:2800, avail:7, amenities:'AC, Wi-Fi, Gym, 24h Room Service', reviews:['4.6 ★ - Spotless rooms & fast check-in.']}
+    ]);
+    let hBookings = dbGet('s1q2_v2_books', [
+      {id:'HTL-801', hid:1, hname:'Grand Horizon Marina (Executive Sea View)', cin:'2026-12-20', cout:'2026-12-23', nights:3, total:13500, status:'Confirmed'},
+      {id:'HTL-802', hid:3, hname:'Urban Comfort Suites (Standard Deluxe)', cin:'2026-12-09', cout:'2026-12-10', nights:1, total:2800, status:'Confirmed'}
+    ]);
+    let activeHotel = null;
+
+    function calcNights() {
+      const d1 = new Date(document.getElementById('sIn').value);
+      const d2 = new Date(document.getElementById('sOut').value);
+      return Math.max(1, Math.round((d2 - d1)/(1000*60*60*24)));
+    }
+    function daysBeforeArrival(cinStr) {
+      const today = new Date('2026-12-07');
+      return Math.ceil((new Date(cinStr) - today)/(1000*60*60*24));
+    }
+    function renderHotelApp() {
+      const city = document.getElementById('sCity').value.toLowerCase();
+      const nights = calcNights();
+      const list = hotels.filter(h => !city || h.city.toLowerCase().includes(city) || h.name.toLowerCase().includes(city));
+      document.getElementById('hotelCards').innerHTML = list.map(h => `
+        <div class="card">
+          <div class="card-header"><h3>${h.name}</h3><span class="badge blue">${h.city}</span></div>
+          <p><strong>${h.room}</strong></p>
+          <p style="margin:0.4rem 0;font-size:1.05rem;font-weight:800;color:var(--primary);">₹${h.price.toLocaleString()} <small style="font-weight:400;color:var(--muted)">/ night (₹${(h.price*nights).toLocaleString()} for ${nights} nights)</small></p>
+          <p style="font-size:0.84rem;color:var(--slate);">Amenities: ${h.amenities}</p>
+          <p style="margin:0.5rem 0;"><span class="badge ${h.avail>0?'green':'red'}">${h.avail} rooms available</span></p>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Top Review: ${h.reviews[h.reviews.length-1]}</p>
+          <button class="btn" style="width:100%;" onclick="selectRoom(${h.id})" ${h.avail<=0?'disabled':''}>Book Room Now</button>
+        </div>`).join('');
+      document.getElementById('revHotelSel').innerHTML = hotels.map(h=>`<option value="${h.id}">${h.name}</option>`).join('');
+      renderHotelBookings();
+    }
+    function selectRoom(id) {
+      activeHotel = hotels.find(x=>x.id===id);
+      const nights = calcNights();
+      document.getElementById('payCard').style.display='block';
+      document.getElementById('selHotelBanner').innerHTML = `Selected: <strong>${activeHotel.name} – ${activeHotel.room}</strong> | Check-In: ${document.getElementById('sIn').value} (${nights} nights) | Total Payable: <strong>₹${(activeHotel.price*nights).toLocaleString()}</strong>`;
+    }
+    function completeHotelPayment() {
+      if(!activeHotel) return;
+      const nights = calcNights();
+      activeHotel.avail--;
+      hBookings.unshift({
+        id:'HTL-'+Math.floor(100+Math.random()*900), hid:activeHotel.id,
+        hname:`${activeHotel.name} (${activeHotel.room})`,
+        cin:document.getElementById('sIn').value, cout:document.getElementById('sOut').value,
+        nights, total:activeHotel.price*nights, status:'Confirmed'
+      });
+      dbSet('s1q2_v2_hotels', hotels); dbSet('s1q2_v2_books', hBookings);
+      document.getElementById('payCard').style.display='none';
+      renderHotelApp(); toast('Payment successful! Confirmation email sent to ' + document.getElementById('bkEmail').value);
+    }
+    function renderHotelBookings() {
+      document.getElementById('tblHBookings').innerHTML = hBookings.map((b, i) => {
+        const diff = daysBeforeArrival(b.cin);
+        const allowed = b.status==='Confirmed' && diff >= 3;
+        return `<tr><td><strong>${b.id}</strong></td><td>${b.hname}</td><td>${b.cin} <small>(${diff}d away)</small></td><td>${b.cout}</td><td>${b.nights}</td><td>₹${b.total.toLocaleString()}</td>
+          <td><span class="badge ${b.status==='Confirmed'?'green':'red'}">${b.status}</span></td>
+          <td>${allowed ? `<button class="btn btn-sm btn-warning" onclick="changeHotelDate(${i})">Change Date</button>
+          <button class="btn btn-sm btn-danger" onclick="cancelHotelBook(${i})">Cancel</button>` : `<small style="color:var(--muted);">Locked (&lt;3 days or cancelled)</small>`}</td></tr>`;
+      }).join('');
+    }
+    function changeHotelDate(i) {
+      const nd = prompt('Enter new Check-In date (YYYY-MM-DD, must be >= 3 days from 2026-12-07):', hBookings[i].cin);
+      if(nd && daysBeforeArrival(nd) >= 3) {
+        hBookings[i].cin = nd; dbSet('s1q2_v2_books', hBookings); renderHotelBookings(); toast('Arrival date modified!');
+      } else if(nd) toast('Policy Violation: Changes only allowed >= 3 days before arrival!', 'error');
+    }
+    function cancelHotelBook(i) {
+      hBookings[i].status = 'Cancelled';
+      const h = hotels.find(x=>x.id===hBookings[i].hid); if(h) h.avail++;
+      dbSet('s1q2_v2_hotels', hotels); dbSet('s1q2_v2_books', hBookings); renderHotelApp(); toast('Booking cancelled & full refund initiated!');
+    }
+    function addHotelRev() {
+      const h = hotels.find(x=>x.id===Number(document.getElementById('revHotelSel').value));
+      h.reviews.push(`${document.getElementById('revRating').value} - ${document.getElementById('revComment').value}`);
+      dbSet('s1q2_v2_hotels', hotels); renderHotelApp(); toast('Review published!');
+    }
+    function saveGuestProf() {
+      setSession('Guest: ' + document.getElementById('gpName').value);
+      toast('Guest profile saved!');
+    }
+    function addHotelInventory() {
+      hotels.push({id:Date.now(), name:document.getElementById('ahName').value, city:document.getElementById('ahCity').value, room:document.getElementById('ahRoom').value, price:Number(document.getElementById('ahPrice').value), avail:Number(document.getElementById('ahAvail').value), amenities:'Wi-Fi, AC, Smart TV', reviews:['5 ★ - Newly Added']});
+      dbSet('s1q2_v2_hotels', hotels); renderHotelApp(); toast('Room added to hotel catalog!');
+    }
+    renderHotelApp();
+    
+  </script>
+</body>
+</html>
